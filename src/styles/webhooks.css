@@ -1,0 +1,362 @@
+.webhooks-page {
+  min-width: 0;
+}
+.webhooks-page h2 {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.webhooks-page p {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.webhooks-page label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--secondary-foreground);
+}
+.webhooks-page select {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+}
+.webhooks-page input {
+  min-width: 0;
+}
+.webhooks-page :is(button, input, select):focus-visible {
+  outline: 2px solid var(--primary-focus);
+  outline-offset: 2px;
+}
+.wh-filters {
+  display: flex;
+  gap: 16px;
+  margin: 28px 0;
+}
+.wh-filters label:first-child {
+  flex: 1;
+  max-width: 400px;
+}
+.wh-filters label:last-child {
+  width: 180px;
+}
+.wh-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.wh-open {
+  display: grid;
+  text-align: left;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.wh-open strong {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.wh-open span,
+.wh-received {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.wh-empty {
+  padding: 32px 0;
+}
+.wh-create {
+  max-width: 560px;
+  display: grid;
+  gap: 20px;
+  padding: 28px 0;
+}
+.wh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.wh-error {
+  padding: 16px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.wh-tabs {
+  display: flex;
+  font-size: 14px;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+  margin: 24px 0 32px;
+  overflow-x: auto;
+}
+.wh-tabs button {
+  white-space: nowrap;
+  padding: 12px 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.wh-tabs [aria-selected="true"] {
+  color: var(--foreground);
+  border-bottom-color: var(--foreground);
+}
+.wh-config {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.wh-config label {
+  margin: 20px 0;
+}
+.wh-config section {
+  min-width: 0;
+}
+.wh-config section > button {
+  margin-top: 12px;
+}
+.wh-note {
+  font-size: 12px !important;
+}
+.wh-listen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 24px;
+  background: var(--muted);
+  border-radius: 20px;
+  margin-bottom: 32px;
+}
+.wh-listen > div:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+.wh-test-url {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.wh-test-url label {
+  flex: 1;
+  min-width: 180px;
+}
+.wh-test-url p {
+  width: 100%;
+  margin: 0;
+}
+.wh-mapping {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 32px;
+  align-items: start;
+}
+.wh-payload {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+.wh-payload label {
+  margin: 16px 0;
+}
+.json-tree {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  padding-left: 12px;
+}
+.wh-payload > .json-tree {
+  max-height: 540px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 10px;
+}
+.json-tree summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.json-tree button {
+  display: flex;
+  text-align: left;
+  gap: 12px;
+  padding: 6px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.json-tree button:hover {
+  background: var(--muted);
+}
+.json-tree code {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.wh-fields > label {
+  margin: 16px 0;
+}
+.wh-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wh-field-list {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+.wh-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.wh-field > label {
+  grid-column: 1 / -1;
+}
+.wh-rules,
+.wh-preview,
+.wh-events {
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+.wh-rule {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+.wh-rule input {
+  flex: 1;
+}
+.wh-rule select {
+  flex: 1;
+}
+.wh-preview pre {
+  overflow: auto;
+  max-height: 400px;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wh-event {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+.wh-event span,
+.wh-event small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.wh-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  margin-top: 32px;
+}
+.wh-save span {
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+@media (max-width: 900px) {
+  .wh-config,
+  .wh-mapping {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .wh-payload {
+    position: static;
+  }
+  .wh-received {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .wh-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    font-size: 13px;
+    overflow: visible;
+  }
+  .wh-tabs button {
+    min-height: 44px;
+    padding-inline: 2px;
+  }
+  .wh-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .wh-open {
+    flex-basis: 100%;
+  }
+  .wh-listen {
+    padding: 20px;
+  }
+  .wh-filters {
+    flex-direction: column;
+  }
+  .wh-filters label:last-child {
+    width: 100%;
+  }
+  .wh-rule {
+    flex-wrap: wrap;
+  }
+  .wh-rule input {
+    flex-basis: 100%;
+  }
+  .wh-save span {
+    flex-basis: 100%;
+  }
+  .wh-field {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+}
+
+.wh-optional-fields {
+  margin-top: 16px;
+}
+.wh-optional-fields > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--secondary-foreground);
+  font-size: 13px;
+}
+.webhooks-page h1 {
+  overflow-wrap: anywhere;
+}

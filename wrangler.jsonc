@@ -1,0 +1,73 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "pulso-metrics",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-09-28",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*",
+			"/auth/*"
+		],
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			// Deploy to Cloudflare provisions this database in the installer's account.
+			"database_name": "pulso-metrics",
+			"migrations_dir": "./migrations",
+		},
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "SECRET_VAULT",
+				"class_name": "SecretVault"
+			}
+		],
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"SecretVault"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "SYNC_QUEUE",
+				"queue": "pulso-sync"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "pulso-sync",
+				"max_batch_size": 1,
+				"max_batch_timeout": 1,
+				"max_retries": 3,
+				"dead_letter_queue": "pulso-sync-dlq",
+			},
+		],
+	},
+	"triggers": {
+		"crons": [
+			"*/5 * * * *"
+		]
+	},
+	"observability": {
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"redact_query_string": true,
+		"logs": {
+			"enabled": true,
+			"invocation_logs": false
+		},
+	},
+}

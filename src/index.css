@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* Preserve this order: later modules refine the shared dashboard styles. */
+@import "./styles/foundation.css";
+@import "./styles/dashboard-base.css";
+@import "./styles/controls.css";
+@import "./styles/theme.css";
+@import "./styles/dashboard-theme.css";
+@import "./styles/reports.css";
+@import "./styles/tracking.css";
+@import "./styles/webhooks.css";
+@import "./styles/design-system.css";

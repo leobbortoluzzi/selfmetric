@@ -1,0 +1,95 @@
+# Arquitetura do Selfmetric
+
+## Interface
+
+`src/App.tsx` monta o dashboard. `DashboardApp` verifica o acesso antes de
+montar o workspace. `DashboardContent` carrega cada página sob demanda e
+oferece recarga local quando a tela falha ao abrir. As páginas recebem dados e ações por props e reutilizam os componentes
+em `src/components/ui/`.
+
+`src/hooks/use-dashboard-controller.ts` coordena seleção e navegação. A URL
+representa os filtros, períodos e páginas de resultados. `use-dashboard-metrics.ts`
+deriva os indicadores e os resultados filtrados para o workspace e para a demonstração. O acesso a dados e os efeitos de
+ciclo de vida ficam nos hooks de cada domínio:
+
+- `use-auth-session`: verificação da sessão e estado de acesso.
+- `use-dashboard-data`: métricas, contas e produtos.
+- `use-sales-data`: vendas paginadas e resumo filtrado.
+- `use-funnel-data`: métricas do funil.
+- `use-sync-controller`: início, acompanhamento e histórico das sincronizações.
+- `use-feedback` e `use-campaign-columns`: avisos e preferências locais.
+
+`use-report-query` associa as respostas ao endereço e à revisão da consulta.
+Ele cancela requisições ao mudar filtros ou desmontar. As telas iniciam consultas
+conforme o relatório em exibição. Contas e produtos têm requisições e estados
+de erro próprios, sem repetir a consulta a cada troca de período.
+
+`src/lib/api-client.ts` oferece requisições JSON com credenciais, erros HTTP
+identificáveis e verificação de cancelamento após decodificar a resposta.
+`api-types.ts` descreve os dados recebidos; `sale-mapper.ts` converte esses dados
+para a apresentação, distinguindo receita convertida e valores pendentes de PTAX.
+As unidades monetárias e as fórmulas financeiras permanecem em `metrics.ts`.
+
+## API e processamento
+
+`worker/index.ts` é o ponto de entrada Cloudflare para HTTP, Cron e Queues.
+`worker/app.ts` compõe a aplicação Hono e registra o tratamento de erros, o
+middleware de acesso e as rotas. `worker/types.ts` define o contrato dos bindings
+e do contexto HTTP, usando o `Env` gerado pelo Wrangler.
+
+- `worker/middleware/access.ts`: inicialização do banco e controle de acesso às
+  rotas privadas. Deve ser registrado antes das rotas.
+- `worker/auth/session.ts`: conta administrativa, emissão e persistência de sessões.
+- `worker/routes/`: autenticação, integrações, analytics, vendas, sincronização e
+  conexões, captura e recebimento de webhooks. O primeiro acesso exige um
+  segredo de instalação separado da senha. Os receivers públicos usam URLs secretas próprias.
+- `worker/repositories/dashboard.ts` agrega os relatórios. Os totais consideram
+  todo o recorte. A tabela de campanhas carrega até 500 linhas por consulta.
+- `worker/repositories/sales-scope.ts` aplica o mesmo período, conta, gateway
+  e produto às consultas de vendas. A lista de contas usa um parâmetro D1.
+- `worker/http.ts` valida e normaliza os parâmetros dos relatórios.
+- `meta.ts`: integração externa e sincronização de anúncios.
+- Vendas entram exclusivamente por webhook; a fila processa ingestão durável, sincronizações Meta e cotações de câmbio.
+- `webhooks.ts` e `sale-enrichment.ts`: normalização, atribuição e ingestão de vendas.
+- `tracking.ts` e `capi.ts`: coleta, atribuição e fila de conversões.
+- `webhook-connections.ts`: origens, autenticação nativa, outbox, leases e consumidor.
+- `src/lib/webhook-config.ts`: presets, seletores declarativos, validação e normalização compartilhada com a prévia.
+- `migrations/0006_unified_webhooks.sql`: conexões, versões, sessões, amostras e entregas; unicidade de vendas por plataforma/origem/pedido.
+- `database.ts` e `migrations/`: registro e aplicação das migrations D1.
+
+Rotas não devem importar a aplicação que as registra. Consultas e serviços não
+importam componentes React. Tipos de apresentação não substituem valores do
+banco: datas, identificadores e unidades monetárias são normalizados na ingestão.
+
+Mantenha a deduplicação e a precedência de eventos na camada de ingestão. Uma
+alteração de organização não deve modificar migrations já existentes, segredos,
+IDs de eventos ou payloads persistidos da fila. O Worker continua usando o mesmo
+Durable Object para criptografar as credenciais.
+
+## Estilos e validação
+
+`src/index.css` registra as dependências e a ordem da cascata. `foundation.css`
+define a paleta neutra e a base, e `theme.css` mapeia os tokens para o Tailwind.
+A interface usa branco para a área de leitura, cinza para a navegação e preto
+para ações principais. Bricolage Grotesque é servida pelo próprio app; cor
+é reservada a estados de sucesso, atenção e erro. `design-system.css` define o acabamento compartilhado e `reports.css`
+organiza filtros, indicadores e gráficos.
+O teste de contraste verifica as cores resolvidas e inclui os estilos finais
+de `design-system.css` e `webhooks.css`.
+
+Execute `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` após
+alterar os limites entre módulos. Os testes cobrem fórmulas, filtros, ingestão,
+continuação de filas, tracking, CAPI, contraste e requisições HTTP.
+Verifique também navegação, filtros e estados vazios no navegador, em desktop e
+celular. O build local e os testes não confirmam credenciais reais nem publicam o
+Worker.
+
+Contrato completo: [Webhooks unificados](webhooks.md).
+
+## Pixels, visitas e conexões Meta
+
+A migração 0007 adiciona vínculos exclusivos por páginas/produtos, resumos de visitantes, referências de compras e conexões Meta nomeadas. `pixel-routing.ts` resolve o destino de eventos pelo caminho ou produto; a CAPI exige um destino explícito. As métricas de anúncios mantêm um snapshot de pixel por linha; um vínculo manual pode preencher linhas anteriores sem classificação, sem mover linhas já classificadas.
+
+`journeys.ts` mantém resumos idempotentes por visitante e sessões e registra a visita atribuída no pedido. O cron remove eventos detalhados após 90 dias e tenta reparar vínculos pendentes em lotes pequenos com rotação por última tentativa. Resumos e snapshots mínimos de compras são preservados.
+
+A API `/api/meta-connections` valida tokens com leitura de contas, criptografa os segredos e atribui uma conexão a cada conta. A fila inclui o ID da conexão; continuações preservam esse ID e param quando a conta é transferida. OAuth e configurações de App ID/Secret foram removidos. Tokens seguem em Authorization, sem aparecer nos cursores e URLs armazenados.

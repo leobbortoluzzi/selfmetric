@@ -1,0 +1,124 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --color-paper: #ffffff;
+  --color-fog: #f8f8f8;
+  --color-mist: #efefef;
+  --color-rule: #e4e4e4;
+  --color-outline: #d3d3d3;
+  --color-steel: #616161;
+  --color-graphite: #333333;
+  --color-ink: #111111;
+  --positive-ink: #16613d;
+  --positive-surface: #e8f5ed;
+  --warning-ink: #79500b;
+  --warning-surface: #fcf3df;
+  --negative-ink: #962626;
+  --negative-surface: #fceded;
+  --inverse-negative-ink: #ffb4b4;
+  --inverse-muted-ink: #cdcdcd;
+  color-scheme: light;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-serif: Georgia, Cambria, serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, monospace;
+  --primary-action: var(--color-ink);
+  --primary-text: var(--color-ink);
+  --primary: var(--color-ink);
+  --primary-focus: var(--color-steel);
+  --ink: var(--color-ink);
+  --muted: var(--color-fog);
+  --line: var(--color-rule);
+  --surface: var(--color-paper);
+  --canvas: var(--color-paper);
+  --parchment: var(--color-fog);
+  --radius-utility: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper);
+  --popover-foreground: var(--color-ink);
+  --primary-foreground: var(--color-paper);
+  --secondary: var(--color-fog);
+  --secondary-foreground: var(--color-graphite);
+  --muted-foreground: var(--color-steel);
+  --accent: var(--color-mist);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--negative-ink);
+  --border: var(--color-rule);
+  --input: var(--color-outline);
+  --ring: var(--color-steel);
+  --chart-1: var(--color-ink);
+  --chart-2: var(--color-steel);
+  --chart-3: #aaaaaa;
+  --chart-4: var(--color-outline);
+  --chart-5: var(--color-mist);
+  --radius: 0.625rem;
+  --destructive-text: var(--negative-ink);
+  --chart-revenue-stroke: var(--chart-1);
+  --chart-spend-stroke: var(--chart-2);
+  --shadow-x: 0px;
+  --shadow-y: 0px;
+  --shadow-blur: 0px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0;
+  --shadow-color: transparent;
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  --overlay: rgb(0 0 0 / 40%);
+  --sidebar: var(--color-fog);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-ink);
+  --sidebar-primary-foreground: var(--color-paper);
+  --sidebar-accent: var(--color-mist);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-rule);
+  --sidebar-ring: var(--color-steel);
+  --destructive-foreground: var(--color-paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--canvas);
+}
+:where(
+  button:not([data-slot]):not(.button),
+  input:not([data-slot]),
+  select:not([data-slot])
+) {
+  font: inherit;
+}
+:where(button:not([data-slot]):not(.button)) {
+  color: inherit;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--primary-action);
+  color: var(--primary-foreground);
+}

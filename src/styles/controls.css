@@ -1,0 +1,759 @@
+/* Existing dashboard styles mapped to semantic theme tokens. */
+:root {
+  font-size: 15px;
+  line-height: 1.47;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+body,
+.app-shell,
+.main-column,
+.page-content {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.sidebar,
+.topbar,
+.panel,
+.metric-card,
+.sales-summary-card,
+.login-card {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.sidebar {
+  border-right-color: var(--border);
+}
+
+.brand-lockup,
+.page-heading h1,
+.panel h2,
+.sales-summary-card > strong,
+.campaign-copy strong,
+.profile-copy strong {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.brand-mark {
+  border-radius: var(--radius-utility);
+  background: var(--primary-action);
+  color: var(--primary-foreground);
+}
+.brand-period,
+.heading-period,
+.eyebrow-line,
+.profile-button > svg {
+  color: var(--primary-text);
+}
+
+.nav-item,
+.account-nav-item {
+  min-height: 44px;
+  border-radius: var(--radius-utility);
+}
+
+.nav-item.active {
+  background: var(--muted);
+  color: var(--primary-text);
+}
+.nav-item.active:hover {
+  background: var(--muted);
+  color: var(--primary-text);
+}
+
+.nav-item.active::before {
+  background: var(--primary);
+}
+
+.nav-item:hover,
+.account-nav-item:hover,
+.account-nav-item.selected,
+.nav-caption button:hover {
+  background: var(--muted);
+  color: var(--ink);
+}
+
+.account-status {
+  background: var(--primary-action);
+  color: var(--primary-foreground);
+}
+.account-avatar,
+.metric-icon,
+.product-mini-icon {
+  border-radius: var(--radius-utility);
+}
+
+.page-heading h1 {
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.page-heading p,
+.panel p {
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.47;
+}
+
+.panel,
+.metric-card,
+.sales-summary-card {
+  border-radius: var(--radius-card);
+}
+
+.panel-header,
+.campaign-header,
+.sales-table-heading {
+  border-color: var(--border);
+}
+
+.button,
+.button-primary,
+.button-secondary,
+.heading-actions .button {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.button-primary,
+.button-primary:hover {
+  border-color: var(--primary-action);
+  background: var(--primary-action);
+  color: var(--primary-foreground);
+}
+
+.button-secondary,
+.button-secondary:hover {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--primary-text);
+}
+.nav-item,
+.account-nav-item,
+.button,
+.icon-button,
+.date-range-button,
+.period-switch > button,
+.chart-switch > button,
+.level-switch > button,
+.profile-button,
+.row-menu {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--primary-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.icon-button,
+.row-menu,
+.notification-button {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+.filter-bar,
+.sales-filter-row,
+.table-tools {
+  border-color: var(--line);
+}
+
+.period-switch > button {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+.period-switch > button.selected,
+.chart-switch > button.active,
+.level-switch > button.active {
+  background: var(--muted);
+  color: var(--primary-text);
+}
+
+.date-range-button {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--primary-text);
+  gap: 7px;
+  padding: 0 13px;
+}
+
+.date-range-button span {
+  white-space: nowrap;
+}
+.metric-icon.sage,
+.metric-icon.lime,
+.metric-icon.lavender,
+.metric-icon.coral,
+.notice-spark {
+  background: var(--muted);
+  color: var(--primary-text);
+}
+
+.chart-line-revenue,
+.chart-line-spend {
+  stroke: var(--primary);
+}
+
+.chart-point-revenue,
+.chart-point-spend {
+  fill: var(--primary);
+  stroke: var(--card);
+}
+
+.legend-lime,
+.legend-pine {
+  background: var(--primary);
+}
+.chart-gridline,
+.table-footer {
+  border-color: var(--line);
+}
+
+.sale-status.approved,
+.sale-status.pending,
+.sale-status.reversed {
+  color: var(--ink);
+}
+
+.metric-card,
+.panel,
+.help-guide-dialog,
+.sale-details-panel,
+.popover-panel {
+  box-shadow: none;
+}
+
+.account-status,
+.period-switch .selected,
+.nav-item.active,
+.table-search:focus-within,
+.level-switch button.active,
+.toast-message,
+.auth-loading .brand-mark,
+.login-card,
+.sidebar.sidebar-open {
+  box-shadow: none;
+}
+
+.auth-screen {
+  background: var(--parchment);
+}
+
+.popover-root {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.popover-panel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.popover-actions,
+.column-menu-content,
+.activity-feed,
+.date-range-form {
+  display: grid;
+  gap: 10px;
+}
+
+.popover-actions > strong,
+.column-menu-content > strong,
+.popover-heading > strong,
+.date-range-form > strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.popover-actions > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-utility);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.popover-actions > button:hover {
+  background: var(--parchment);
+  color: var(--primary-text);
+}
+
+.date-range-form label,
+.column-menu-content label {
+  display: grid;
+  gap: 5px;
+  color: var(--foreground);
+  font-size: 13px;
+}
+
+.date-range-form input,
+.popover-actions select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-utility);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.date-range-panel {
+  width: 300px;
+}
+
+.date-range-form p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.range-hint {
+  color: var(--muted-foreground);
+}
+
+.range-error,
+.activity-error {
+  color: var(--destructive-text) !important;
+}
+
+.profile-menu {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 240px;
+}
+
+.activity-menu {
+  width: 350px;
+}
+
+.popover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.popover-heading > span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+  border-bottom: 0;
+}
+
+.activity-state {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  margin-top: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--muted-foreground);
+}
+
+.activity-state.completed {
+  background: var(--primary);
+}
+
+.activity-state.queued,
+.activity-state.running {
+  background: var(--muted-foreground);
+}
+
+.activity-state.partial,
+.activity-state.failed {
+  background: var(--muted-foreground);
+}
+
+.activity-item > div {
+  display: grid;
+  gap: 2px;
+}
+
+.activity-item strong {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.activity-item span,
+.activity-item small,
+.popover-empty {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.popover-empty {
+  margin: 5px 0 0;
+}
+
+.column-menu {
+  top: auto;
+  bottom: calc(100% + 8px);
+  width: 250px;
+}
+
+.column-menu-content label {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 8px;
+}
+
+.selection-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.selection-toolbar > span {
+  margin-right: auto;
+}
+
+.selection-toolbar > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+.inline-error,
+.loading-note,
+.loading-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-utility);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.inline-error {
+  justify-content: space-between;
+  border-color: var(--ring);
+  background: var(--card);
+}
+
+.inline-error button {
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+.sales-error {
+  margin: 12px;
+}
+
+.loading-note,
+.loading-state {
+  color: var(--muted-foreground);
+}
+
+.loading-state {
+  justify-content: center;
+  min-height: 120px;
+}
+
+.account-list-empty {
+  padding: 8px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.profile-button {
+  min-height: 54px;
+  border-radius: var(--radius-utility);
+  color: var(--ink);
+}
+
+.sale-details-panel,
+.help-guide-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(90vh, 720px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.sale-details-heading,
+.help-guide-heading,
+.help-guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sale-details-heading h2,
+.help-guide-dialog h2 {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.sale-details-list {
+  display: grid;
+  gap: 0;
+  margin: 20px 0 12px;
+}
+
+.sale-details-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sale-details-list dt {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.sale-details-list dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: right;
+}
+
+.sale-details-privacy {
+  margin: 14px 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.help-guide-dialog .panel-kicker {
+  margin-top: 22px;
+}
+
+.help-guide-steps {
+  display: grid;
+  gap: 14px;
+  padding-left: 23px;
+  margin: 22px 0;
+}
+
+.help-guide-steps li {
+  padding-left: 5px;
+}
+
+.help-guide-steps strong,
+.help-guide-steps span {
+  display: block;
+}
+
+.help-guide-steps strong {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.help-guide-steps span {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.help-guide-dialog {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.help-guide-dialog h2,
+.help-guide-steps strong,
+.help-guide-steps li::marker {
+  color: var(--card-foreground);
+}
+
+.help-guide-dialog .panel-kicker {
+  color: var(--muted-foreground);
+}
+
+.help-guide-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.help-guide-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pagination {
+  gap: 8px;
+}
+
+.pagination .current-page {
+  min-width: 62px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.table-footer {
+  min-height: 58px;
+}
+
+.data-table th {
+  color: var(--foreground);
+}
+
+.status-dot.status-live,
+.status-live {
+  background: var(--primary);
+}
+
+.demo-notice {
+  border-color: var(--border);
+  background: var(--muted);
+}
+
+.demo-notice strong {
+  color: var(--ink);
+}
+
+.demo-notice button {
+  color: var(--primary-text);
+}
+
+@media (max-width: 760px) {
+  .page-heading h1 {
+    font-size: 34px;
+  }
+
+  .popover-panel.activity-menu {
+    position: fixed;
+    top: 62px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .popover-panel.profile-menu {
+    position: fixed;
+    top: auto;
+    right: 14px;
+    bottom: 82px;
+    left: 14px;
+    width: auto;
+    max-width: none;
+  }
+
+  .date-range-panel {
+    right: auto;
+    left: 0;
+    width: min(300px, calc(100vw - 32px));
+  }
+
+  .selection-toolbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 8px 12px;
+  }
+
+  .selection-toolbar > span {
+    width: 100%;
+  }
+
+  .sales-filter-row .date-range-button {
+    max-width: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.help-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-utility);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
