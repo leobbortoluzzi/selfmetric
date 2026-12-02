@@ -1,42 +1,52 @@
 # Selfmetric
 
-**Veja quanto suas campanhas gastam, vendem e deixam de lucro.**
+**Veja quanto sobra das suas campanhas no Meta Ads.**
 
-O Selfmetric cruza o investimento no Meta Ads com os pedidos recebidos dos gateways. Compare campanhas por receita líquida, ROAS, CPA e lucro estimado e veja como visitas, checkouts e vendas se conectam.
-
-**Gratuito e auto-hospedado.** Você instala na sua conta Cloudflare e administra o próprio painel. A infraestrutura segue os limites e preços da Cloudflare.
+O Selfmetric cruza o gasto dos anúncios com a receita líquida dos pedidos aprovados no checkout. Compare campanhas por ROAS, CPA e lucro estimado em um painel que roda na sua conta Cloudflare.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/leobbortoluzzi/selfmetric)
 
-[Como funciona a instalação](#instale-na-sua-cloudflare) · [Experimentar localmente](#experimentar-localmente) · [Entender as integrações](docs/integracoes.md)
+O Selfmetric não cobra assinatura. A infraestrutura segue os limites e preços da Cloudflare.
+
+[Veja como instalar](#instale-na-sua-cloudflare) · [Compare as alternativas](#selfmetric-utmify-e-outras-alternativas) · [Experimente com dados fictícios](#experimentar-localmente)
 
 ![Visão geral do Selfmetric com dados fictícios, indicadores financeiros e gráfico diário](docs/audits/2026-12-02/overview-1440.png)
 
 ## Do investimento à venda
 
-| O que você pode fazer                   | Como funciona                                                                                                                                                                   |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Comparar campanhas do Meta Ads**      | Analise contas, campanhas, conjuntos e anúncios. Filtre por período, produto e gateway para entender de onde vem o resultado.                                                   |
-| **Conferir o que de fato foi vendido**  | Receba pedidos por webhook e acompanhe aprovações, pendências, reembolsos e chargebacks em separado. A receita inclui os pedidos atualmente aprovados.                          |
-| **Descobrir onde o funil perde vendas** | Comece em impressões e cliques do Meta Ads ou veja o funil de visitas, checkouts e compras a partir do seu site.                                                                |
-| **Ligar pedidos à origem**              | Capture UTMs e IDs de clique com o script do Selfmetric. Escolha primeiro ou último clique e investigue a jornada em **Visitas** ou os agrupamentos em **Vendas → Por origem**. |
-| **Enviar eventos para a Meta**          | Vincule pixels a páginas e produtos. Envie eventos pela Conversions API com IDs de deduplicação e acompanhe ou repita entregas com falha.                                       |
+- **Compare campanha, conjunto e anúncio.** Veja gasto, receita líquida e lucro estimado lado a lado. Abra **Vendas → Por origem** para investigar os pedidos por UTM, produto ou gateway.
+- **Acompanhe o que o gateway confirmou.** Vendas pendentes ficam fora da receita aprovada. Quando chega um reembolso integral ou chargeback, o pedido sai dessa receita e continua visível no relatório.
+- **Veja até onde as visitas avançam.** Acompanhe cliques no anúncio, visitas, inícios de checkout e compras. Em **Visitas**, consulte as UTMs e a sequência de eventos para investigar o caminho até o pedido.
+- **Envie compras aprovadas para a Meta.** Associe páginas e produtos aos pixels correspondentes. O painel mostra as entregas da Conversions API (CAPI) e permite reenviar as que falharam.
+
+## Selfmetric, UTMify e outras alternativas
+
+Se você anuncia no Meta e vende em um checkout como Hotmart ou Kiwify, compare como cada ferramenta recebe o pedido, atribui a venda e hospeda o painel.
+
+| Ferramenta                                                                                  | O que oferece                                                                                                                                      | Faz sentido se você…                                                                               |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Selfmetric**                                                                              | Métricas do Meta Ads e vendas por webhook. O painel e o banco D1 ficam na sua conta Cloudflare.                                                    | Quer analisar gasto e receita aprovada no mesmo painel e prefere administrar a própria instalação. |
+| **[UTMify](https://utmify.help.center/article/1024-voce-esta-tendo-vendas-nao-trackeadas)** | Rastreamento de vendas por UTMs. A central de ajuda documenta a configuração para Meta Ads e os scripts para plataformas como Hotmart e Cartpanda. | Quer avaliar um fluxo de rastreamento por UTMs com guias para o seu checkout.                      |
+| **[LowTrack](https://lowtrack.com.br/)**                                                    | Painel de lucro por anúncio e integração por webhook com checkouts como Kiwify e Hotmart. Oferece planos mensais.                                  | Vende produtos low ticket e prefere contratar o serviço por assinatura.                            |
+| **[WeTrackr](https://app.wetrackr.com.br/rastreador)**                                      | Anuncia rastreamento para Meta, Google, TikTok e Kwai, além de regras automáticas para campanhas.                                                  | Quer avaliar rastreamento em mais redes ou testar regras de campanha.                              |
+
+**O foco do Selfmetric é Meta Ads.** O script captura identificadores de clique do Google e do TikTok, mas o painel não importa relatórios de anúncios dessas redes. Se comparar gasto e ROAS entre canais é parte do seu trabalho, confirme quais métricas cada alternativa importa.
 
 ## Instale na sua Cloudflare
 
-Com o repositório público no GitHub, clique em **Deploy to Cloudflare**, conecte sua conta do GitHub e escolha a conta Cloudflare de destino. No formulário, preencha `WORKSPACE_SETUP_KEY` com uma chave privada de 64 caracteres hexadecimais minúsculos (`0–9`, `a–f`). Gere-a com um gerenciador de senhas ou com `openssl rand -hex 32` e guarde-a para o primeiro acesso.
+1. Clique em **Deploy to Cloudflare**, autorize o GitHub e escolha a conta Cloudflare em que vai hospedar o painel.
+2. No formulário, preencha `WORKSPACE_SETUP_KEY` com uma chave privada de 64 caracteres hexadecimais minúsculos (`0–9`, `a–f`). Gere com `openssl rand -hex 32` ou com um gerenciador de senhas que aceite esse formato. Guarde a chave para o primeiro acesso.
+3. Quando o deploy terminar, abra a URL do Worker. Use a chave de instalação e escolha sua senha de administrador. A chave deixa de permitir cadastro depois que a conta existe.
 
-O deploy cria uma cópia do repositório na sua conta GitHub, publica o Worker e os arquivos do painel, configura o D1, as filas de sincronização e de falhas, o cofre de segredos e o cron. As migrações do banco rodam no próprio deploy. Não é necessário criar recursos à mão, editar o Wrangler ou rodar comandos de deploy.
-
-Quando o deploy terminar, abra a URL HTTPS do Worker, use a chave de instalação e escolha a senha do administrador. A chave deixa de permitir cadastro depois que a conta existe. Tokens da Meta e URLs de webhook dos seus gateways são configurados no painel, pois pertencem às suas contas.
+O fluxo cria uma cópia do repositório no seu GitHub e publica o painel e o Worker. A configuração inclui o banco D1, as filas de processamento e de falhas, o cofre de segredos e as tarefas agendadas. O comando de deploy aplica as migrações do banco.
 
 [Instalar pelo terminal](docs/cloudflare.md#instalação-manual) · [Atualizar uma instalação existente](docs/cloudflare.md#atualizar-uma-instalação-existente)
 
-### Configure suas fontes no painel
+### Conecte suas fontes no painel
 
-1. **Meta Ads:** adicione um token com permissão `ads_read` e selecione suas contas. Atualize os anúncios manualmente ou habilite a atualização automática.
-2. **Webhooks:** crie uma conexão, confira o mapeamento e cadastre sua URL de produção no gateway. Há modelos para Hotmart, Kiwify, Cakto, Kirvano, Cartpanda e Mundpay, além de mapeamento próprio.
-3. **Pixels:** vincule as páginas e instale o script abaixo uma vez por site. Configure um token CAPI e vincule produtos se quiser enviar compras para a Meta. Confira a instalação em **Pixels** e as jornadas em **Visitas**.
+1. **Meta Ads:** adicione um token com permissão `ads_read` e selecione as contas. Você pode atualizar os anúncios manualmente ou habilitar a sincronização automática.
+2. **Webhooks:** crie uma conexão e cadastre a URL de produção no gateway. Há modelos editáveis para Hotmart, Kiwify, Cakto, Kirvano, Cartpanda e Mundpay. Se o seu checkout envia pedidos por webhook, você também pode [mapear os campos](docs/webhooks.md).
+3. **Pixels:** se quiser medir visitas e checkouts, vincule suas páginas e instale o script abaixo uma vez por site. Para enviar compras pela CAPI, configure o token e vincule os produtos ao pixel.
 
 ```html
 <script src="https://SEU-WORKER/t.js" defer></script>
@@ -49,17 +59,17 @@ npm ci
 npm run dev
 ```
 
-Abra `http://localhost:5173/?demo=1` para explorar os relatórios com dados fictícios. Para usar o Worker e o banco local, copie [.dev.vars.example](.dev.vars.example) para `.dev.vars`, preencha `WORKSPACE_SETUP_KEY` com uma chave gerada por `openssl rand -hex 32`, execute `npm run db:local` e inicie ou reinicie o servidor. Abra `http://localhost:5173/` sem o parâmetro de demonstração para criar o administrador. A captura de um gateway externo precisa de URL HTTPS pública.
+Abra [`localhost:5173/?demo=1`](http://localhost:5173/?demo=1) para explorar os relatórios com dados fictícios. Para configurar um workspace local, copie [`.dev.vars.example`](.dev.vars.example) para `.dev.vars` e preencha `WORKSPACE_SETUP_KEY`. Rode `npm run db:local`, inicie ou reinicie o servidor e abra [`localhost:5173`](http://localhost:5173/) para criar o administrador. Para receber webhooks de um gateway externo, use uma URL HTTPS pública.
 
 ## Perguntas frequentes
 
-**De onde vêm os números?** O Meta Ads fornece investimento e métricas de anúncios. Os gateways enviam transações por webhook. O Selfmetric captura identificadores do Google e do TikTok, mas não importa relatórios de anúncios dessas plataformas.
+**O lucro mostrado é o lucro final da operação?** É uma estimativa: receita líquida dos pedidos aprovados, menos gasto com anúncios e impostos estimados. Custos operacionais e alíquotas personalizadas ficam fora do cálculo.
 
-**Quando uma venda pode ser atribuída a uma visita?** O Selfmetric aproveita os parâmetros enviados pelo gateway. Se eles faltarem, o checkout precisa devolver o identificador do visitante (`rt_vid`) dentro da janela configurada. Sem esse identificador, não há recuperação da visita.
+**Preciso trocar de checkout?** Se o seu gateway envia os campos necessários por webhook, você pode usar um dos modelos ou configurar o seu. O Selfmetric registra os eventos recebidos e não busca o histórico pela API do gateway.
 
-**O lucro mostrado é o lucro final?** É uma estimativa que parte da receita líquida aprovada e desconta investimento e impostos estimados. Custos operacionais e alíquotas personalizadas não entram na conta.
+**Dá para atribuir uma venda que chegou sem UTMs?** O Selfmetric pode recuperar os parâmetros da visita se o checkout devolver o identificador `rt_vid` e a visita estiver na janela configurada. Você pode escolher primeiro ou último clique. Se o gateway não enviar as UTMs nem devolver o identificador, o painel não consegue recuperar a visita.
 
-**Onde ficam meus dados?** No D1 da sua instalação. Credenciais são criptografadas com uma chave guardada em um Durable Object privado. Payloads de webhook podem conter dados do comprador e ficam criptografados durante a janela de reprocessamento. Configure a coleta e o consentimento de acordo com as regras aplicáveis à sua operação.
+**Onde ficam meus dados?** O banco D1 fica na sua conta Cloudflare. As credenciais e os payloads de webhook são criptografados. Os payloads podem conter dados do comprador e ficam disponíveis para reprocessamento por até sete dias. Configure a coleta e o consentimento conforme as regras que se aplicam à sua operação.
 
 ## Desenvolvimento
 
@@ -75,4 +85,4 @@ npm test
 npm run build
 ```
 
-Se encontrar um problema, abra uma issue com o comportamento observado, a versão e passos para verificar. Não inclua tokens, URLs secretas de webhook nem dados reais de clientes.
+Se encontrar um problema, abra uma issue com o comportamento observado, a versão e os passos para reproduzir. Não inclua tokens, URLs secretas de webhook nem dados reais de clientes.
