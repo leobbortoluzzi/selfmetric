@@ -38,7 +38,8 @@ middleware de acesso e as rotas. `worker/types.ts` define o contrato dos binding
 e do contexto HTTP, usando o `Env` gerado pelo Wrangler.
 
 - `worker/middleware/access.ts`: inicialização do banco e controle de acesso às
-  rotas privadas. Deve ser registrado antes das rotas.
+  rotas privadas. No login, valida a origem e chama `auth/login-rate-limit.ts`
+  antes de qualquer acesso ao D1. Deve ser registrado antes das rotas.
 - `worker/auth/session.ts`: conta administrativa, emissão e persistência de sessões.
 - `worker/routes/`: autenticação, integrações, analytics, vendas, sincronização e
   conexões, captura e recebimento de webhooks. O primeiro acesso exige um
@@ -56,6 +57,16 @@ e do contexto HTTP, usando o `Env` gerado pelo Wrangler.
 - `src/lib/webhook-config.ts`: presets, seletores declarativos, validação e normalização compartilhada com a prévia.
 - `migrations/0006_unified_webhooks.sql`: conexões, versões, sessões, amostras e entregas; unicidade de vendas por plataforma/origem/pedido.
 - `database.ts` e `migrations/`: registro e aplicação das migrations D1.
+- `queue-health.ts` registra falhas de transporte deduplicadas por mensagem e
+  tentativa. Combina as observações com os estados de ingestão e sincronização
+  no D1; não consulta o tamanho físico da fila de falhas.
+- `scheduled.ts` executa tracking, CAPI, recuperação de webhooks e `retention.ts`
+  independentemente. Registra o resultado de cada tarefa no D1 sem deixar que
+  um disparo mais antigo sobrescreva o estado de um mais recente.
+- `/api/operations/queue` e `/api/operations/installation` exigem sessão e não
+  são cacheados. A checagem do cofre só verifica se há uma chave válida, sem
+  criá-la ou retorná-la. A migração 0009 adiciona o esquema das observações e
+  das execuções agendadas.
 
 Rotas não devem importar a aplicação que as registra. Consultas e serviços não
 importam componentes React. Tipos de apresentação não substituem valores do
@@ -69,13 +80,18 @@ Durable Object para criptografar as credenciais.
 ## Estilos e validação
 
 `src/index.css` registra as dependências e a ordem da cascata. `foundation.css`
-define a paleta neutra e a base, e `theme.css` mapeia os tokens para o Tailwind.
-A interface usa branco para a área de leitura, cinza para a navegação e preto
-para ações principais. Bricolage Grotesque é servida pelo próprio app; cor
-é reservada a estados de sucesso, atenção e erro. `design-system.css` define o acabamento compartilhado e `reports.css`
-organiza filtros, indicadores e gráficos.
+concentra os tokens e `theme.css` os mapeia para o Tailwind. O painel usa fundo
+azul-gelo, superfícies brancas e azul para ações, foco e seleção. O lucro estimado
+recebe uma superfície azul clara, distinta dos botões. Verde, âmbar e vermelho
+continuam indicando sucesso, atenção e erro, junto aos rótulos de estado.
+O app serve as fontes variáveis Geist para a interface e Geist Mono para código
+localmente, sem consultar um serviço de fontes no navegador
+([licença OFL](../public/licenses/geist.txt)). `design-system.css` define o
+acabamento compartilhado, e `reports.css` organiza filtros, indicadores e
+gráficos. Receita usa traço azul contínuo; investimento usa traço violeta
+tracejado; as séries são consultadas uma por vez, também em tabela.
 O teste de contraste verifica as cores resolvidas e inclui os estilos finais
-de `design-system.css` e `webhooks.css`.
+de `design-system.css`, `webhooks.css` e `operations.css`.
 
 Execute `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` após
 alterar os limites entre módulos. Os testes cobrem fórmulas, filtros, ingestão,

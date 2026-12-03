@@ -10,7 +10,7 @@ O Selfmetric não cobra assinatura. A infraestrutura segue os limites e preços 
 
 [Veja como instalar](#instale-na-sua-cloudflare) · [Compare as alternativas](#selfmetric-utmify-e-outras-alternativas) · [Experimente com dados fictícios](#experimentar-localmente)
 
-![Visão geral do Selfmetric com dados fictícios, indicadores financeiros e gráfico diário](docs/audits/2026-12-02/overview-1440.png)
+![Visão geral do Selfmetric com dados fictícios, indicadores financeiros e gráfico diário](docs/screenshots/overview.png)
 
 ## Do investimento à venda
 
@@ -38,7 +38,7 @@ Se você anuncia no Meta e vende em um checkout como Hotmart ou Kiwify, compare 
 2. No formulário, preencha `WORKSPACE_SETUP_KEY` com uma chave privada de 64 caracteres hexadecimais minúsculos (`0–9`, `a–f`). Gere com `openssl rand -hex 32` ou com um gerenciador de senhas que aceite esse formato. Guarde a chave para o primeiro acesso.
 3. Quando o deploy terminar, abra a URL do Worker. Use a chave de instalação e escolha sua senha de administrador. A chave deixa de permitir cadastro depois que a conta existe.
 
-O fluxo cria uma cópia do repositório no seu GitHub e publica o painel e o Worker. A configuração inclui o banco D1, as filas de processamento e de falhas, o cofre de segredos e as tarefas agendadas. O comando de deploy aplica as migrações do banco.
+O fluxo cria uma cópia do repositório no seu GitHub e publica o painel e o Worker. A configuração inclui o banco D1, as filas de processamento e de falhas, o cofre de segredos, a proteção de login e as tarefas agendadas. O comando de deploy aplica as migrações do banco. Depois de entrar, confira **Segurança → Diagnóstico da instalação** e **Webhooks → Saúde da fila**.
 
 [Instalar pelo terminal](docs/cloudflare.md#instalação-manual) · [Atualizar uma instalação existente](docs/cloudflare.md#atualizar-uma-instalação-existente)
 
@@ -69,7 +69,7 @@ Abra [`localhost:5173/?demo=1`](http://localhost:5173/?demo=1) para explorar os 
 
 **Dá para atribuir uma venda que chegou sem UTMs?** O Selfmetric pode recuperar os parâmetros da visita se o checkout devolver o identificador `rt_vid` e a visita estiver na janela configurada. Você pode escolher primeiro ou último clique. Se o gateway não enviar as UTMs nem devolver o identificador, o painel não consegue recuperar a visita.
 
-**Onde ficam meus dados?** O banco D1 fica na sua conta Cloudflare. As credenciais e os payloads de webhook são criptografados. Os payloads podem conter dados do comprador e ficam disponíveis para reprocessamento por até sete dias. Configure a coleta e o consentimento conforme as regras que se aplicam à sua operação.
+**Onde ficam meus dados?** O banco D1 fica na sua conta Cloudflare. As credenciais e os payloads de webhook são criptografados. O Cron limpa os payloads das entregas finalizadas após sete dias, sem apagar o histórico de entregas. Configure a coleta e o consentimento conforme as regras que se aplicam à sua operação.
 
 ## Desenvolvimento
 

@@ -42,8 +42,9 @@ Há navegação por teclado nas abas, nomes acessíveis e foco visível. Campos 
   a ordenação por timestamp e precedência protege contra aprovações atrasadas.
 - Reembolso parcial é não suportado. Solicitação de reembolso e cancelamento de
   assinatura não desfazem compra. Evento sem regra explícita não altera vendas.
-- Payload de produção expira após 7 dias quando não está pendente/processando.
-  Histórico permanece; amostras expiradas são eliminadas no Cron. Segredos não
+- O Cron remove em lotes os payloads de produção recebidos há mais de sete dias,
+  exceto os de entregas pendentes ou em processamento. O histórico de entregas
+  permanece; amostras expiradas também são eliminadas no Cron. Segredos não
   retornam em campos de credenciais nem são escritos em logs de rotas. Logs automáticos de invocação são desativados para não armazenar URLs secretas, seguindo a [documentação Cloudflare](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
 
 ## Fontes oficiais e limites dos presets

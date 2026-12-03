@@ -7,6 +7,7 @@ import styles4 from "../src/styles/dashboard-theme.css?raw"
 import styles5 from "../src/styles/reports.css?raw"
 import styles6 from "../src/styles/tracking.css?raw"
 import webhooksCss from "../src/styles/webhooks.css?raw"
+import operationsCss from "../src/styles/operations.css?raw"
 import designSystemCss from "../src/styles/design-system.css?raw"
 
 const themeCss = [
@@ -18,6 +19,7 @@ const themeCss = [
   styles5,
   styles6,
   webhooksCss,
+  operationsCss,
   designSystemCss,
 ].join("\n")
 
@@ -138,11 +140,23 @@ describe.each([":root"])("%s theme contrast", (selector) => {
         contrast(color(`${tone}-ink`), color(`${tone}-surface`))
       ).toBeGreaterThanOrEqual(4.5)
     }
-    for (const tone of ["inverse-negative-ink", "inverse-muted-ink"]) {
+    for (const tone of ["key-result-ink", "key-result-muted", "negative-ink"]) {
       expect(
-        contrast(color(tone), color("primary-action"))
+        contrast(color(tone), color("key-result-surface"))
       ).toBeGreaterThanOrEqual(4.5)
     }
+  })
+
+  it("keeps hover actions and active navigation readable", () => {
+    expect(
+      contrast(color("primary-foreground"), color("brand-blue-hover"))
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrast(color("sidebar-accent-foreground"), color("sidebar-accent"))
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrast(color("primary-text"), color("selection-surface"))
+    ).toBeGreaterThanOrEqual(4.5)
   })
 
   it("keeps error text readable on cards and tinted alerts", () => {
@@ -161,19 +175,12 @@ describe.each([":root"])("%s theme contrast", (selector) => {
 describe("semantic theme colors", () => {
   it("resolves semantic roles to the current design palette", () => {
     const color = palette(":root")
-    expect(color("background")).toEqual([255, 255, 255])
-    expect(color("primary-action")).toEqual([17, 17, 17])
-    for (const role of [
-      "sidebar",
-      "foreground",
-      "muted-foreground",
-      "border",
-      "chart-revenue-stroke",
-      "chart-spend-stroke",
-    ]) {
-      const channels = color(role)
-      expect(new Set(channels).size, role).toBe(1)
-    }
+    expect(color("background")).toEqual([246, 248, 252])
+    expect(color("card")).toEqual([255, 255, 255])
+    expect(color("primary-action")).toEqual([21, 88, 213])
+    expect(color("sidebar-accent-foreground")).toEqual(color("primary-text"))
+    expect(color("sidebar-accent")).toEqual(color("selection-surface"))
+    expect(color("key-result-surface")).not.toEqual(color("primary-action"))
   })
 
   it("uses tokens instead of fixed colors in element rules", () => {
@@ -201,7 +208,8 @@ describe("semantic theme colors", () => {
     expect(themeCss).toMatch(
       /\.chart-area-revenue\s*\{\s*fill: var\(--chart-1\)/
     )
-    expect(themeCss).toMatch(/\.chart-area-spend\s*\{\s*fill: var\(--chart-3\)/)
+    expect(themeCss).toMatch(/\.chart-area-spend\s*\{\s*fill: var\(--chart-2\)/)
+    expect(themeCss).toContain("stroke-dasharray: 6 4")
   })
 
   it("uses the documented light color scheme", () => {

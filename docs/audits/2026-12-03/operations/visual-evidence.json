@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Operação e refinamento visual do Selfmetric. Comparação lado a lado com o painel administrativo Domains (1536 × 1024) e Webhooks (1800 × 950) do Mailflare local: fundo frio, seleção azul em pílula, hierarquia e linhas semânticas. Marca, tipografia, navegação e organização do Selfmetric foram preservadas.",
+  "platform": "web",
+  "sources": [
+    {
+      "path": "../../../../index.html",
+      "sha256": "39e7560f762657e8504dbe16ee558bdb279124376480e16afb481d035477a52b"
+    },
+    {
+      "path": "../../../../public/selfmetric.svg",
+      "sha256": "983f85ce34f288aab2b573b4d123f72b75d66bc83b051fc1b578c311a2472d61"
+    },
+    {
+      "path": "../../../../src/index.css",
+      "sha256": "b0ababad324632ab23bd0dc8430d61f231ef7a8b4f0969c10d25188b613eb6d0"
+    },
+    {
+      "path": "../../../../src/styles/controls.css",
+      "sha256": "0538e0e8ebd95edeb832a5149e9ba7511023192ffdd862da2a277658643f8d55"
+    },
+    {
+      "path": "../../../../src/styles/dashboard-base.css",
+      "sha256": "598fde9ddc3a777824f0025c4aab08105b97f90dc9088154e718a760bc5393e5"
+    },
+    {
+      "path": "../../../../src/styles/dashboard-theme.css",
+      "sha256": "b108528eafb9ed46db641087ea410f24421192ce662696158db8c695749610a2"
+    },
+    {
+      "path": "../../../../src/styles/design-system.css",
+      "sha256": "616ce7f64da1eae717fc3f5a61673eda8ebf7fcd1841367187c538a636ee22ef"
+    },
+    {
+      "path": "../../../../src/styles/foundation.css",
+      "sha256": "73d617d3642fc1a893b96c99269b8795482cc69b295127aeac81735d48bd80c2"
+    },
+    {
+      "path": "../../../../src/styles/operations.css",
+      "sha256": "b0b42a1a3345f93eca05f5c3bc752dc0c0c4d689cfa66c832743580601ef9713"
+    },
+    {
+      "path": "../../../../src/styles/reports.css",
+      "sha256": "b613691edcd51f06b1e41d9fd5e40e6f82485e360d6a2c810a08c42f5a648179"
+    },
+    {
+      "path": "../../../../src/styles/theme.css",
+      "sha256": "18369941de8eb2783d58e67be7474e552d194f07da4a95092f7354d3fa366b53"
+    },
+    {
+      "path": "../../../../src/styles/webhooks.css",
+      "sha256": "5551389f5331feb9d3c5808a1baaa62fcc94e59cccdbb1600808d936b36ce869"
+    },
+    {
+      "path": "../../../../src/components/dashboard/dashboard-app.tsx",
+      "sha256": "4d5852e85fb0b48f325745b62ad47e3e768a1bca22080a2f99ad847b460c4fff"
+    },
+    {
+      "path": "../../../../src/components/dashboard/dashboard-content.tsx",
+      "sha256": "f9169c1abf543a4abfa7b09cbd6f2f5bd645c1c1eddfdcc217826710279c3f32"
+    },
+    {
+      "path": "../../../../src/components/dashboard/dashboard-sidebar.tsx",
+      "sha256": "0ce8e063111ef9b6a3f148bbc3188dc5b800c5d1f7e91be0cbb9a0f0ac7494fb"
+    },
+    {
+      "path": "../../../../src/components/dashboard/dashboard-topbar.tsx",
+      "sha256": "472f0ae1947cb1e9eedf89702e9703f3c6092a78cc01b819d73dce81ff299161"
+    },
+    {
+      "path": "../../../../src/components/dashboard/operations-panel.tsx",
+      "sha256": "d77ad1de77f93de99a4bbb956f7e9b310d9c7f93d17404b204c1baac20ab72a0"
+    },
+    {
+      "path": "../../../../src/components/dashboard/queue-health-panel.tsx",
+      "sha256": "9e3e37233cc744d88ae4e380cd76e3386024e676ba2772bc1f98ec75b4f10b55"
+    },
+    {
+      "path": "../../../../src/components/dashboard/installation-health-panel.tsx",
+      "sha256": "28c8cb960c965c729edcb7076372cf7c67ea3662f18a1bef147edb761ea48c37"
+    },
+    {
+      "path": "../../../../src/components/dashboard/overview-page.tsx",
+      "sha256": "1476e342475bb65358706717ccd2287389bc028c722513e1994881eda42cfe83"
+    },
+    {
+      "path": "../../../../src/components/dashboard/performance-chart.tsx",
+      "sha256": "02c1a3c26170b8212ee440d3e7563bd7c6bc4fbbb8ff8c162a6fc4001df2e049"
+    },
+    {
+      "path": "../../../../src/components/dashboard/security-page.tsx",
+      "sha256": "f30a4b45fb30806f7da69a16e7aa595cc10d640e9cfe6c171d46c0ab065a312c"
+    },
+    {
+      "path": "../../../../src/components/dashboard/webhooks-page.tsx",
+      "sha256": "fd16a9e7dfe7ed5d1fdf999dd8aee2cece5d749eb2347b845ac390759f83d539"
+    },
+    {
+      "path": "../../../../src/hooks/use-report-query.ts",
+      "sha256": "903d2fba610e912f451994587e995241212ab99a9204b2d57ffacfc65ccf96e7"
+    },
+    {
+      "path": "../../../../src/lib/operation-date.ts",
+      "sha256": "6dc70aaf1c3aabef66b9d15ca4001b06c6ae034193110721ade4f8d7dd160a35"
+    },
+    {
+      "path": "../../../../src/lib/installation-health.ts",
+      "sha256": "e15a5112fa9c6cf5619ffdbbd8b1c492ba1c447a11e5371b4615e9ed5fb9cc9d"
+    },
+    {
+      "path": "../../../../src/lib/queue-health.ts",
+      "sha256": "74ea16c1b667449c0c17db5326322bf60cf7f75f25049034c7c98dc8005aadef"
+    },
+    {
+      "path": "../../../../wrangler.jsonc",
+      "sha256": "107265b4c3fadd38cff647cf83bd31780c1a4306ef59d8767ccc51783e5c1e2d"
+    },
+    {
+      "path": "../../../../migrations/0009_queue_health.sql",
+      "sha256": "d5d25fa53c233ac2fe68f69f03667075077583986c287e4b297570a91854d69a"
+    },
+    {
+      "path": "../../../../worker/installation-health.ts",
+      "sha256": "c085f21d254d75c44a1286256398307c1485ff705c46cc36670033d5ae0fb71e"
+    },
+    {
+      "path": "../../../../worker/queue-health.ts",
+      "sha256": "f5b114649c2a6dc2eb6acde5174ea8ab3d5580a2d9800d2f880844d3a87e3527"
+    },
+    {
+      "path": "../../../../worker/scheduled.ts",
+      "sha256": "c75665526481432e3cfb11c1b7c9201a7fd531278816e5032332949e98188559"
+    },
+    {
+      "path": "../../../../worker/retention.ts",
+      "sha256": "5be68dfc1c93ae65b4711241e0294e548bb34f97fb701ff8d7fb632b4106b00d"
+    }
+  ],
+  "comparison": "existing-system",
+  "requiredChecks": [
+    {
+      "id": "installation-initial",
+      "kind": "visual"
+    },
+    {
+      "id": "installation-cron",
+      "kind": "interaction"
+    },
+    {
+      "id": "retention-mobile",
+      "kind": "interaction"
+    },
+    {
+      "id": "queue-mobile",
+      "kind": "visual"
+    },
+    {
+      "id": "queue-desktop",
+      "kind": "visual"
+    },
+    {
+      "id": "queue-error",
+      "kind": "interaction"
+    },
+    {
+      "id": "overview",
+      "kind": "visual"
+    }
+  ],
+  "checks": [
+    {
+      "id": "installation-initial",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Diagnóstico antes do primeiro disparo",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "D1 responde, bindings visíveis, cofre sem chave e 4 tarefas sem execução.",
+      "artifacts": [
+        {
+          "path": "installation-initial-1536.png",
+          "kind": "image",
+          "sha256": "4d2042e481c6d3e2c3cb807c8ac75e852dc82a843055e75121ff02bee50cf6d8"
+        }
+      ]
+    },
+    {
+      "id": "installation-cron",
+      "kind": "interaction",
+      "status": "pass",
+      "state": "Após o disparo local do Cron",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "As quatro tarefas mudaram para Executada e a API registrou a remoção de uma sessão vencida.",
+      "steps": [
+        "Disparar o Cron no Wrangler local",
+        "Acionar Atualizar no diagnóstico",
+        "Verificar quatro estados e a contagem enviada pela API"
+      ],
+      "artifacts": [
+        {
+          "path": "installation-cron-1536.png",
+          "kind": "image",
+          "sha256": "b69571f0cd0b8674fdb9740c5bd9aa595990d256ae2011cde3ee4e640bed617b"
+        }
+      ]
+    },
+    {
+      "id": "retention-mobile",
+      "kind": "interaction",
+      "status": "pass",
+      "state": "Detalhes da retenção expandidos pelo teclado",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "As políticas e o resultado da limpeza ficam legíveis e não exigem rolagem horizontal.",
+      "steps": [
+        "Focar o resumo da retenção",
+        "Pressionar Enter",
+        "Conferir o detalhamento e a linha de sessões expiradas"
+      ],
+      "artifacts": [
+        {
+          "path": "retention-390.png",
+          "kind": "image",
+          "sha256": "a63a89d0c219a4847c30b2642d11679c78a30ff7cd732c13990cc30bebd307ca"
+        }
+      ]
+    },
+    {
+      "id": "queue-mobile",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Fila com retentativa e esgotamento sintéticos em D1",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "Os rótulos e as contagens ocupam linhas distintas, sem rolagem horizontal e sem esconder a ressalva sobre a DLQ.",
+      "artifacts": [
+        {
+          "path": "queue-390.png",
+          "kind": "image",
+          "sha256": "3302cacd7fa369e89b31d0191615e4916e499729aa4d108b1de14f0de49c5abe"
+        }
+      ]
+    },
+    {
+      "id": "queue-desktop",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Fila com retentativa e esgotamento sintéticos em D1",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "As três cargas aparecem com contagens e tons distintos, sem depender só de cor.",
+      "artifacts": [
+        {
+          "path": "queue-1536.png",
+          "kind": "image",
+          "sha256": "1ab12be097c308bba3cc438ccd69559e369174af4a8426cbe00ea102ef526faf"
+        }
+      ]
+    },
+    {
+      "id": "queue-error",
+      "kind": "interaction",
+      "status": "pass",
+      "state": "Erro HTTP simulado apenas na consulta da fila",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 320,
+        "height": 760
+      },
+      "observed": "A mensagem de erro e o botão de nova tentativa cabem a 320 px.",
+      "steps": [
+        "Simular HTTP 503 na próxima consulta",
+        "Acionar Atualizar",
+        "Ver aviso de erro",
+        "Atualizar de novo e conferir recuperação com a API local"
+      ],
+      "artifacts": [
+        {
+          "path": "queue-error-320.png",
+          "kind": "image",
+          "sha256": "5726ea4ebbb5ca90319948b12b910ba9122dcb048c5f80f94aaa821649d30696"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Visão geral com dados fictícios",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "O fundo frio, a navegação azul e a fonte Bricolage aparecem também fora das telas operacionais.",
+      "artifacts": [
+        {
+          "path": "../../../screenshots/overview.png",
+          "kind": "image",
+          "sha256": "6328e34e241ff7a5b5f742c09d545750e4eaf36287a5a111cda8816bde8fd75c"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

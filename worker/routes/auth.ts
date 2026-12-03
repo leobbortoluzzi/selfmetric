@@ -101,8 +101,6 @@ app.post("/api/auth/setup", async (context) => {
 })
 
 app.post("/api/auth/login", async (context) => {
-  if (!hasSameOrigin(context))
-    return context.json({ error: "Origem da solicitação inválida." }, 403)
   const account = await dashboardAccount(context.env)
   if (!account) {
     return context.json(

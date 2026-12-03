@@ -1,0 +1,263 @@
+{
+  "observations": [
+    {
+      "label": "overview-desktop",
+      "url": "http://localhost:5175/?view=overview&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nINVESTIMENTO E RECEITA\nVisão geral.\n\nDo investimento à receita: entenda o resultado das suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842,35\n\nValor investido no Meta Ads, sem imposto estimado.\n\nReceita líquida\ni\nR$ 73.112,00\n\nVendas aprovadas; reembolsos e chargebacks excluídos.\n\nLucro estimado\ni\nR$ 44.152,64\n\nReceita menos investimento e impostos estimados.\n\nROAS\n3,35x\nReceita ÷ investimento\nROI estimado\n179,7%\nConsidera impostos estimados\nVendas aprovadas\n184\nMédia R$ 397,35 por venda\nRESULTADO AO LONGO DO TEMPO\nEvolução do resultado\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nPerdas e impostos estimados Ver composição do resultado\n16.328 cliques\n624.720 impressões\n3 contas de exemplo\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. A receita média considera vendas aprovadas, sem representar usuários distintos.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Campanhas",
+      "url": "http://localhost:5175/?view=campaigns&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nMETA ADS\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto e gateway · todos\nTodas as contas\nTodos os produtos\nTodos os gateways\nTodos os resultados\nLimpar filtros\nEntidades\n5\ncampanhas no filtro atual\nInvestimento\nR$ 21.842,35\nTotal no período selecionado\nReceita líquida\nR$ 72.648,00\nAtribuída às entidades listadas\nROAS consolidado\n3,33x\n184 vendas aprovadas atribuídas\nESTRUTURA DE ANÚNCIOS\nCampanhas 5\nCampanhas\nConjuntos\nAnúncios\n\tCampanha\n\tConta de anúncio\n\tInvestimento\n\tVendas\n\tReceita líquida\n\tLucro est.\n\tROAS\n\tCTR\n\t\n\t\n[ESCALA] Método Aurora • VSL 02\nAtiva\n·\nID 285401\n\t\nAD\nAurora Digital\n\tR$ 6.842,50\t64\tR$ 24.241,40\tR$ 15.089,10\t3,54x\t2,74%\t\n\n\t\n[CBO] Desafio 21 dias • Criativo UGC\nAtiva\n·\nID 285402\n\t\nCM\nCrescer Mais\n\tR$ 5.128,20\t48\tR$ 17.342,90\tR$ 10.533,10\t3,38x\t2,84%\t\n\n\t\n[ABO] Planner financeiro • Reels\nAtiva\n·\nID 285403\n\t\nAD\nAurora Digital\n\tR$ 3.986,10\t39\tR$ 12.672,00\tR$ 7.427,32\t3,18x\t2,62%\t\n\n\t\n[ESCALA] Inglês sem medo • UGC 04\nAtiva\n·\nID 285404\n\t\nPL\nProjeto Leve\n\tR$ 3.424,80\t22\tR$ 11.782,60\tR$ 7.222,74\t3,44x\t2,37%\t\n\n\t\n[TESTE] Ebook receitas leves • Estático\nPausada\n·\nID 285405\n\t\nCM\nCrescer Mais\n\tR$ 2.460,75\t11\tR$ 6.609,10\tR$ 3.444,21\t2,69x\t2,29%\t\nExibindo 1–5 de 5 linhas\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 860.015625,
+      "overflows": []
+    },
+    {
+      "label": "Vendas",
+      "url": "http://localhost:5175/?view=sales&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nRECEITA\nVendas.\n\nPedidos dos seus gateways, com origem e status em um só lugar.\n\nExportar\nReconciliar vendas\nDados de demonstração\nPedidos reais chegam pelos webhooks e pela reconciliação dos gateways.\nConfigurar gateways\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto, gateway e status · todos\nTodas as contas\nTodos os produtos\nTodos os status\nToda atribuição\nTodos os gateways\nLimpar filtros\nPedidos no período\n10\n7 aprovados\nReceita aprovada\nR$ 1.929,00\nReembolsos e chargebacks excluídos\nCom atribuição\n8 / 10\n80% vinculados a anúncios\nTicket médio\nR$ 275,57\nPedidos aprovados convertidos\nPedidos recebidos 10\nProduto / pedido\tValor líquido\tStatus\t\tData\tGateway\tAtribuição\n\nMétodo Aurora\nHP00294710\n\tR$ 397,00\t\nAprovada\t\n\tHoje, 10:42\t\nH\nHotmart\t\nVSL 02\n\nDesafio 21 dias\nKW00831294\n\tR$ 197,00\t\nAprovada\t\n\tHoje, 10:18\t\nK\nKiwify\t\nCriativo UGC\n\nPlanner financeiro\nHP00294698\n\tR$ 147,00\t\nAprovada\t\n\tHoje, 09:56\t\nH\nHotmart\t\nReels\n\nInglês sem medo\nKW00831261\n\tR$ 297,00\t\nAprovada\t\n\tHoje, 09:31\t\nK\nKiwify\t\nUGC 04\n\nMétodo Aurora\nHP00294642\n\tR$ 397,00\t\nReembolsada\t\n\tHoje, 09:02\t\nH\nHotmart\t\nVSL 02\n\nDesafio 21 dias\nKW00831190\n\tR$ 197,00\t\nAprovada\t\n\tHoje, 08:44\t\nK\nKiwify\tSem atribuição\n\nEbook receitas leves\nHP00294588\n\tR$ 67,00\t\nChargeback\t\n\tOntem, 22:17\t\nH\nHotmart\t\nEstático\n\nInglês sem medo\nKW00831134\n\tR$ 297,00\t\nAprovada\t\n\tOntem, 21:50\t\nK\nKiwify\t\nUGC 04\n\nMétodo Aurora\nHP00294521\n\tR$ 397,00\t\nAprovada\t\n\tOntem, 20:26\t\nH\nHotmart\t\nVSL 02\n\nPlanner financeiro\nKW00831096\n\tR$ 147,00\t\nAguardando\t\n\tOntem, 19:43\t\nK\nKiwify\tSem atribuição\nExibindo 1–10 de 10 transações demonstrativas\nReceita aprovada em BRL considera apenas conversões disponíveis. Reembolsos e chargebacks aparecem na lista e não entram no total aprovado. Os valores do exemplo são fictícios.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 916.609375,
+      "overflows": []
+    },
+    {
+      "label": "Funil",
+      "url": "http://localhost:5175/?view=funnel&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nCONVERSÃO\nFunil.\n\nVeja em quais etapas o tráfego avança até virar compra.\n\nReconciliar vendas\nAtualizar anúncios\nFunil de demonstração\nOs números exibidos são fictícios e servem apenas como exemplo.\nConfigurar integrações\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nEtapas do funil\nTaxas entre etapas agregadas. Impressões, cliques, páginas e checkouts vêm da Meta; compras vêm dos gateways. Não representa uma coorte de pessoas acompanhadas individualmente.\n01\nViu o anúncio\nImpressões · Meta Ads\n184.230\nBase\nImpressões no período\nMeta Ads\n02\nClicou\nCliques · Meta Ads\n5.412\n2,9%\nda etapa anterior\n2,9% do topo\n03\nViu a página\nVisualizações da página · Meta Ads · landing page views\n4.625\n85,5%\nda etapa anterior\n2,5% do topo\n04\nChegou ao checkout\nCheckouts iniciados · Meta Ads · checkouts\n872\n18,9%\nda etapa anterior\n0,5% do topo\n05\nEfetuou a compra\nCompras atribuídas · Gateways conectados\n149\n17,1%\nda etapa anterior\n0,1% do topo",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Integrações",
+      "url": "http://localhost:5175/?view=integrations&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nCONEXÕES\nIntegrações.\n\nConecte as fontes para reunir investimento e receita.\n\nCentral de ajuda\n\nUsa Cakto, Kirvano ou webhook próprio? Configurar em Tracking e CAPI\n\nNão foi possível consultar as conexões. O estado das fontes é desconhecido. Não foi possível consultar as configurações salvas. Tente novamente antes de substituir credenciais.\nTentar novamente\nMeta Ads\nHotmart\nKiwify\nMeta Ads\n\nConfigure seu aplicativo e conecte as contas de anúncio.\n\nAplicativo Meta\nDados do aplicativo criado no Meta for Developers.\nEstado desconhecido\nApp ID\nApp Secret\nVersão da Graph API\nSalvar aplicativo\nContas de anúncio\nAutorize o acesso às contas que deseja acompanhar.\nEstado desconhecido\n\nSalve o aplicativo ao lado e entre na Meta para escolher suas contas. Você pode conectar várias contas de anúncio.\n\nConectar contas\nAtualizar anúncios\n\nConfigure o aplicativo Meta para habilitar a conexão.\n\nCredenciais protegidas\nOs segredos ficam protegidos e não são exibidos novamente após salvar.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Atribuição",
+      "url": "http://localhost:5175/?view=attribution&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nATRIBUIÇÃO\nAtribuição.\n\nCompare a origem das vendas e a aprovação por forma de pagamento.\n\nExportar\nAtualizar relatório\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nLimpar filtros\n\nFiltros acima: vendas e receita, com datas de Brasília. A coleta própria aparece em um bloco separado, em UTC.\n\nEntre no workspace para consultar os relatórios de atribuição.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Tracking e CAPI",
+      "url": "http://localhost:5175/?view=tracking&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\n\nPara Meta Ads, Hotmart e Kiwify: Abrir integrações\n\nEntre no workspace para configurar tracking, pixels e novos gateways.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Segurança",
+      "url": "http://localhost:5175/?view=security&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nCONTA ADMINISTRATIVA\nSegurança.\n\nGerencie a senha de acesso ao seu dashboard.\n\nAlterar senha\nConfirme sua senha atual para escolher uma nova senha.\nSenha atual\nNova senha\n\nUse de 12 a 128 caracteres.\n\nConfirmar nova senha\nAlterar senha",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Visão geral-390",
+      "url": "http://localhost:5175/?view=overview&from=2026-09-18&to=2026-10-01",
+      "width": 390,
+      "docWidth": 390,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nINVESTIMENTO E RECEITA\nVisão geral.\n\nDo investimento à receita: entenda o resultado das suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842,35\nReceita líquida\ni\nR$ 73.112,00\nLucro estimado\ni\nR$ 44.152,64\nROAS\n3,35x\nReceita ÷ investimento\nROI estimado\n179,7%\nConsidera impostos estimados\nVendas aprovadas\n184\nMédia R$ 397,35 por venda\nRESULTADO AO LONGO DO TEMPO\nEvolução do resultado\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nPerdas e impostos estimados\nVer composição do resultado\n16.328 cliques\n624.720 impressões\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. A receita média considera vendas aprovadas, sem representar usuários distintos.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Campanhas-390",
+      "url": "http://localhost:5175/?view=campaigns&from=2026-09-18&to=2026-10-01",
+      "width": 390,
+      "docWidth": 390,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nMETA ADS\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto e gateway · todos\nLimpar filtros\nEntidades\n5\nInvestimento\nR$ 21.842,35\nReceita líquida\nR$ 72.648,00\nROAS consolidado\n3,33x\nESTRUTURA DE ANÚNCIOS\nCampanhas 5\nCampanhas\nConjuntos\nAnúncios\n\nDeslize a tabela para comparar todas as métricas. Os cabeçalhos ordenam os resultados.\n\n\tCampanha\n\tInvestimento\n\tVendas\n\tReceita líquida\n\tLucro est.\n\tROAS\n\t\n\t\n[ESCALA] Método Aurora • VSL 02\nAtiva\n·\nID 285401\n\tR$ 6.842,50\t64\tR$ 24.241,40\tR$ 15.089,10\t3,54x\t\n\n\t\n[CBO] Desafio 21 dias • Criativo UGC\nAtiva\n·\nID 285402\n\tR$ 5.128,20\t48\tR$ 17.342,90\tR$ 10.533,10\t3,38x\t\n\n\t\n[ABO] Planner financeiro • Reels\nAtiva\n·\nID 285403\n\tR$ 3.986,10\t39\tR$ 12.672,00\tR$ 7.427,32\t3,18x\t\n\n\t\n[ESCALA] Inglês sem medo • UGC 04\nAtiva\n·\nID 285404\n\tR$ 3.424,80\t22\tR$ 11.782,60\tR$ 7.222,74\t3,44x\t\n\n\t\n[TESTE] Ebook receitas leves • Estático\nPausada\n·\nID 285405\n\tR$ 2.460,75\t11\tR$ 6.609,10\tR$ 3.444,21\t2,69x\t\nExibindo 1–5 de 5 linhas\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 1098.25,
+      "overflows": []
+    },
+    {
+      "label": "Vendas-390",
+      "url": "http://localhost:5175/?view=sales&from=2026-09-18&to=2026-10-01",
+      "width": 390,
+      "docWidth": 390,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nRECEITA\nVendas.\n\nPedidos dos seus gateways, com origem e status em um só lugar.\n\nExportar\nReconciliar vendas\nDados de demonstração\nPedidos reais chegam pelos webhooks e pela reconciliação dos gateways.\nConfigurar gateways\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto, gateway e status · todos\nLimpar filtros\nPedidos no período\n10\nReceita aprovada\nR$ 1.929,00\nCom atribuição\n8 / 10\nTicket médio\nR$ 275,57\nPedidos recebidos 10\n\nDeslize para ver mais colunas ou abra os detalhes do pedido.\n\nProduto / pedido\tValor líquido\tStatus\t\n\nMétodo Aurora\nHP00294710\nHotmart · Hoje, 10:42\n\tR$ 397,00\t\nAprovada\t\n\n\nDesafio 21 dias\nKW00831294\nKiwify · Hoje, 10:18\n\tR$ 197,00\t\nAprovada\t\n\n\nPlanner financeiro\nHP00294698\nHotmart · Hoje, 09:56\n\tR$ 147,00\t\nAprovada\t\n\n\nInglês sem medo\nKW00831261\nKiwify · Hoje, 09:31\n\tR$ 297,00\t\nAprovada\t\n\n\nMétodo Aurora\nHP00294642\nHotmart · Hoje, 09:02\n\tR$ 397,00\t\nReembolsada\t\n\n\nDesafio 21 dias\nKW00831190\nKiwify · Hoje, 08:44\n\tR$ 197,00\t\nAprovada\t\n\n\nEbook receitas leves\nHP00294588\nHotmart · Ontem, 22:17\n\tR$ 67,00\t\nChargeback\t\n\n\nInglês sem medo\nKW00831134\nKiwify · Ontem, 21:50\n\tR$ 297,00\t\nAprovada\t\n\n\nMétodo Aurora\nHP00294521\nHotmart · Ontem, 20:26\n\tR$ 397,00\t\nAprovada\t\n\n\nPlanner financeiro\nKW00831096\nKiwify · Ontem, 19:43\n\tR$ 147,00\t\nAguardando\t\nExibindo 1–10 de 10 transações demonstrativas\nReceita aprovada em BRL considera apenas conversões disponíveis. Reembolsos e chargebacks aparecem na lista e não entram no total aprovado. Os valores do exemplo são fictícios.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 1081.9375,
+      "overflows": []
+    },
+    {
+      "label": "Funil-390",
+      "url": "http://localhost:5175/?view=funnel&from=2026-09-18&to=2026-10-01",
+      "width": 390,
+      "docWidth": 390,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nCONVERSÃO\nFunil.\n\nVeja em quais etapas o tráfego avança até virar compra.\n\nReconciliar vendas\nAtualizar anúncios\nFunil de demonstração\nOs números exibidos são fictícios e servem apenas como exemplo.\nConfigurar integrações\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nEtapas do funil\nTaxas entre etapas agregadas. Impressões, cliques, páginas e checkouts vêm da Meta; compras vêm dos gateways. Não representa uma coorte de pessoas acompanhadas individualmente.\n01\nViu o anúncio\nImpressões · Meta Ads\n184.230\nBase\nImpressões no período\n02\nClicou\nCliques · Meta Ads\n5.412\n2,9%\nda etapa anterior\n03\nViu a página\nVisualizações da página · Meta Ads · landing page views\n4.625\n85,5%\nda etapa anterior\n04\nChegou ao checkout\nCheckouts iniciados · Meta Ads · checkouts\n872\n18,9%\nda etapa anterior\n05\nEfetuou a compra\nCompras atribuídas · Gateways conectados\n149\n17,1%\nda etapa anterior",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Visão geral-320",
+      "url": "http://localhost:5175/?view=overview&from=2026-09-18&to=2026-10-01",
+      "width": 320,
+      "docWidth": 320,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nINVESTIMENTO E RECEITA\nVisão geral.\n\nDo investimento à receita: entenda o resultado das suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842,35\nReceita líquida\ni\nR$ 73.112,00\nLucro estimado\ni\nR$ 44.152,64\nROAS\n3,35x\nReceita ÷ investimento\nROI estimado\n179,7%\nConsidera impostos estimados\nVendas aprovadas\n184\nMédia R$ 397,35 por venda\nRESULTADO AO LONGO DO TEMPO\nEvolução do resultado\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nPerdas e impostos estimados\nVer composição do resultado\n16.328 cliques\n624.720 impressões\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. A receita média considera vendas aprovadas, sem representar usuários distintos.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Campanhas-320",
+      "url": "http://localhost:5175/?view=campaigns&from=2026-09-18&to=2026-10-01",
+      "width": 320,
+      "docWidth": 320,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nMETA ADS\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto e gateway · todos\nLimpar filtros\nEntidades\n5\nInvestimento\nR$ 21.842,35\nReceita líquida\nR$ 72.648,00\nROAS consolidado\n3,33x\nESTRUTURA DE ANÚNCIOS\nCampanhas 5\nCampanhas\nConjuntos\nAnúncios\n\nDeslize a tabela para comparar todas as métricas. Os cabeçalhos ordenam os resultados.\n\n\tCampanha\n\tInvestimento\n\tVendas\n\tReceita líquida\n\tLucro est.\n\tROAS\n\t\n\t\n[ESCALA] Método Aurora • VSL 02\nAtiva\n·\nID 285401\n\tR$ 6.842,50\t64\tR$ 24.241,40\tR$ 15.089,10\t3,54x\t\n\n\t\n[CBO] Desafio 21 dias • Criativo UGC\nAtiva\n·\nID 285402\n\tR$ 5.128,20\t48\tR$ 17.342,90\tR$ 10.533,10\t3,38x\t\n\n\t\n[ABO] Planner financeiro • Reels\nAtiva\n·\nID 285403\n\tR$ 3.986,10\t39\tR$ 12.672,00\tR$ 7.427,32\t3,18x\t\n\n\t\n[ESCALA] Inglês sem medo • UGC 04\nAtiva\n·\nID 285404\n\tR$ 3.424,80\t22\tR$ 11.782,60\tR$ 7.222,74\t3,44x\t\n\n\t\n[TESTE] Ebook receitas leves • Estático\nPausada\n·\nID 285405\n\tR$ 2.460,75\t11\tR$ 6.609,10\tR$ 3.444,21\t2,69x\t\nExibindo 1–5 de 5 linhas\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 1250.25,
+      "overflows": []
+    },
+    {
+      "label": "Vendas-320",
+      "url": "http://localhost:5175/?view=sales&from=2026-09-18&to=2026-10-01",
+      "width": 320,
+      "docWidth": 320,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nRECEITA\nVendas.\n\nPedidos dos seus gateways, com origem e status em um só lugar.\n\nExportar\nReconciliar vendas\nDados de demonstração\nPedidos reais chegam pelos webhooks e pela reconciliação dos gateways.\nConfigurar gateways\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto, gateway e status · todos\nLimpar filtros\nPedidos no período\n10\nReceita aprovada\nR$ 1.929,00\nCom atribuição\n8 / 10\nTicket médio\nR$ 275,57\nPedidos recebidos 10\n\nDeslize para ver mais colunas ou abra os detalhes do pedido.\n\nProduto / pedido\tValor líquido\tStatus\t\n\nMétodo Aurora\nHP00294710\nHotmart · Hoje, 10:42\n\tR$ 397,00\t\nAprovada\t\n\n\nDesafio 21 dias\nKW00831294\nKiwify · Hoje, 10:18\n\tR$ 197,00\t\nAprovada\t\n\n\nPlanner financeiro\nHP00294698\nHotmart · Hoje, 09:56\n\tR$ 147,00\t\nAprovada\t\n\n\nInglês sem medo\nKW00831261\nKiwify · Hoje, 09:31\n\tR$ 297,00\t\nAprovada\t\n\n\nMétodo Aurora\nHP00294642\nHotmart · Hoje, 09:02\n\tR$ 397,00\t\nReembolsada\t\n\n\nDesafio 21 dias\nKW00831190\nKiwify · Hoje, 08:44\n\tR$ 197,00\t\nAprovada\t\n\n\nEbook receitas leves\nHP00294588\nHotmart · Ontem, 22:17\n\tR$ 67,00\t\nChargeback\t\n\n\nInglês sem medo\nKW00831134\nKiwify · Ontem, 21:50\n\tR$ 297,00\t\nAprovada\t\n\n\nMétodo Aurora\nHP00294521\nHotmart · Ontem, 20:26\n\tR$ 397,00\t\nAprovada\t\n\n\nPlanner financeiro\nKW00831096\nKiwify · Ontem, 19:43\n\tR$ 147,00\t\nAguardando\t\nExibindo 1–10 de 10 transações demonstrativas\nReceita aprovada em BRL considera apenas conversões disponíveis. Reembolsos e chargebacks aparecem na lista e não entram no total aprovado. Os valores do exemplo são fictícios.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 1219.9375,
+      "overflows": []
+    },
+    {
+      "label": "Funil-320",
+      "url": "http://localhost:5175/?view=funnel&from=2026-09-18&to=2026-10-01",
+      "width": 320,
+      "docWidth": 320,
+      "visibleText": "Ir para o conteúdo\nDemonstração\nCONVERSÃO\nFunil.\n\nVeja em quais etapas o tráfego avança até virar compra.\n\nReconciliar vendas\nAtualizar anúncios\nFunil de demonstração\nOs números exibidos são fictícios e servem apenas como exemplo.\nConfigurar integrações\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nEtapas do funil\nTaxas entre etapas agregadas. Impressões, cliques, páginas e checkouts vêm da Meta; compras vêm dos gateways. Não representa uma coorte de pessoas acompanhadas individualmente.\n01\nViu o anúncio\nImpressões · Meta Ads\n184.230\nBase\nImpressões no período\n02\nClicou\nCliques · Meta Ads\n5.412\n2,9%\nda etapa anterior\n03\nViu a página\nVisualizações da página · Meta Ads · landing page views\n4.625\n85,5%\nda etapa anterior\n04\nChegou ao checkout\nCheckouts iniciados · Meta Ads · checkouts\n872\n18,9%\nda etapa anterior\n05\nEfetuou a compra\nCompras atribuídas · Gateways conectados\n149\n17,1%\nda etapa anterior",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Visão geral-768",
+      "url": "http://localhost:5175/?view=overview&from=2026-09-18&to=2026-10-01",
+      "width": 768,
+      "docWidth": 768,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nINVESTIMENTO E RECEITA\nVisão geral.\n\nDo investimento à receita: entenda o resultado das suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842,35\n\nValor investido no Meta Ads, sem imposto estimado.\n\nReceita líquida\ni\nR$ 73.112,00\n\nVendas aprovadas; reembolsos e chargebacks excluídos.\n\nLucro estimado\ni\nR$ 44.152,64\n\nReceita menos investimento e impostos estimados.\n\nROAS\n3,35x\nReceita ÷ investimento\nROI estimado\n179,7%\nConsidera impostos estimados\nVendas aprovadas\n184\nMédia R$ 397,35 por venda\nRESULTADO AO LONGO DO TEMPO\nEvolução do resultado\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nPerdas e impostos estimados Ver composição do resultado\n16.328 cliques\n624.720 impressões\n3 contas de exemplo\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. A receita média considera vendas aprovadas, sem representar usuários distintos.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "Campanhas-768",
+      "url": "http://localhost:5175/?view=campaigns&from=2026-09-18&to=2026-10-01",
+      "width": 768,
+      "docWidth": 768,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nMETA ADS\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto e gateway · todos\nTodas as contas\nTodos os produtos\nTodos os gateways\nTodos os resultados\nLimpar filtros\nEntidades\n5\ncampanhas no filtro atual\nInvestimento\nR$ 21.842,35\nTotal no período selecionado\nReceita líquida\nR$ 72.648,00\nAtribuída às entidades listadas\nROAS consolidado\n3,33x\n184 vendas aprovadas atribuídas\nESTRUTURA DE ANÚNCIOS\nCampanhas 5\nCampanhas\nConjuntos\nAnúncios\n\tCampanha\n\tConta de anúncio\n\tInvestimento\n\tVendas\n\tReceita líquida\n\tLucro est.\n\tROAS\n\tCTR\n\t\n\t\n[ESCALA] Método Aurora • VSL 02\nAtiva\n·\nID 285401\n\t\nAD\nAurora Digital\n\tR$ 6.842,50\t64\tR$ 24.241,40\tR$ 15.089,10\t3,54x\t2,74%\t\n\n\t\n[CBO] Desafio 21 dias • Criativo UGC\nAtiva\n·\nID 285402\n\t\nCM\nCrescer Mais\n\tR$ 5.128,20\t48\tR$ 17.342,90\tR$ 10.533,10\t3,38x\t2,84%\t\n\n\t\n[ABO] Planner financeiro • Reels\nAtiva\n·\nID 285403\n\t\nAD\nAurora Digital\n\tR$ 3.986,10\t39\tR$ 12.672,00\tR$ 7.427,32\t3,18x\t2,62%\t\n\n\t\n[ESCALA] Inglês sem medo • UGC 04\nAtiva\n·\nID 285404\n\t\nPL\nProjeto Leve\n\tR$ 3.424,80\t22\tR$ 11.782,60\tR$ 7.222,74\t3,44x\t2,37%\t\n\n\t\n[TESTE] Ebook receitas leves • Estático\nPausada\n·\nID 285405\n\t\nCM\nCrescer Mais\n\tR$ 2.460,75\t11\tR$ 6.609,10\tR$ 3.444,21\t2,69x\t2,29%\t\nExibindo 1–5 de 5 linhas\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 1160.28125,
+      "overflows": []
+    },
+    {
+      "label": "Vendas-768",
+      "url": "http://localhost:5175/?view=sales&from=2026-09-18&to=2026-10-01",
+      "width": 768,
+      "docWidth": 768,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nRECEITA\nVendas.\n\nPedidos dos seus gateways, com origem e status em um só lugar.\n\nExportar\nReconciliar vendas\nDados de demonstração\nPedidos reais chegam pelos webhooks e pela reconciliação dos gateways.\nConfigurar gateways\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta, produto, gateway e status · todos\nTodas as contas\nTodos os produtos\nTodos os status\nToda atribuição\nTodos os gateways\nLimpar filtros\nPedidos no período\n10\n7 aprovados\nReceita aprovada\nR$ 1.929,00\nReembolsos e chargebacks excluídos\nCom atribuição\n8 / 10\n80% vinculados a anúncios\nTicket médio\nR$ 275,57\nPedidos aprovados convertidos\nPedidos recebidos 10\nProduto / pedido\tValor líquido\tStatus\t\tData\tGateway\tAtribuição\n\nMétodo Aurora\nHP00294710\n\tR$ 397,00\t\nAprovada\t\n\tHoje, 10:42\t\nH\nHotmart\t\nVSL 02\n\nDesafio 21 dias\nKW00831294\n\tR$ 197,00\t\nAprovada\t\n\tHoje, 10:18\t\nK\nKiwify\t\nCriativo UGC\n\nPlanner financeiro\nHP00294698\n\tR$ 147,00\t\nAprovada\t\n\tHoje, 09:56\t\nH\nHotmart\t\nReels\n\nInglês sem medo\nKW00831261\n\tR$ 297,00\t\nAprovada\t\n\tHoje, 09:31\t\nK\nKiwify\t\nUGC 04\n\nMétodo Aurora\nHP00294642\n\tR$ 397,00\t\nReembolsada\t\n\tHoje, 09:02\t\nH\nHotmart\t\nVSL 02\n\nDesafio 21 dias\nKW00831190\n\tR$ 197,00\t\nAprovada\t\n\tHoje, 08:44\t\nK\nKiwify\tSem atribuição\n\nEbook receitas leves\nHP00294588\n\tR$ 67,00\t\nChargeback\t\n\tOntem, 22:17\t\nH\nHotmart\t\nEstático\n\nInglês sem medo\nKW00831134\n\tR$ 297,00\t\nAprovada\t\n\tOntem, 21:50\t\nK\nKiwify\t\nUGC 04\n\nMétodo Aurora\nHP00294521\n\tR$ 397,00\t\nAprovada\t\n\tOntem, 20:26\t\nH\nHotmart\t\nVSL 02\n\nPlanner financeiro\nKW00831096\n\tR$ 147,00\t\nAguardando\t\n\tOntem, 19:43\t\nK\nKiwify\tSem atribuição\nExibindo 1–10 de 10 transações demonstrativas\nReceita aprovada em BRL considera apenas conversões disponíveis. Reembolsos e chargebacks aparecem na lista e não entram no total aprovado. Os valores do exemplo são fictícios.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "firstRow": 1249.609375,
+      "overflows": []
+    },
+    {
+      "label": "Funil-768",
+      "url": "http://localhost:5175/?view=funnel&from=2026-09-18&to=2026-10-01",
+      "width": 768,
+      "docWidth": 768,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nTodas as contas\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDemonstração\nCONVERSÃO\nFunil.\n\nVeja em quais etapas o tráfego avança até virar compra.\n\nReconciliar vendas\nAtualizar anúncios\nFunil de demonstração\nOs números exibidos são fictícios e servem apenas como exemplo.\nConfigurar integrações\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nEtapas do funil\nTaxas entre etapas agregadas. Impressões, cliques, páginas e checkouts vêm da Meta; compras vêm dos gateways. Não representa uma coorte de pessoas acompanhadas individualmente.\n01\nViu o anúncio\nImpressões · Meta Ads\n184.230\nBase\nImpressões no período\n02\nClicou\nCliques · Meta Ads\n5.412\n2,9%\nda etapa anterior\n03\nViu a página\nVisualizações da página · Meta Ads · landing page views\n4.625\n85,5%\nda etapa anterior\n04\nChegou ao checkout\nCheckouts iniciados · Meta Ads · checkouts\n872\n18,9%\nda etapa anterior\n05\nEfetuou a compra\nCompras atribuídas · Gateways conectados\n149\n17,1%\nda etapa anterior",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "overview-empty",
+      "url": "http://localhost:5175/?view=overview&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nConsulta concluída · sincronização não verificada\nINVESTIMENTO E RECEITA\nVisão geral.\n\nDo investimento à receita: entenda o resultado das suas campanhas.\n\nAtualizar anúncios\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nConecte investimento e vendas\nConecte a Meta e seus gateways para acompanhar o resultado das campanhas.\nConectar fontes\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. A receita média considera vendas aprovadas, sem representar usuários distintos.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "tracking-settings",
+      "url": "http://localhost:5175/?view=tracking&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nConsulta concluída · sincronização não verificada\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\n\nPara Meta Ads, Hotmart e Kiwify: Abrir integrações\n\nColeta e atribuição\nPixels e CAPI\nGateways\n1. Configurar coleta e atribuição\nDefina onde os eventos são coletados e como a origem das compras é recuperada.\nAtivar coleta própria\nPáginas e checkout\n\nInforme apenas os domínios, um por linha, sem caminhos ou parâmetros.\n\nPáginas de vendas\nCheckout que recebe os parâmetros\nRecuperação da origem\n\nEscolha qual clique será associado à compra e por quanto tempo ele será considerado.\n\nJanela de atribuição (dias)\nModelo\nÚltimo clique\nDetecção de eventos e sincronização automática Opcional\nSalvar tracking\n2. Instalar nas páginas\nCole o script nas páginas autorizadas, antes de fechar a tag head.\n<script src=\"http://localhost:5175/t.js\" defer></script>\nCopiar script\n\nA recuperação da origem exige que o gateway devolva o parâmetro rt_vid no webhook.\n\nIdentificar os anúncios\nCole estes parâmetros de URL nos anúncios Meta para identificar campanha, conjunto e anúncio.\nutm_source={{site_source_name}}&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}\nCopiar parâmetros\n3. Verificar recebimento\nDepois de salvar e instalar, visite uma página autorizada. Esta consulta mostra PageViews do workspace de hoje (UTC), sem identificar um domínio específico.\nVerificar eventos recebidos\n\nAtive e salve a coleta própria antes de verificar.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "pixels-empty",
+      "url": "http://localhost:5175/?view=tracking&from=2026-09-18&to=2026-10-01",
+      "width": 1440,
+      "docWidth": 1440,
+      "visibleText": "Ir para o conteúdo\nselfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nConsulta concluída · sincronização não verificada\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\n\nPara Meta Ads, Hotmart e Kiwify: Abrir integrações\n\nColeta e atribuição\nPixels e CAPI\nGateways\nEntregas recentes\nStatus dos eventos enviados à Meta por seus pixels.\nReenviar falhas\nNenhum evento enfileirado\nAs entregas aparecerão aqui quando um pixel ativo receber eventos.\nAdicionar pixel\nInforme as credenciais e escolha quais eventos e valores enviar.\nNome\nID do pixel\nToken de acesso CAPI\nValor da compra\nReceita líquida/comissão\nIP do visitante\nIPv6 ou IPv4\nCódigo de teste (opcional)\nEventos enviados\nCompra\nVisualização de página\nVisualização de conteúdo\nInício de checkout\nLead\nAdição ao carrinho\nPixel ativo\nAdicionar pixel",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "pixels-mobile",
+      "url": "http://localhost:5175/?view=tracking&from=2026-09-18&to=2026-10-01",
+      "width": 390,
+      "docWidth": 390,
+      "visibleText": "Ir para o conteúdo\nConsulta concluída · sincronização não verificada\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\n\nPara Meta Ads, Hotmart e Kiwify: Abrir integrações\n\nColeta e atribuição\nPixels e CAPI\nGateways\nEntregas recentes\nStatus dos eventos enviados à Meta por seus pixels.\nReenviar falhas\nNenhum evento enfileirado\nAs entregas aparecerão aqui quando um pixel ativo receber eventos.\nAdicionar pixel\nInforme as credenciais e escolha quais eventos e valores enviar.\nNome\nID do pixel\nToken de acesso CAPI\nValor da compra\nReceita líquida/comissão\nIP do visitante\nIPv6 ou IPv4\nCódigo de teste (opcional)\nEventos enviados\nCompra\nVisualização de página\nVisualização de conteúdo\nInício de checkout\nLead\nAdição ao carrinho\nPixel ativo\nAdicionar pixel",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    },
+    {
+      "label": "overview-error",
+      "url": "http://localhost:5175/?view=overview&from=2026-09-18&to=2026-10-01",
+      "width": 390,
+      "docWidth": 390,
+      "visibleText": "Ir para o conteúdo\nFalha na consulta\nINVESTIMENTO E RECEITA\nVisão geral.\n\nDo investimento à receita: entenda o resultado das suas campanhas.\n\nAtualizar anúncios\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nFalha simulada ao consultar dados. Nenhum resultado pode ser confirmado agora.\nTentar novamente\nDados indisponíveis\nTente consultar novamente para ver investimento, receita e lucro.\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. A receita média considera vendas aprovadas, sem representar usuários distintos.",
+      "heading": "300",
+      "canvas": "rgb(253, 252, 252)",
+      "overflows": []
+    }
+  ],
+  "errors": []
+}

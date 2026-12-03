@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Overview",
+    "styles": []
+  },
+  {
+    "name": "Campanhas",
+    "styles": []
+  },
+  {
+    "name": "Vendas",
+    "styles": []
+  },
+  {
+    "name": "Funil",
+    "styles": []
+  },
+  {
+    "name": "Integrações",
+    "styles": []
+  },
+  {
+    "name": "Atribuição",
+    "styles": []
+  },
+  {
+    "name": "Tracking e CAPI",
+    "styles": []
+  },
+  {
+    "name": "Segurança",
+    "styles": []
+  },
+  {
+    "name": "Tracking live",
+    "styles": []
+  },
+  {
+    "name": "Pixels live",
+    "styles": []
+  },
+  {
+    "name": "Gateways",
+    "styles": []
+  }
+]

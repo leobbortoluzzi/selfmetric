@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "name": "pixel form appears only after Add",
+      "passed": true
+    },
+    {
+      "name": "pixels-list 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "new pixel name receives focus",
+      "passed": true
+    },
+    {
+      "name": "pixel-configuration 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "pixel-bindings 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "pixel-bindings 768px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "pixel-bindings 390px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "pixel-bindings 320px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "pixel saves page and product scope",
+      "passed": true
+    },
+    {
+      "name": "retry targets one delivery and pixel",
+      "passed": true
+    },
+    {
+      "name": "pixel-events 390px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Meta Ads is absent from main navigation",
+      "passed": true
+    },
+    {
+      "name": "Meta Ads is in account menu",
+      "passed": true
+    },
+    {
+      "name": "meta-token 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "meta-token 390px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "meta-token 320px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "token connection saves chosen account",
+      "passed": true
+    },
+    {
+      "name": "visits-list 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "visits-list 390px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "visits-list 320px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "visit-journey 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "visit-journey 390px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "visit-journey 320px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "visit opens linked order details",
+      "passed": true
+    },
+    {
+      "name": "Meta funnel has five stages",
+      "passed": true
+    },
+    {
+      "name": "all-access funnel has three stages",
+      "passed": true
+    },
+    {
+      "name": "account filter is limited to Meta funnel",
+      "passed": true
+    },
+    {
+      "name": "funnel filters persist in URL",
+      "passed": true
+    },
+    {
+      "name": "funnel-all 1440px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "funnel-all 768px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "funnel-all 390px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "funnel-all 320px without horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "Tracking no longer contains pixel form",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

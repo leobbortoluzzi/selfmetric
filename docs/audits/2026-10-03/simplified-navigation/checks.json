@@ -1,0 +1,133 @@
+{
+  "checks": [
+    {
+      "name": "Tracking and attribution removed from navigation",
+      "passed": true
+    },
+    {
+      "name": "saving keeps pixel open for installation",
+      "passed": true
+    },
+    {
+      "name": "unverified site shows installation",
+      "passed": true
+    },
+    {
+      "name": "no nested forms",
+      "passed": true
+    },
+    {
+      "name": "no permanent numbered onboarding",
+      "passed": true
+    },
+    {
+      "name": "installation at 1440px without overflow",
+      "passed": true
+    },
+    {
+      "name": "installation at 390px without overflow",
+      "passed": true
+    },
+    {
+      "name": "installation at 320px without overflow",
+      "passed": true
+    },
+    {
+      "name": "confirmed collection collapses installation",
+      "passed": true
+    },
+    {
+      "name": "active collection status is visible",
+      "passed": true
+    },
+    {
+      "name": "collection-active at 1440px without overflow",
+      "passed": true
+    },
+    {
+      "name": "collection-active at 390px without overflow",
+      "passed": true
+    },
+    {
+      "name": "collection-active at 320px without overflow",
+      "passed": true
+    },
+    {
+      "name": "advanced draft cannot be overwritten by pixel save",
+      "passed": true
+    },
+    {
+      "name": "advanced settings are preserved and editable",
+      "passed": true
+    },
+    {
+      "name": "advanced-settings at 1440px without overflow",
+      "passed": true
+    },
+    {
+      "name": "advanced-settings at 390px without overflow",
+      "passed": true
+    },
+    {
+      "name": "paused collection does not appear active",
+      "passed": true
+    },
+    {
+      "name": "one sales heading",
+      "passed": true
+    },
+    {
+      "name": "orders are default sales view",
+      "passed": true
+    },
+    {
+      "name": "origin view persists in URL",
+      "passed": true
+    },
+    {
+      "name": "origin report is embedded in sales",
+      "passed": true
+    },
+    {
+      "name": "sales-origin at 1440px without overflow",
+      "passed": true
+    },
+    {
+      "name": "sales-origin at 390px without overflow",
+      "passed": true
+    },
+    {
+      "name": "sales-origin at 320px without overflow",
+      "passed": true
+    },
+    {
+      "name": "origin view survives refresh",
+      "passed": true
+    },
+    {
+      "name": "sales-orders at 1440px without overflow",
+      "passed": true
+    },
+    {
+      "name": "sales-orders at 390px without overflow",
+      "passed": true
+    },
+    {
+      "name": "sales-orders at 320px without overflow",
+      "passed": true
+    },
+    {
+      "name": "old tracking URL opens pixels",
+      "passed": true
+    },
+    {
+      "name": "old attribution URL opens sales origins",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

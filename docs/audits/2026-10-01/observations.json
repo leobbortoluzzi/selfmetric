@@ -1,0 +1,4883 @@
+{
+  "date": "2026-10-01",
+  "environment": "http://localhost:5175",
+  "method": "Local UI; API responses intercepted in an isolated browser. No production requests, credentials or saved configuration changes.",
+  "observations": [
+    {
+      "label": "overview-demo-desktop",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1422,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1422.203125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 265.90625,
+          "height": 158,
+          "top": 459.234375
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 324.96875,
+          "top": 1019.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "campaigns-demo-desktop",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1391,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1390.671875,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 363.796875,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 124.734375,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 560.265625,
+          "top": 752.40625
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nMETA ADS\n· 18 de set. – 01 de out.\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nEntidades\n5\ncampanhas no filtro atual\nInvestimento\nR$ 21.842,35\nTotal no período selecionado\nReceita líquida\nR$ 72.648,00\nAtribuída às entidades listadas\nROAS consolidado\n3,33x\n184 vendas aprovadas atribuídas\nFiltrar resultados\nTodas as contas\nTodos os produtos\nTodos os gateways\nTodos os resultados\nESTRUTURA DE ANÚNCIOS\nCampanhas\n5\nCampanhas\nConjuntos\nAnúncios\n\tCampanha\tConta de anúncio\tInvestimento\tVendas\tReceita líquida\tLucro est.\tROAS\tCTR\t\n\t\n[ESCALA] Método Aurora • VSL 02\nAtiva\n·\nID 285401\n\t\nAD\nAurora Digital\n\tR$ 6.843\t64\tR$ 24.241\tR$ 15.089,10\t3,54x\t2,74%\t\n\n\t\n[CBO] Desafio 21 dias • Criativo UGC\nAtiva\n·\nID 285402\n\t\nCM\nCrescer Mais\n\tR$ 5.128\t48\tR$ 17.343\tR$ 10.533,10\t3,38x\t2,84%\t\n\n\t\n[ABO] Planner financeiro • Reels\nAtiva\n·\nID 285403\n\t\nAD\nAurora Digital\n\tR$ 3.986\t39\tR$ 12.672\tR$ 7.427,32\t3,18x\t2,62%\t\n\n\t\n[ESCALA] Inglês sem medo • UGC 04\nAtiva\n·\nID 285404\n\t\nPL\nProjeto Leve\n\tR$ 3.425\t22\tR$ 11.783\tR$ 7.222,74\t3,44x\t2,37%\t\n\n\t\n[TESTE] Ebook receitas leves • Estático\nPausada\n·\nID 285405\n\t\nCM\nCrescer Mais\n\tR$ 2.461\t11\tR$ 6.609\tR$ 3.444,21\t2,69x\t2,29%\t\nExibindo 1–5 de 5 linhas\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Selecionar todos os itens desta página de campanhas",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [ESCALA] Método Aurora • VSL 02",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [CBO] Desafio 21 dias • Criativo UGC",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [ABO] Planner financeiro • Reels",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [ESCALA] Inglês sem medo • UGC 04",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [TESTE] Ebook receitas leves • Estático",
+          "rect": [
+            15,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "label": "campaigns-empty",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1204,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1203.671875,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 363.796875,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 124.734375,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 373.265625,
+          "top": 752.40625
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nMETA ADS\n· 18 de set. – 01 de out.\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nEntidades\n0\ncampanhas no filtro atual\nInvestimento\nR$ 0,00\nTotal no período selecionado\nReceita líquida\nR$ 0,00\nAtribuída às entidades listadas\nROAS consolidado\n—\n0 vendas aprovadas atribuídas\nFiltrar resultados\nTodas as contas\nTodos os produtos\nTodos os gateways\nTodos os resultados\nESTRUTURA DE ANÚNCIOS\nCampanhas\n0\nCampanhas\nConjuntos\nAnúncios\nNenhum item encontrado\nTente ajustar os filtros para ampliar os resultados.\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "sales-demo-desktop",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1552,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1552.078125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 467.046875,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 93.90625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 1010.84375,
+          "top": 463.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 218.25,
+          "height": 32,
+          "top": 503.15625
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nRECEITA\n· 18 de set. – 01 de out.\nVendas.\n\nPedidos dos seus gateways, com origem e status em um só lugar.\n\nExportar\nReconciliar vendas\nDados de demonstração\nPedidos reais chegam pelos webhooks e pela reconciliação dos gateways.\nConfigurar gateways\nPedidos no período\n10\n7 aprovados\nReceita aprovada\nR$ 1.929\nReembolsos e chargebacks excluídos\nCom atribuição\n8 / 10\n80% vinculados a anúncios\nTicket médio\nR$ 276\nPedidos aprovados convertidos\nTRANSAÇÕES\nPedidos recebidos\n10\nTodos os gateways\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nTodas as contas\nTodos os produtos\nTodos os status\nToda atribuição\nAtualizado sob demanda\nTransação\tProduto\tGateway\tData\tValor\tStatus\tAtribuição\t\nHP00294710\t\nMétodo Aurora\n\t\nH\nHotmart\tHoje, 10:42\tR$ 397\t\nAprovada\t\nVSL 02\t\n\nKW00831294\t\nDesafio 21 dias\n\t\nK\nKiwify\tHoje, 10:18\tR$ 197\t\nAprovada\t\nCriativo UGC\t\n\nHP00294698\t\nPlanner financeiro\n\t\nH\nHotmart\tHoje, 09:56\tR$ 147\t\nAprovada\t\nReels\t\n\nKW00831261\t\nInglês sem medo\n\t\nK\nKiwify\tHoje, 09:31\tR$ 297\t\nAprovada\t\nUGC 04\t\n\nHP00294642\t\nMétodo Aurora\n\t\nH\nHotmart\tHoje, 09:02\tR$ 397\t\nReembolsada\t\nVSL 02\t\n\nKW00831190\t\nDesafio 21 dias\n\t\nK\nKiwify\tHoje, 08:44\tR$ 197\t\nAprovada\t\nSem atribuição\t\n\nHP00294588\t\nEbook receitas leves\n\t\nH\nHotmart\tOntem, 22:17\tR$ 67\t\nChargeback\t\nEstático\t\n\nKW00831134\t\nInglês sem medo\n\t\nK\nKiwify\tOntem, 21:50\tR$ 297\t\nAprovada\t\nUGC 04\t\n\nHP00294521\t\nMétodo Aurora\n\t\nH\nHotmart\tOntem, 20:26\tR$ 397\t\nAprovada\t\nVSL 02\t\n\nKW00831096\t\nPlanner financeiro\n\t\nK\nKiwify\tOntem, 19:43\tR$ 147\t\nAguardando\t\nSem atribuição\t\nExibindo 1–10 de 10 transações demonstrativas\nReceita aprovada em BRL considera apenas conversões disponíveis. Reembolsos e chargebacks aparecem na lista e não entram no total aprovado. Os valores do exemplo são fictícios.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "modal-tab-cycle",
+      "focus": [
+        {
+          "label": " Copiar ID",
+          "inModal": true
+        },
+        {
+          "label": "\n    selfmetric.WORKSPACEVisão geralCampanhasFunilVendasInte",
+          "inModal": false
+        },
+        {
+          "label": "Visão geral",
+          "inModal": false
+        },
+        {
+          "label": "Campanhas",
+          "inModal": false
+        },
+        {
+          "label": "Funil",
+          "inModal": false
+        },
+        {
+          "label": "Vendas",
+          "inModal": false
+        },
+        {
+          "label": "Integrações",
+          "inModal": false
+        },
+        {
+          "label": "Atribuição",
+          "inModal": false
+        }
+      ]
+    },
+    {
+      "label": "funnel-demo-desktop",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 399.09375,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 159.15625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nCONVERSÃO\n· 18 de set. – 01 de out.\nFunil.\n\nVeja em quais etapas o tráfego avança até virar compra.\n\nReconciliar vendas\nAtualizar anúncios\nFunil de demonstração\nOs números exibidos são fictícios e servem apenas como exemplo.\nConfigurar integrações\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nEtapas do funil\nA porcentagem principal mostra a conversão em relação à etapa anterior.\nETAPA 01\nViu o anúncio\nBase\n184.230\nImpressões\nMeta Ads\n100% do funil\nETAPA 02\nClicou\n2,9% etapa anterior\n5.412\nCliques\nMeta Ads\n2,9% do topo\nETAPA 03\nViu a página\n85,5% etapa anterior\n4.625\nVisualizações da página\nEvento PageView\n2,5% do topo\nETAPA 04\nChegou ao checkout\n18,9% etapa anterior\n872\nCheckouts iniciados\nEvento InitiateCheckout\n0,5% do topo\nETAPA 05\nEfetuou a compra\n17,1% etapa anterior\n149\nCompras atribuídas\nGateways conectados\n0,1% do topo",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "integrations-load-error-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 374.5625,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 494.8125,
+          "height": 44,
+          "top": 507.75
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 420,
+          "height": 44,
+          "top": 237.234375
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nCONEXÕES\n· FONTES DE DADOS\nIntegrações.\n\nConecte as fontes para reunir investimento e receita.\n\nCentral de ajuda\nMeta Ads\nHotmart\nKiwify\nMeta Ads\n\nConfigure seu aplicativo e conecte as contas de anúncio.\n\nAplicativo Meta\nDados do aplicativo criado no Meta for Developers.\nNão configurado\nApp ID\nApp Secret\nVersão da Graph API\nSalvar aplicativo\nContas de anúncio\nAutorize o acesso às contas que deseja acompanhar.\nNão conectado\n\nSalve o aplicativo ao lado e entre na Meta para escolher suas contas. Você pode conectar várias contas de anúncio.\n\nConectar contas\nAtualizar anúncios\n\nConfigure o aplicativo Meta para habilitar a conexão.\n\nCredenciais protegidas\nOs segredos ficam protegidos e não são exibidos novamente após salvar.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "label": "credentials-error-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 374.5625,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 494.8125,
+          "height": 44,
+          "top": 526.5
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 420,
+          "height": 44,
+          "top": 237.234375
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nCONEXÕES\n· FONTES DE DADOS\nIntegrações.\n\nConecte as fontes para reunir investimento e receita.\n\nCentral de ajuda\nMeta Ads\nHotmart\nKiwify\nHotmart\n\nConecte a API para consultar vendas e o webhook para receber novos pedidos.\n\nConsulta de vendas pela API\nRecupere pedidos e reconcilie os dados de vendas da Hotmart.\nNão conectado\n\nInforme o Client ID e o Client Secret gerados na Hotmart.\n\nConectar API\n\nA reconciliação de vendas pode ser iniciada nas abas Vendas e Funil após conectar a API.\n\nRecebimento de pedidos por webhook\nReceba vendas, reembolsos e chargebacks enviados pela Hotmart.\nNão configurado\nHOTTOK\n\nUse o HOTTOK disponível nas configurações de webhook da Hotmart.\n\nSalvar token\nURL do webhook\n\nCopie esta URL e cadastre no painel da Hotmart. Ao substituir o token, atualize também a configuração do gateway.\n\nCopiar URL\nCredenciais protegidas\nOs segredos ficam protegidos e não são exibidos novamente após salvar.\nFalha simulada para auditoria. Tente novamente.\nConectar API da Hotmart\n\nInforme as credenciais geradas no painel da plataforma para consultar suas vendas.\n\nClient ID\nClient Secret\nValidar e conectar\nCancelar\nFechar",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "label": "attribution-demo",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 505.421875,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 93.90625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nATRIBUIÇÃO\n· 18 de set. – 01 de out.\nAtribuição.\n\nCompare a origem das vendas e a aprovação por forma de pagamento.\n\nExportar\nAtualizar relatório\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nEntre no workspace para consultar os relatórios de atribuição.\nFalha simulada para auditoria. Tente novamente.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "security-demo",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 336.15625,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 592,
+          "height": 44,
+          "top": 360.15625
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nCONTA ADMINISTRATIVA\nSegurança.\n\nGerencie a senha de acesso ao seu dashboard.\n\nAlterar senha\nConfirme sua senha atual para escolher uma nova senha.\nSenha atual\nNova senha\n\nUse de 12 a 128 caracteres.\n\nConfirmar nova senha\nAlterar senha\nFalha simulada para auditoria. Tente novamente.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 2156,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 2155.75,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 366,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 40,
+          "top": 205.6875
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 178,
+          "height": 142,
+          "top": 691.71875
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 366,
+          "height": 362.8125,
+          "top": 1699.4375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "date-popover-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 2156,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 2155.75,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 366,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 40,
+          "top": 205.6875
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 178,
+          "height": 142,
+          "top": 691.71875
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 366,
+          "height": 362.8125,
+          "top": 1699.4375
+        },
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "8px",
+          "shadow": "none",
+          "width": 270,
+          "height": 44,
+          "top": 588.40625
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nPeríodo personalizado\nData inicial\nData final\n\nEscolha um intervalo de até 120 dias.\n\nAplicar período\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "18-campaigns-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 1859,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 1859.09375,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 339.546875,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 179,
+          "height": 40,
+          "top": 184
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 366,
+          "height": 614.265625,
+          "top": 1167.828125
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nMETA ADS\n· 18 de set. – 01 de out.\nCampanhas.\n\nCompare resultados e abra cada item no Meta Ads.\n\nExportar CSV\nAtualizar anúncios\nCampanhas de demonstração\nConecte uma conta Meta para consultar campanhas e anúncios reais.\nConectar conta\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nEntidades\n5\ncampanhas no filtro atual\nInvestimento\nR$ 21.842,35\nTotal no período selecionado\nReceita líquida\nR$ 72.648,00\nAtribuída às entidades listadas\nROAS consolidado\n3,33x\n184 vendas aprovadas atribuídas\nFiltrar resultados\nTodas as contas\nTodos os produtos\nTodos os gateways\nTodos os resultados\nESTRUTURA DE ANÚNCIOS\nCampanhas\n5\nCampanhas\nConjuntos\nAnúncios\n\tCampanha\tConta de anúncio\tInvestimento\tVendas\tReceita líquida\tLucro est.\tROAS\tCTR\t\n\t\n[ESCALA] Método Aurora • VSL 02\nAtiva\n·\nID 285401\n\t\nAD\nAurora Digital\n\tR$ 6.843\t64\tR$ 24.241\tR$ 15.089,10\t3,54x\t2,74%\t\n\n\t\n[CBO] Desafio 21 dias • Criativo UGC\nAtiva\n·\nID 285402\n\t\nCM\nCrescer Mais\n\tR$ 5.128\t48\tR$ 17.343\tR$ 10.533,10\t3,38x\t2,84%\t\n\n\t\n[ABO] Planner financeiro • Reels\nAtiva\n·\nID 285403\n\t\nAD\nAurora Digital\n\tR$ 3.986\t39\tR$ 12.672\tR$ 7.427,32\t3,18x\t2,62%\t\n\n\t\n[ESCALA] Inglês sem medo • UGC 04\nAtiva\n·\nID 285404\n\t\nPL\nProjeto Leve\n\tR$ 3.425\t22\tR$ 11.783\tR$ 7.222,74\t3,44x\t2,37%\t\n\n\t\n[TESTE] Ebook receitas leves • Estático\nPausada\n·\nID 285405\n\t\nCM\nCrescer Mais\n\tR$ 2.461\t11\tR$ 6.609\tR$ 3.444,21\t2,69x\t2,29%\t\nExibindo 1–5 de 5 linhas\nA pausa e a edição continuam no Meta Ads; o menu de cada linha abre a entidade diretamente lá.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Selecionar todos os itens desta página de campanhas",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [ESCALA] Método Aurora • VSL 02",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [CBO] Desafio 21 dias • Criativo UGC",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [ABO] Planner financeiro • Reels",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [ESCALA] Inglês sem medo • UGC 04",
+          "rect": [
+            15,
+            15
+          ]
+        },
+        {
+          "label": "Selecionar campanha [TESTE] Ebook receitas leves • Estático",
+          "rect": [
+            15,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "label": "19-sales-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 1936,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 1936.21875,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 366,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 179,
+          "height": 40,
+          "top": 205.6875
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 366,
+          "height": 1156.84375,
+          "top": 685.875
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 145.75,
+          "height": 32,
+          "top": 781.71875
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nRECEITA\n· 18 de set. – 01 de out.\nVendas.\n\nPedidos dos seus gateways, com origem e status em um só lugar.\n\nExportar\nReconciliar vendas\nDados de demonstração\nPedidos reais chegam pelos webhooks e pela reconciliação dos gateways.\nConfigurar gateways\nPedidos no período\n10\n7 aprovados\nReceita aprovada\nR$ 1.929\nReembolsos e chargebacks excluídos\nCom atribuição\n8 / 10\n80% vinculados a anúncios\nTicket médio\nR$ 276\nPedidos aprovados convertidos\nTRANSAÇÕES\nPedidos recebidos\n10\nTodos os gateways\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nTodas as contas\nTodos os produtos\nTodos os status\nToda atribuição\nTransação\tProduto\tGateway\tData\tValor\tStatus\tAtribuição\t\nHP00294710\t\nMétodo Aurora\n\t\nH\nHotmart\tHoje, 10:42\tR$ 397\t\nAprovada\t\nVSL 02\t\n\nKW00831294\t\nDesafio 21 dias\n\t\nK\nKiwify\tHoje, 10:18\tR$ 197\t\nAprovada\t\nCriativo UGC\t\n\nHP00294698\t\nPlanner financeiro\n\t\nH\nHotmart\tHoje, 09:56\tR$ 147\t\nAprovada\t\nReels\t\n\nKW00831261\t\nInglês sem medo\n\t\nK\nKiwify\tHoje, 09:31\tR$ 297\t\nAprovada\t\nUGC 04\t\n\nHP00294642\t\nMétodo Aurora\n\t\nH\nHotmart\tHoje, 09:02\tR$ 397\t\nReembolsada\t\nVSL 02\t\n\nKW00831190\t\nDesafio 21 dias\n\t\nK\nKiwify\tHoje, 08:44\tR$ 197\t\nAprovada\t\nSem atribuição\t\n\nHP00294588\t\nEbook receitas leves\n\t\nH\nHotmart\tOntem, 22:17\tR$ 67\t\nChargeback\t\nEstático\t\n\nKW00831134\t\nInglês sem medo\n\t\nK\nKiwify\tOntem, 21:50\tR$ 297\t\nAprovada\t\nUGC 04\t\n\nHP00294521\t\nMétodo Aurora\n\t\nH\nHotmart\tOntem, 20:26\tR$ 397\t\nAprovada\t\nVSL 02\t\n\nKW00831096\t\nPlanner financeiro\n\t\nK\nKiwify\tOntem, 19:43\tR$ 147\t\nAguardando\t\nSem atribuição\t\nExibindo 1–10 de 10 transações demonstrativas\nReceita aprovada em BRL considera apenas conversões disponíveis. Reembolsos e chargebacks aparecem na lista e não entram no total aprovado. Os valores do exemplo são fictícios.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "20-funnel-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 2093,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 2092.515625,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 366,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 179,
+          "height": 40,
+          "top": 205.6875
+        },
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nCONVERSÃO\n· 18 de set. – 01 de out.\nFunil.\n\nVeja em quais etapas o tráfego avança até virar compra.\n\nReconciliar vendas\nAtualizar anúncios\nFunil de demonstração\nOs números exibidos são fictícios e servem apenas como exemplo.\nConfigurar integrações\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nEtapas do funil\nA porcentagem principal mostra a conversão em relação à etapa anterior.\nETAPA 01\nViu o anúncio\nBase\n184.230\nImpressões\nMeta Ads\n100% do funil\nETAPA 02\nClicou\n2,9% etapa anterior\n5.412\nCliques\nMeta Ads\n2,9% do topo\nETAPA 03\nViu a página\n85,5% etapa anterior\n4.625\nVisualizações da página\nEvento PageView\n2,5% do topo\nETAPA 04\nChegou ao checkout\n18,9% etapa anterior\n872\nCheckouts iniciados\nEvento InitiateCheckout\n0,5% do topo\nETAPA 05\nEfetuou a compra\n17,1% etapa anterior\n149\nCompras atribuídas\nGateways conectados\n0,1% do topo",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "21-integrations-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 1401,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 1400.625,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 349.59375,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 326,
+          "height": 44,
+          "top": 897.515625
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 44,
+          "top": 237.75
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nCONEXÕES\n· FONTES DE DADOS\nIntegrações.\n\nConecte as fontes para reunir investimento e receita.\n\nCentral de ajuda\nMeta Ads\nHotmart\nKiwify\nHotmart\n\nConecte a API para consultar vendas e o webhook para receber novos pedidos.\n\nConsulta de vendas pela API\nRecupere pedidos e reconcilie os dados de vendas da Hotmart.\nNão conectado\n\nInforme o Client ID e o Client Secret gerados na Hotmart.\n\nConectar API\n\nA reconciliação de vendas pode ser iniciada nas abas Vendas e Funil após conectar a API.\n\nRecebimento de pedidos por webhook\nReceba vendas, reembolsos e chargebacks enviados pela Hotmart.\nNão configurado\nHOTTOK\n\nUse o HOTTOK disponível nas configurações de webhook da Hotmart.\n\nSalvar token\nURL do webhook\n\nCopie esta URL e cadastre no painel da Hotmart. Ao substituir o token, atualize também a configuração do gateway.\n\nCopiar URL\nCredenciais protegidas\nOs segredos ficam protegidos e não são exibidos novamente após salvar.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-live-empty-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1338,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1338.203125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 265.90625,
+          "height": 158,
+          "top": 375.234375
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 324.96875,
+          "top": 935.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 0\nno período selecionado\nReceita líquida\ni\nR$\nR$ 0\nno período selecionado\nLucro estimado\ni\nR$ 0,00\nno período selecionado\nROAS\ni\n—\nno período selecionado\nROI\ni\n—\nno período selecionado\nTaxa de reembolso\ni\n0,0%\nno período selecionado\nReceita reembolsada\ni\nR$ 0,00\nno período selecionado\nARPU\ni\n—\nno período selecionado\nChargebacks\ni\n0\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 0,00\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 0,00\nno período selecionado\n0\nvendas aprovadas\n0\ncliques\n0\nimpressões\n0 contas conectadas\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 0\nno período selecionado\nR$ 1,2\nR$ 0,9\nR$ 0,6\nR$ 0,3\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "attribution-empty-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1471,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1470.65625,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 505.421875,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 93.90625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 311.609375,
+          "top": 545.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nATRIBUIÇÃO\n· 18 de set. – 01 de out.\nAtribuição.\n\nCompare a origem das vendas e a aprovação por forma de pagamento.\n\nExportar\nAtualizar relatório\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nPedidos no período\n0\nTodas as formas de pagamento\nPedidos aprovados\n0\nCompras com pagamento aprovado\nReceita líquida\nR$ 0,00\nComissão das compras aprovadas\nReceita bruta conhecida\nR$ 0,00\nValor bruto disponível nos gateways\nORIGEM DAS VENDAS\nDesempenho por UTM\nAgrupar por\nCampanha\n\nGasto, lucro e ROAS exigem uma UTM vinculada a um único ID da Meta. Filtros de produto ou gateway mostram receita, sem distribuir gastos.\n\nUTM\tPedidos\tAprovados\tReceita líquida\tGasto\tLucro estimado\tROAS\tCPA\tTicket médio\nNenhuma venda neste período\nAjuste o período ou os filtros para consultar outras vendas.\nReceita e formas de pagamento\nPagamento\tPedidos\tAprovados\tRecusados\tAprovação\tReceita bruta\tReceita líquida\nNenhum pagamento neste período\nAjuste o período ou os filtros para consultar outras vendas.\nReceita por hora · Brasília\nHora\tReceita líquida\nNenhuma receita por hora\nA receita aparece após o recebimento de compras aprovadas.\nEventos próprios da página\n\nEventos recebidos no período (UTC), sem filtro por conta, produto ou gateway.\n\nNenhum evento recebido.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tracking-settings-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1758,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1758.171875,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 387.09375,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 138.578125,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 16,
+          "height": 16,
+          "top": 404.609375
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 420,
+          "height": 44,
+          "top": 229.234375
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\nColeta e atribuição\nPixels e CAPI\nGateways\nColeta e atribuição\nDefina onde os eventos são coletados e como a origem das compras é recuperada.\nAtivar coleta própria\nPáginas e checkout\n\nInforme apenas os domínios, um por linha, sem caminhos ou parâmetros.\n\nPáginas de vendas\nCheckout que recebe os parâmetros\nRecuperação da origem\n\nEscolha qual clique será associado à compra e por quanto tempo ele será considerado.\n\nJanela de atribuição (dias)\nModelo\nlast_click\nDetecção de eventos\n\nDeixe o valor vazio para desativar a detecção automática daquele evento.\n\nInício de checkout: detectar por\nTexto do botão\nTexto, seletor ou URL\nLead: detectar por\nTexto do botão\nTexto, seletor ou URL\nAdicionar ao carrinho: detectar por\nTexto do botão\nTexto, seletor ou URL\nSincronização de anúncios\nAtualizar Meta automaticamente a cada 15 minutos (últimos 3 dias)\nSalvar tracking\nInstalar nas páginas\nCole o script nas páginas autorizadas, antes de fechar a tag head.\n<script src=\"http://localhost:5175/t.js\" defer></script>\nCopiar script\n\nA recuperação da origem exige que o gateway devolva o parâmetro rt_vid no webhook.\n\nIdentificar os anúncios\nCole estes parâmetros de URL nos anúncios Meta para identificar campanha, conjunto e anúncio.\nutm_source={{site_source_name}}&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}\nCopiar parâmetros",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pixels-empty-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1104,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1104.296875,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 387.09375,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 138.578125,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 542.8125,
+          "height": 218.03125,
+          "top": 571.265625
+        },
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 239.40625,
+          "height": 44,
+          "top": 420.15625
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 420,
+          "height": 44,
+          "top": 229.234375
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\nColeta e atribuição\nPixels e CAPI\nGateways\nPixels conectados\nCompras são enviadas à Meta somente após aprovação. O Pixel instalado na página usa os mesmos IDs para evitar eventos duplicados.\nConecte seu primeiro pixel\nEscolha os eventos e o valor enviado nas compras aprovadas.\nEntregas recentes\nStatus dos eventos enviados à Meta por seus pixels.\nReenviar falhas\nNenhum evento enfileirado\nAs entregas aparecerão aqui quando um pixel ativo receber eventos.\nAdicionar pixel\nInforme as credenciais e escolha quais eventos e valores enviar.\nNome\nID do pixel\nToken de acesso CAPI\nValor da compra\nReceita líquida/comissão\nIP do visitante\nIPv6 ou IPv4\nCódigo de teste (opcional)\nEventos enviados\nCompra\nVisualização de página\nVisualização de conteúdo\nInício de checkout\nLead\nAdição ao carrinho\nPixel ativo\nAdicionar pixel",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tracking-gateways-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1454,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1454.078125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 387.09375,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 138.578125,
+          "height": 40,
+          "top": 106
+        },
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 420,
+          "height": 44,
+          "top": 229.234375
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\nColeta e atribuição\nPixels e CAPI\nGateways\nGateways de pagamento\n\nConfigure o token como Authorization: Bearer, X-Webhook-Secret ou parâmetro token na URL do webhook. Hotmart e Kiwify ficam na aba Integrações.\n\nCakto\nConfigure um token para receber as vendas.\n\nEndereço do webhook\n\nComissão utilizada\nProdutor\nIgnorar renovações de assinatura\n\nApós alterar a comissão ou as renovações, copie a URL autenticada e atualize-a no gateway.\n\nToken do webhook (mínimo de 16 caracteres)\nSalvar token\nCopiar URL autenticada\nKirvano\nConfigure um token para receber as vendas.\n\nEndereço do webhook\n\nComissão utilizada\nProdutor\nIgnorar renovações de assinatura\n\nApós alterar a comissão ou as renovações, copie a URL autenticada e atualize-a no gateway.\n\nToken do webhook (mínimo de 16 caracteres)\nSalvar token\nCopiar URL autenticada\nGenérico\nConfigure um token para receber as vendas.\n\nEndereço do webhook\n\nComissão utilizada\nProdutor\nIgnorar renovações de assinatura\n\nApós alterar a comissão ou as renovações, copie a URL autenticada e atualize-a no gateway.\n\nToken do webhook (mínimo de 16 caracteres)\nSalvar token\nCopiar URL autenticada",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-error-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1414,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1414.203125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 265.90625,
+          "height": 158,
+          "top": 451.234375
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 324.96875,
+          "top": 1011.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nFalha simulada ao consultar dados.\nTentar novamente\nInvestimento\ni\nR$ 0\nno período selecionado\nReceita líquida\ni\nR$\nR$ 0\nno período selecionado\nLucro estimado\ni\nR$ 0,00\nno período selecionado\nROAS\ni\n—\nno período selecionado\nROI\ni\n—\nno período selecionado\nTaxa de reembolso\ni\n0,0%\nno período selecionado\nReceita reembolsada\ni\nR$ 0,00\nno período selecionado\nARPU\ni\n—\nno período selecionado\nChargebacks\ni\n0\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 0,00\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 0,00\nno período selecionado\n0\nvendas aprovadas\n0\ncliques\n0\nimpressões\n0 contas conectadas\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 0\nno período selecionado\nR$ 1,2\nR$ 0,9\nR$ 0,6\nR$ 0,3\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-loading-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1383,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1383.3125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 265.90625,
+          "height": 158,
+          "top": 420.34375
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 324.96875,
+          "top": 980.34375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nDados conectados\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nAtualizando dados do período…\nInvestimento\ni\nR$ 0\nno período selecionado\nReceita líquida\ni\nR$\nR$ 0\nno período selecionado\nLucro estimado\ni\nR$ 0,00\nno período selecionado\nROAS\ni\n—\nno período selecionado\nROI\ni\n—\nno período selecionado\nTaxa de reembolso\ni\n0,0%\nno período selecionado\nReceita reembolsada\ni\nR$ 0,00\nno período selecionado\nARPU\ni\n—\nno período selecionado\nChargebacks\ni\n0\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 0,00\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 0,00\nno período selecionado\n0\nvendas aprovadas\n0\ncliques\n0\nimpressões\n3 contas conectadas\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 0\nno período selecionado\nR$ 1,2\nR$ 0,9\nR$ 0,6\nR$ 0,3\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "setup-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "29px",
+          "weight": "600",
+          "tracking": "-1.16px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 318,
+          "height": 85.25,
+          "top": 318.875
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "14px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 318,
+          "height": 46,
+          "top": 546.34375
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nCONFIGURAÇÃO INICIAL\nCrie sua conta administrativa.\n\nEscolha uma senha para proteger este workspace. Esta etapa aparece somente no primeiro acesso.\n\nSenha\n(mínimo de 12 caracteres)\nConfirmar senha\nCriar conta e continuar\nA senha é armazenada como hash seguro",
+      "overflows": [],
+      "smallTargets": []
+    },
+    {
+      "label": "login-error-simulated",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1000,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1000,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "29px",
+          "weight": "600",
+          "tracking": "-1.16px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 318,
+          "height": 42.625,
+          "top": 381.984375
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "14px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 318,
+          "height": 46,
+          "top": 520.71875
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE PRIVADO\nBom ter você de volta.\n\nDigite sua senha para acessar os dados de campanhas e vendas.\n\nSenha do workspace\nFalha simulada para auditoria. Tente novamente.\nEntrar no workspace\nAcesso protegido por sessão privada",
+      "overflows": [],
+      "smallTargets": []
+    },
+    {
+      "label": "login-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 844,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 844,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "29px",
+          "weight": "600",
+          "tracking": "-1.16px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 300,
+          "height": 42.625,
+          "top": 295.171875
+        },
+        "action": null,
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "14px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 300,
+          "height": 46,
+          "top": 433.90625
+        },
+        "tabs": null
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE PRIVADO\nBom ter você de volta.\n\nDigite sua senha para acessar os dados de campanhas e vendas.\n\nSenha do workspace\nFalha simulada para auditoria. Tente novamente.\nEntrar no workspace\nAcesso protegido por sessão privada",
+      "overflows": [],
+      "smallTargets": []
+    },
+    {
+      "label": "date-form-specific",
+      "disabled": false,
+      "text": "Aplicar período",
+      "size": "9px",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(107, 114, 128)",
+      "height": 44,
+      "focused": "Selecionar intervalo de datas"
+    },
+    {
+      "label": "error-toast-demo",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1422,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1422.203125,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": 131.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": 106
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 265.90625,
+          "height": 158,
+          "top": 459.234375
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 324.96875,
+          "top": 1019.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.\nFalha simulada para auditoria. Tente novamente.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-mobile-stable",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 2156,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 2155.75,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 366,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 40,
+          "top": 205.6875
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 178,
+          "height": 142,
+          "top": 691.71875
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 366,
+          "height": 362.8125,
+          "top": 1699.4375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.\nFalha simulada para auditoria. Tente novamente.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "mobile-nav-escape",
+      "before": "Abrir menu",
+      "stillOpen": 1,
+      "expanded": null
+    },
+    {
+      "label": "sales-mobile-horizontal",
+      "scroll": {
+        "tableWidth": 883,
+        "containerWidth": 364,
+        "scrollable": true,
+        "tabIndex": null
+      }
+    },
+    {
+      "label": "overview-320",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "docWidth": 320,
+      "docHeight": 2211,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 320,
+          "height": 2210.9375,
+          "top": -699
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "30px",
+          "weight": "650",
+          "tracking": "-1.35px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 296,
+          "height": 32.390625,
+          "top": -593.375
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 296,
+          "height": 40,
+          "top": -494.609375
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 143,
+          "height": 142,
+          "top": -8.578125
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 296,
+          "height": 375.671875,
+          "top": 1042.765625
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.\nReceita menos investimento e impostos estimados",
+      "overflows": [
+        {
+          "tag": "DIV",
+          "class": "chart-actions",
+          "text": "ReceitaInvestimento",
+          "right": 382.796875
+        },
+        {
+          "tag": "DIV",
+          "class": "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch chart-switch",
+          "text": "ReceitaInvestimento",
+          "right": 336.796875
+        },
+        {
+          "tag": "BUTTON",
+          "class": "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t group/toggle inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-transparent h-8 min-w-8 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+          "text": "Investimento",
+          "right": 332.796875
+        },
+        {
+          "tag": "DIV",
+          "class": "popover-root",
+          "text": "",
+          "right": 382.796875
+        },
+        {
+          "tag": "BUTTON",
+          "class": "icon-button subtle-icon",
+          "text": "",
+          "right": 382.796875
+        },
+        {
+          "tag": "svg",
+          "class": {},
+          "text": "",
+          "right": 370.296875
+        },
+        {
+          "tag": "circle",
+          "class": {},
+          "text": "",
+          "right": 361.5885314941406
+        },
+        {
+          "tag": "circle",
+          "class": {},
+          "text": "",
+          "right": 367.1302185058594
+        },
+        {
+          "tag": "circle",
+          "class": {},
+          "text": "",
+          "right": 356.046875
+        }
+      ],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-tablet",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "docWidth": 802,
+      "docHeight": 2008,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 768,
+          "height": 2007.65625,
+          "top": -699
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "34px",
+          "weight": "650",
+          "tracking": "-1.53px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 335.921875,
+          "height": 36.71875,
+          "top": -583.375
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": -609
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 252.46875,
+          "height": 158,
+          "top": -178.3125
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 516.9375,
+          "height": 324.96875,
+          "top": 887.6875
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [
+        {
+          "tag": "SPAN",
+          "class": "metric-account-note",
+          "text": "3 contas de exemplo",
+          "right": 801.90625
+        }
+      ],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            20.046875,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-wide",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "docWidth": 1920,
+      "docHeight": 1374,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1920,
+          "height": 1374.203125,
+          "top": -294
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": -162.375
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": -188
+        },
+        "metric": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 367.5,
+          "height": 158,
+          "top": 117.234375
+        },
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1512,
+          "height": 324.96875,
+          "top": 677.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "unplanned-dark",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "docWidth": 1440,
+      "docHeight": 1422,
+      "styles": {
+        "body": {
+          "background": "rgb(23, 23, 23)",
+          "color": "rgb(229, 229, 229)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1440,
+          "height": 1422.203125,
+          "top": -294
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(229, 229, 229)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "42px",
+          "weight": "650",
+          "tracking": "-1.89px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 414.25,
+          "height": 45.359375,
+          "top": -162.375
+        },
+        "action": {
+          "background": "rgb(37, 99, 235)",
+          "color": "rgb(255, 255, 255)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 157.015625,
+          "height": 40,
+          "top": -188
+        },
+        "metric": {
+          "background": "rgb(38, 38, 38)",
+          "color": "rgb(229, 229, 229)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 265.90625,
+          "height": 158,
+          "top": 165.234375
+        },
+        "panel": {
+          "background": "rgb(38, 38, 38)",
+          "color": "rgb(229, 229, 229)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 1105.625,
+          "height": 324.96875,
+          "top": 725.234375
+        },
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(163, 163, 163)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 1,
+          "height": 1,
+          "top": -1
+        },
+        "tabs": null
+      },
+      "metricCards": 11,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nAD\nAurora Digital\nCM\nCrescer Mais\nPL\nProjeto Leve\nA\nAdministrador\nAmbiente de demonstração\nPERFORMANCE\n· 18 de set. – 01 de out.\nVisão geral.\n\nAcompanhe o que está funcionando nas suas campanhas.\n\nAtualizar anúncios\nDados de demonstração\nConecte suas contas para acompanhar resultados reais.\nConfigurar agora\n7 dias\n14 dias\n30 dias\n90 dias\n120 dias\n18 de set. – 01 de out.\nConta\nTodas as contas\nProduto\nTodos os produtos\nGateway\nTodos os gateways\nInvestimento\ni\nR$ 21.842\nno período selecionado\nReceita líquida\ni\nR$\nR$ 73.112\nno período selecionado\nLucro estimado\ni\nR$ 44.152,64\nno período selecionado\nROAS\ni\n3,35x\nno período selecionado\nROI\ni\n179,7%\nno período selecionado\nTaxa de reembolso\ni\n11,1%\nno período selecionado\nReceita reembolsada\ni\nR$ 397,00\nno período selecionado\nARPU\ni\nR$ 397,35\nno período selecionado\nChargebacks\ni\n1\nno período selecionado\nImposto sobre anúncios · 12,5%\ni\nR$ 2.730,29\nno período selecionado\nImposto sobre produtos · 6,0%\ni\nR$ 4.386,72\nno período selecionado\n184\nvendas aprovadas\n16.328\ncliques\n624.720\nimpressões\n3 contas de exemplo\nRESULTADO AO LONGO DO TEMPO\nRitmo de performance\nReceita\nInvestimento\nReceita\nR$ 73,1 mil\nno período selecionado\nR$ 8,2 mil\nR$ 6,2 mil\nR$ 4,1 mil\nR$ 2,1 mil\nR$ 0\n18 de set.\n24 de set.\n01 de out.\nFuso: Horário da conta\nO lucro e o ROI incluem estimativas de 12,5% sobre anúncios e 6% sobre a receita líquida. ARPU usa vendas aprovadas como aproximação de usuários.",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Sobre Investimento",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita líquida",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Lucro estimado",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROAS",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ROI",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Taxa de reembolso",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Receita reembolsada",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre ARPU",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Chargebacks",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre anúncios · 12,5%",
+          "rect": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "Sobre Imposto sobre produtos · 6,0%",
+          "rect": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tracking-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 2681,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 2680.859375,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 361.296875,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 303.375,
+          "height": 40,
+          "top": 184
+        },
+        "metric": null,
+        "panel": null,
+        "input": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 16,
+          "height": 16,
+          "top": 430.125
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 44,
+          "top": 244
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\nColeta e atribuição\nPixels e CAPI\nGateways\nColeta e atribuição\nDefina onde os eventos são coletados e como a origem das compras é recuperada.\nAtivar coleta própria\nPáginas e checkout\n\nInforme apenas os domínios, um por linha, sem caminhos ou parâmetros.\n\nPáginas de vendas\nCheckout que recebe os parâmetros\nRecuperação da origem\n\nEscolha qual clique será associado à compra e por quanto tempo ele será considerado.\n\nJanela de atribuição (dias)\nModelo\nÚltimo clique\nDetecção de eventos\n\nDeixe o valor vazio para desativar a detecção automática daquele evento.\n\nInício de checkout: detectar por\nTexto do botão\nTexto, seletor ou URL\nLead: detectar por\nTexto do botão\nTexto, seletor ou URL\nAdicionar ao carrinho: detectar por\nTexto do botão\nTexto, seletor ou URL\nSincronização de anúncios\nAtualizar Meta automaticamente a cada 15 minutos (últimos 3 dias)\nSalvar tracking\nInstalar nas páginas\nCole o script nas páginas autorizadas, antes de fechar a tag head.\n<script src=\"http://localhost:5175/t.js\" defer></script>\nCopiar script\n\nA recuperação da origem exige que o gateway devolva o parâmetro rt_vid no webhook.\n\nIdentificar os anúncios\nCole estes parâmetros de URL nos anúncios Meta para identificar campanha, conjunto e anúncio.\nutm_source={{site_source_name}}&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}\nCopiar parâmetros",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pixels-mobile",
+      "url": "http://localhost:5175/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "docWidth": 390,
+      "docHeight": 1910,
+      "styles": {
+        "body": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 390,
+          "height": 1910.46875,
+          "top": 0
+        },
+        "heading": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "31.2px",
+          "weight": "650",
+          "tracking": "-1.404px",
+          "radius": "0px",
+          "shadow": "none",
+          "width": 361.296875,
+          "height": 33.6875,
+          "top": 105.625
+        },
+        "action": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13px",
+          "weight": "650",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 40,
+          "top": 184
+        },
+        "metric": null,
+        "panel": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "13.125px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "9.625px",
+          "shadow": "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "width": 366,
+          "height": 280.78125,
+          "top": 592.78125
+        },
+        "input": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(51, 51, 51)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 326,
+          "height": 44,
+          "top": 1027.234375
+        },
+        "tabs": {
+          "background": "rgb(249, 250, 251)",
+          "color": "rgb(107, 114, 128)",
+          "font": "\"Inter Variable\", Inter, sans-serif",
+          "size": "15px",
+          "weight": "400",
+          "tracking": "normal",
+          "radius": "5.625px",
+          "shadow": "none",
+          "width": 366,
+          "height": 44,
+          "top": 244
+        }
+      },
+      "metricCards": 0,
+      "visibleText": "selfmetric.\nWORKSPACE\nVisão geral\nCampanhas\nFunil\nVendas\nIntegrações\nAtribuição\nTracking e CAPI\nSegurança\nCONTAS DE ANÚNCIO\nNenhuma conta conectada\nA\nAdministrador\nDados conectados\nCONFIGURAÇÃO\nTracking e CAPI.\n\nPreserve a origem das vendas e envie eventos à Meta.\n\nAtualizar status\nColeta e atribuição\nPixels e CAPI\nGateways\nPixels conectados\nCompras são enviadas à Meta somente após aprovação. O Pixel instalado na página usa os mesmos IDs para evitar eventos duplicados.\nConecte seu primeiro pixel\nEscolha os eventos e o valor enviado nas compras aprovadas.\nEntregas recentes\nStatus dos eventos enviados à Meta por seus pixels.\nReenviar falhas\nNenhum evento enfileirado\nAs entregas aparecerão aqui quando um pixel ativo receber eventos.\nAdicionar pixel\nInforme as credenciais e escolha quais eventos e valores enviar.\nNome\nID do pixel\nToken de acesso CAPI\nValor da compra\nReceita líquida/comissão\nIP do visitante\nIPv6 ou IPv4\nCódigo de teste (opcional)\nEventos enviados\nCompra\nVisualização de página\nVisualização de conteúdo\nInício de checkout\nLead\nAdição ao carrinho\nPixel ativo\nAdicionar pixel",
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "Adicionar conta",
+          "rect": [
+            22,
+            22
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        },
+        {
+          "label": "",
+          "rect": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tracking-unsaved-tab",
+      "domain": "alterado.exemplo.com"
+    },
+    {
+      "label": "tracking-unsaved-navigation",
+      "domain": ""
+    },
+    {
+      "label": "wide-column-width",
+      "columnWidth": 1600,
+      "padding": "44px"
+    },
+    {
+      "label": "remove-token-simulated",
+      "dialogCount": 0,
+      "deleteIssued": true
+    },
+    {
+      "label": "toast-layering",
+      "toastZ": "40",
+      "backdropZ": "50",
+      "inlineDialogError": false
+    },
+    {
+      "label": "security-disabled",
+      "disabledFields": 3,
+      "disabledSubmit": true
+    },
+    {
+      "label": "security-success",
+      "cleared": "",
+      "feedback": "Senha alterada. Sua sessão atual foi mantida."
+    },
+    {
+      "label": "nav-hover",
+      "background": "rgba(224, 242, 254, 0.114)",
+      "color": "rgb(49, 52, 61)"
+    },
+    {
+      "label": "campaign-selection",
+      "text": "1 entidade(s) selecionada(s)\nExportar selecionadas\nLimpar seleção"
+    }
+  ],
+  "pageErrors": []
+}

@@ -4,6 +4,7 @@ import { ensureDatabaseSchema } from "../database"
 import { hasSameOrigin } from "../http"
 import { dashboardConfigured } from "../auth/session"
 import { readCookie, sha256 } from "../secure-store"
+import { checkLoginRateLimit } from "../auth/login-rate-limit"
 
 const app = new Hono<WorkerBindings>()
 app.use("/api/*", async (context, next) => {
@@ -24,6 +25,13 @@ app.use("/api/*", async (context, next) => {
     !hasSameOrigin(context)
   )
     return context.json({ error: "Origem da solicitação inválida." }, 403)
+
+  if (path === "/api/auth/login" && context.req.method === "POST") {
+    if (!hasSameOrigin(context))
+      return context.json({ error: "Origem da solicitação inválida." }, 403)
+    const rejection = await checkLoginRateLimit(context)
+    if (rejection) return rejection
+  }
 
   await ensureDatabaseSchema(context.env.DB)
   if (isPublic) return next()

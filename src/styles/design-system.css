@@ -1,6 +1,6 @@
-/* Selfmetric: report surfaces in grayscale; color is reserved for state. */
+/* Selfmetric: cool canvas, white work surfaces and blue interaction cues. */
 .app-shell {
-  --rail-width: 224px;
+  --rail-width: 232px;
   --workspace-bar: 60px;
   --workspace-gutter: clamp(24px, 3.5vw, 56px);
 }
@@ -66,9 +66,10 @@ body {
 
 .nav-caption {
   margin: 0 10px 4px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
 }
 
 .nav-caption.accounts-caption {
@@ -86,24 +87,17 @@ body {
 
 .nav-item,
 .account-nav-item {
-  padding-inline: 10px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
   font-size: 13px;
   text-decoration: none;
 }
 
-.nav-item[aria-current="page"] {
+.nav-item[aria-current="page"],
+.account-nav-item.selected {
   color: var(--sidebar-accent-foreground);
   background: var(--sidebar-accent);
   font-weight: 650;
-}
-
-.nav-item[aria-current="page"]::before {
-  position: absolute;
-  inset: 13px auto 13px 0;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--sidebar-primary);
-  content: "";
 }
 
 .account-list {
@@ -255,7 +249,7 @@ body {
   min-height: 44px;
   border: 1px solid var(--input);
   border-radius: var(--radius-utility);
-  background: var(--background);
+  background: var(--surface);
   color: var(--foreground);
   font-size: 14px;
 }
@@ -295,13 +289,16 @@ body {
 
 [data-slot="tabs-trigger"][data-active],
 [data-slot="toggle-group-item"][data-pressed] {
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px var(--input);
+  background: var(--selection-surface);
+  color: var(--primary-text);
+  font-weight: 650;
+  box-shadow: none;
 }
 
 .period-switch .date-range-button {
   border-radius: var(--radius-utility);
   border-color: var(--input);
+  background: var(--surface);
   padding-inline: 12px;
   font-size: 13px;
 }
@@ -316,13 +313,15 @@ body {
   margin-bottom: 18px;
   padding: 4px 14px;
   border-radius: var(--radius-utility);
-  background: var(--muted);
+  border-color: var(--border);
+  background: var(--card);
 }
 
 .demo-notice > svg {
   position: static;
   flex: 0 0 auto;
   transform: none;
+  color: var(--primary-text);
 }
 
 .demo-notice .demo-notice-copy {
@@ -370,7 +369,7 @@ body {
 
 .auth-screen {
   min-height: 100dvh;
-  background: var(--muted);
+  background: var(--canvas);
 }
 
 .login-card {

@@ -1,3 +1,4 @@
+import { InstallationHealthPanel } from "./installation-health-panel"
 import type { Notify } from "@/hooks/use-feedback"
 import { apiRequest } from "@/lib/api-client"
 import { useState, useRef, type FormEvent } from "react"
@@ -18,7 +19,13 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
-export function SecurityPage({ onToast }: { onToast: Notify }) {
+export function SecurityPage({
+  demo,
+  onToast,
+}: {
+  demo: boolean
+  onToast: Notify
+}) {
   const confirmPasswordRef = useRef<HTMLInputElement>(null)
   const [currentPassword, setCurrentPassword] = useState("")
   const [newPassword, setNewPassword] = useState("")
@@ -72,9 +79,10 @@ export function SecurityPage({ onToast }: { onToast: Notify }) {
       <div className="page-heading">
         <div>
           <h1>Segurança</h1>
-          <p>Gerencie a senha de acesso ao seu dashboard.</p>
+          <p>Gerencie sua senha de acesso e confira a instalação.</p>
         </div>
       </div>
+      <InstallationHealthPanel demo={demo} />
       <Card className="settings-panel security-settings" id="account-security">
         <CardHeader>
           <CardTitle>Alterar senha</CardTitle>

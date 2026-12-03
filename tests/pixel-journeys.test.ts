@@ -2,7 +2,8 @@ import { env } from "cloudflare:workers"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { ensureDatabaseSchema } from "../worker/database"
 import { capiRoutes, enqueueCapi } from "../worker/capi"
-import { collectorRoutes, scheduledTracking } from "../worker/tracking"
+import { collectorRoutes } from "../worker/tracking"
+import { runRetention } from "../worker/retention"
 import { pageMatches, pagesOverlap } from "../worker/pixel-routing"
 import { recordVisit, linkPurchase, visitRoutes } from "../worker/journeys"
 import { ingestSale } from "../worker/webhooks"
@@ -498,7 +499,7 @@ describe("exclusive pixels and visitor journeys", () => {
     await bindProduct(a.id)
     await collect(event("event-123"))
     await ingestSale(runtime, "generic", approved("order-a"), false, origin)
-    await scheduledTracking(runtime, Date.now() + 91 * 86400000)
+    await runRetention(runtime.DB, Date.now() + 91 * 86400000)
     expect(
       (
         await runtime.DB.prepare(

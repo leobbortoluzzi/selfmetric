@@ -1,3 +1,4 @@
+import { QueueHealthPanel } from "./queue-health-panel"
 import { useReportQuery } from "@/hooks/use-report-query"
 import {
   useCallback,
@@ -511,6 +512,7 @@ export function WebhooksPage({
           )}
         </div>
       )}
+      {!selected && !creating && <QueueHealthPanel demo={demo} />}
       {loading && !selected && <p role="status">Carregando webhooks…</p>}
       {creating && (
         <form className="wh-create" onSubmit={create}>

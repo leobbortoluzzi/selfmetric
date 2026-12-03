@@ -244,15 +244,4 @@ export async function recoverWebhooks(env: Env) {
     .bind(new Date(Date.now() - 60000).toISOString(), now)
     .all<{ id: string }>()
   for (const row of pending.results) await dispatchWebhook(env, row.id)
-  await env.DB.batch([
-    env.DB.prepare("DELETE FROM webhook_samples WHERE expires_at < ?").bind(
-      now
-    ),
-    env.DB.prepare("DELETE FROM webhook_sessions WHERE expires_at < ?").bind(
-      new Date(Date.now() - 86400000).toISOString()
-    ),
-    env.DB.prepare(
-      "UPDATE webhook_deliveries SET payload_ciphertext=NULL WHERE received_at < ? AND status NOT IN ('pending','processing')"
-    ).bind(new Date(Date.now() - 7 * 86400000).toISOString()),
-  ])
 }

@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "live chart keeps month and year across a month boundary",
+    "valid totals without a daily series do not invent a chart",
+    "wide layout respects the 1280 content limit",
+    "saving tracking clears the draft guard",
+    "security mismatch identifies and focuses confirmation",
+    "live funnel distinguishes zero from missing measurements",
+    "help modal contains keyboard focus and restores its trigger",
+    "closed mobile navigation does not contain a reachable focus target",
+    "empty attribution offers one recovery state and separates event scope",
+    "login entry fits 320px and uses the documented typography",
+    "setup entry fits 320px and uses the documented typography"
+  ],
+  "errors": []
+}

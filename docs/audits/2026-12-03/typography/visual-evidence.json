@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Geist e Geist Mono conforme o layout do Mailflare; verificação no layout existente do Selfmetric.",
+  "platform": "web",
+  "comparison": "existing-system",
+  "sources": [
+    {
+      "path": "../../../../package-lock.json",
+      "sha256": "9ce4d481a859139738422d6b760fcf67a87aefe8fec8834048069e0ee9d77b75"
+    },
+    {
+      "path": "../../../../src/index.css",
+      "sha256": "ce8b89f74bd9bae199c1f06eb7a3c03f4faab00aed68b964f98a9483631b7837"
+    },
+    {
+      "path": "../../../../src/styles/foundation.css",
+      "sha256": "c6067c801e6c82934fd88a3805d700fd4157d49de0b31cebcc47977e271ab03c"
+    },
+    {
+      "path": "../../../../src/styles/theme.css",
+      "sha256": "18369941de8eb2783d58e67be7474e552d194f07da4a95092f7354d3fa366b53"
+    },
+    {
+      "path": "../../../../src/styles/reports.css",
+      "sha256": "23f2e9bd8b1c3e915fd048e6bfdf8e4851dbb63238dd65941e683565c863236d"
+    },
+    {
+      "path": "../../../../src/styles/controls.css",
+      "sha256": "0538e0e8ebd95edeb832a5149e9ba7511023192ffdd862da2a277658643f8d55"
+    },
+    {
+      "path": "../../../../src/styles/design-system.css",
+      "sha256": "616ce7f64da1eae717fc3f5a61673eda8ebf7fcd1841367187c538a636ee22ef"
+    },
+    {
+      "path": "../../../../src/styles/webhooks.css",
+      "sha256": "edc551f376094bed87a400b2e3cd118461a09461e31e8225ca96ec62df2c9b91"
+    },
+    {
+      "path": "../../../../src/components/dashboard/overview-page.tsx",
+      "sha256": "1476e342475bb65358706717ccd2287389bc028c722513e1994881eda42cfe83"
+    },
+    {
+      "path": "../../../../src/components/dashboard/date-range-control.tsx",
+      "sha256": "b10896a37b4b3f944edd1b09579893f9b829e6b6cf34c1208ea98f0d462d6da1"
+    },
+    {
+      "path": "../../../../src/components/dashboard/funnel-page.tsx",
+      "sha256": "ff50bf3658cd721852f38056da4856a291e61baa08f2352ec72928ffe6eeb3a4"
+    }
+  ],
+  "requiredChecks": [
+    {
+      "id": "overview-desktop",
+      "kind": "visual"
+    },
+    {
+      "id": "overview-mobile",
+      "kind": "visual"
+    },
+    {
+      "id": "date-picker-narrow",
+      "kind": "visual"
+    },
+    {
+      "id": "funnel-mono",
+      "kind": "visual"
+    }
+  ],
+  "checks": [
+    {
+      "id": "overview-desktop",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Geist na interface da Visão geral",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "O Chrome confirmou a fonte web Geist no título. O painel mantém a hierarquia e a paleta existentes.",
+      "artifacts": [
+        {
+          "path": "../../../screenshots/overview.png",
+          "kind": "image",
+          "sha256": "7160339471b8f95b1b1d21cdc7a12c83631ee89aab3aeed1efc0649601be29ea"
+        }
+      ]
+    },
+    {
+      "id": "overview-mobile",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Visão geral em tela estreita",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "Valores, acentos e controles permaneceram legíveis, sem rolagem horizontal.",
+      "artifacts": [
+        {
+          "path": "overview-390.png",
+          "kind": "image",
+          "sha256": "19cf1d615ae15cfa9616755c316ce0a74ce6cec991d02bc8c10dd17ac6566ab9"
+        }
+      ]
+    },
+    {
+      "id": "date-picker-narrow",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Visão geral com data em duas linhas",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 320,
+        "height": 844
+      },
+      "observed": "O rótulo quebra em duas linhas e os dois ícones permanecem dentro do botão.",
+      "artifacts": [
+        {
+          "path": "overview-320.png",
+          "kind": "image",
+          "sha256": "ba3c8d6ba226b203e898466d234a38b5c7e2c90d43210107572ae2e225c46a26"
+        }
+      ]
+    },
+    {
+      "id": "funnel-mono",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Geist Mono nos números das etapas",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "O Chrome confirmou Geist Mono nas etapas do funil. As duas fontes foram baixadas da origem local.",
+      "artifacts": [
+        {
+          "path": "funnel-1536.png",
+          "kind": "image",
+          "sha256": "1d5355056273e60605ede8e0cd3bcdfe3d26db784bd3504c2fad4138b1d5c1a8"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

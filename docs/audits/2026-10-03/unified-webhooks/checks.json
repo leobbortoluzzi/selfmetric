@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "empty state and primary creation action",
+    "creation opens a draft with production URL",
+    "listener shows a separate temporary URL",
+    "captured JSON and normalized preview are visible",
+    "clicking JSON maps the selected attribute",
+    "mapping fits 1440px",
+    "mapping fits 768px",
+    "mapping fits 390px",
+    "mapping fits 320px",
+    "activation publishes config and updates status",
+    "pause updates receiver state",
+    "list contains one flat row",
+    "integrations contain only Meta setup",
+    "tracking no longer contains gateway configuration",
+    "Deletion requires confirmation and returns to list"
+  ],
+  "errors": [],
+  "method": "Local browser, mock management/capture APIs. Backend fixture tests exercise actual D1 and encryption. No real provider calls."
+}

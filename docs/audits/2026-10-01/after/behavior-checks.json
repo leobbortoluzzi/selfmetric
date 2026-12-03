@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "identity remains light with OS dark and keyboard D",
+    "full chart dates and keyboard-accessible daily values",
+    "date submit has active pill styling and validation",
+    "sale modal contains Tab, Shift+Tab and restores its trigger",
+    "table sorting works, with accessible sort state",
+    "selected campaign export preserves only selected rows",
+    "empty filter has recovery",
+    "navigation preserves a query through Back and refresh",
+    "credential error persists inside the dialog and retains inputs",
+    "token removal requires confirmation and cancel makes no request",
+    "unknown integration state and retry",
+    "unsaved tracking blocks navigation and preserves draft after cancel",
+    "tracking receiving check uses existing events and gives explicit scope",
+    "pixel empty state starts with usable form",
+    "security disables all inputs then confirms and clears",
+    "mobile menu focuses navigation, Escape closes and restores trigger",
+    "first live load has no demo accounts, metrics or zero series",
+    "failure does not render zeros or connected status"
+  ],
+  "errors": [],
+  "method": "Isolated browser with mocked API, mutations and clipboard/export. No real credentials or production requests."
+}

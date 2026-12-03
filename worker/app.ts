@@ -11,6 +11,8 @@ import { analyticsRoutes } from "./routes/analytics"
 import { syncRoutes } from "./routes/sync"
 import { salesRoutes } from "./routes/sales"
 import { webhookRoutes } from "./routes/webhooks"
+import { readQueueHealth } from "./queue-health"
+import { readInstallationHealth } from "./installation-health"
 
 export const app = new Hono<WorkerBindings>()
 
@@ -34,6 +36,13 @@ app.route("/", analyticsRoutes)
 app.route("/", syncRoutes)
 app.route("/", salesRoutes)
 app.route("/", webhookRoutes)
+app.get("/api/operations/queue", async (context) =>
+  context.json(await readQueueHealth(context.env.DB))
+)
+
+app.get("/api/operations/installation", async (context) =>
+  context.json(await readInstallationHealth(context.env))
+)
 
 app.route("/api/meta-connections", metaConnectionRoutes)
 app.route("/api/pixels", capiRoutes)

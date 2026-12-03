@@ -125,8 +125,9 @@ uma versão imutável. As entregas preservam a versão vigente no recebimento e 
 armazenadas com payload criptografado antes da confirmação HTTP 200. A fila
 processa os pedidos; o Cron recupera despachos interrompidos. Falhas podem ser
 reprocessadas no histórico com a configuração ativa atual, sem duplicar vendas.
-Payloads de produção ficam disponíveis para reprocessamento por 7 dias; os
-metadados do histórico são preservados. A captura real exige uma URL HTTPS pública.
+Após sete dias do recebimento, o Cron remove em lotes os payloads de entregas
+finalizadas. Entregas pendentes ou em processamento são preservadas, assim como
+os metadados do histórico. A captura real exige uma URL HTTPS pública.
 
 Detalhes técnicos, limitações e fontes: [docs/webhooks.md](docs/webhooks.md).
 

@@ -9,6 +9,7 @@ import webhookMigration from "../migrations/0006_unified_webhooks.sql?raw"
 
 import pixelJourneysMigration from "../migrations/0007_pixel_journeys.sql?raw"
 import legacyIntegrationsMigration from "../migrations/0008_legacy_integrations.sql?raw"
+import queueHealthMigration from "../migrations/0009_queue_health.sql?raw"
 
 // Keep this registry in sync with the ordered SQL files in migrations/.
 const migrations = [
@@ -20,6 +21,7 @@ const migrations = [
   { name: "0006_unified_webhooks.sql", sql: webhookMigration },
   { name: "0007_pixel_journeys.sql", sql: pixelJourneysMigration },
   { name: "0008_legacy_integrations.sql", sql: legacyIntegrationsMigration },
+  { name: "0009_queue_health.sql", sql: queueHealthMigration },
 ]
 
 const migrationTable = "d1_migrations"

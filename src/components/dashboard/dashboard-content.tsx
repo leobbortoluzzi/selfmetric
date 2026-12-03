@@ -422,7 +422,9 @@ export function DashboardContent({
           {page === "webhooks" && (
             <WebhooksPage demo={authState === "demo"} onToast={setToast} />
           )}
-          {page === "security" && <SecurityPage onToast={setToast} />}
+          {page === "security" && (
+            <SecurityPage demo={authState === "demo"} onToast={setToast} />
+          )}
         </Suspense>
       </PageErrorBoundary>
     </main>

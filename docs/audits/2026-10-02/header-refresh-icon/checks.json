@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Visão geral shows only Meta action in header",
+    "Campanhas shows only Meta action in header",
+    "Vendas shows only Meta action in header",
+    "Funil shows only Meta action in header",
+    "Integrações shows only Meta action in header",
+    "Atribuição shows only Meta action in header",
+    "Tracking e CAPI shows only Meta action in header",
+    "Segurança shows only Meta action in header",
+    "Refresh and notifications share the same row at 1440px",
+    "Refresh and notifications share the same row at 768px",
+    "Refresh and notifications share the same row at 390px",
+    "Refresh and notifications share the same row at 320px",
+    "Meta synchronization retains pending and completion states"
+  ],
+  "errors": [],
+  "method": "Local browser with mocked APIs; no real external synchronization."
+}

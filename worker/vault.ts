@@ -13,6 +13,16 @@ function encodeBase64(value: Uint8Array) {
 export class SecretVault extends DurableObject<Env> {
   private keyPromise: Promise<CryptoKey> | null = null
 
+  async health(): Promise<"ready" | "empty" | "invalid"> {
+    const saved = await this.ctx.storage.get<string>(ENCRYPTION_KEY_NAME)
+    if (saved === undefined) return "empty"
+    try {
+      return atob(saved).length === 32 ? "ready" : "invalid"
+    } catch {
+      return "invalid"
+    }
+  }
+
   async encryptSecret(value: string) {
     const iv = crypto.getRandomValues(new Uint8Array(12))
     const encrypted = await crypto.subtle.encrypt(

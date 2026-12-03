@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Hotmart webhook only",
+    "Kiwify webhook only",
+    "Sales action reads existing data without gateway API calls"
+  ],
+  "errors": [],
+  "method": "Local browser with mocked API responses; desktop and mobile screenshots."
+}

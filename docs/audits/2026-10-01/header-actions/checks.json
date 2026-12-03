@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "Visão geral has both actions only in the header",
+    "Campanhas has both actions only in the header",
+    "Vendas has both actions only in the header",
+    "Funil has both actions only in the header",
+    "Integrações has both actions only in the header",
+    "Atribuição has both actions only in the header",
+    "Tracking e CAPI has both actions only in the header",
+    "Segurança has both actions only in the header",
+    "header fits 1440px",
+    "header fits 1100px",
+    "header fits 768px",
+    "header fits 390px",
+    "header fits 320px",
+    "header stays visible while scrolling",
+    "Reconciliar vendas runs from Security and shares pending state",
+    "Atualizar anúncios runs from Security and shares pending state"
+  ],
+  "errors": [],
+  "method": "Local browser with mocked APIs and queue completion; no real synchronizations."
+}

@@ -249,7 +249,8 @@ body,
 }
 .button.button-primary:hover,
 .dashboard-action:not(.dashboard-action-secondary):hover {
-  background: var(--color-graphite);
+  background: var(--brand-blue-hover);
+  border-color: var(--brand-blue-hover);
 }
 .button.button-secondary:hover,
 .dashboard-action-secondary:hover {

@@ -10,7 +10,8 @@ O formulário usa os comandos do `package.json`: **Build** (`npm run build`) e *
 | `DB`               | Sessões, métricas, vendas, entregas, tracking e cursores de processamento.                                                                  |
 | `SECRET_VAULT`     | Durable Object SQLite que gera e guarda a chave do workspace para criptografar segredos e payloads.                                         |
 | `SYNC_QUEUE` + DLQ | Processam Meta Ads, ingestão de pedidos e PTAX. Mensagens esgotadas vão para `pulso-sync-dlq`.                                              |
-| Cron `*/5 * * * *` | Recupera despachos interrompidos, processa entregas CAPI e executa manutenção. A atualização Meta opcional é enfileirada a cada 15 minutos. |
+| `LOGIN_RATE_LIMIT` | Limite nativo de 8 tentativas de login por IP em 60 segundos, por localidade da Cloudflare.                                                 |
+| Cron `*/5 * * * *` | Recupera despachos interrompidos, processa entregas CAPI e executa a retenção. A atualização Meta opcional é enfileirada a cada 15 minutos. |
 
 Você pode trocar os nomes dos recursos em `wrangler.jsonc` para uma **nova** instalação. Atualize os nomes em todos os pontos da configuração e use o ID do D1 correto. Em uma instalação com dados existentes, preserve o nome do Worker, o binding e a classe do Durable Object: um D1 restaurado sem o cofre correspondente não consegue decifrar os valores antigos.
 
@@ -42,7 +43,7 @@ A chave deve conter 64 caracteres hexadecimais minúsculos (`openssl rand -hex 3
 npx wrangler secret delete WORKSPACE_SETUP_KEY
 ```
 
-Se a instância estiver em um domínio próprio na Cloudflare, considere limitar tentativas de `POST /api/auth/login` nas regras de rate limiting da zona. Mantenha as rotas de webhook e do coletor disponíveis conforme as integrações configuradas.
+O Worker aplica o limite apenas a `POST /api/auth/login`, antes de consultar o D1 ou verificar a senha. O contador usa o IP informado pela Cloudflare e é aproximado e local ao ponto de presença; não é um bloqueio global da conta. Ao exceder o limite, o login retorna `429`. Se o binding estiver ausente ou falhar, novos logins retornam `503`; nos dois casos, a resposta indica `Retry-After: 60`. Sessões existentes, webhooks e o coletor continuam fora desse limite. Não é preciso configurar uma regra de zona para habilitar essa proteção.
 
 ## Atualizar uma instalação existente
 
@@ -57,7 +58,9 @@ Se uma migração anterior já tiver causado duplicatas, não mova pedidos em ma
 
 Antes de publicar, `npm run build` seguido de `npx wrangler deploy --dry-run` valida o empacotamento, os bindings declarados e os arquivos estáticos sem criar recursos. `npm run db:local` aplica as migrações em um D1 de desenvolvimento. O dry-run não testa permissões ou recursos da conta de produção.
 
-Depois de publicar, verifique se `/api/health` retorna `status: "ok"`, conclua a criação do administrador e confira no painel se a primeira consulta não retorna erros. Em **Webhooks**, teste a captura e a entrega de um evento permitido pelo gateway; em **Meta Ads**, sincronize um período curto e confirme o status na atividade recente. Confira o Cron e o consumidor da fila na Cloudflare. Diagnostique mensagens na DLQ antes de reenviá-las.
+Depois de publicar, verifique se `/api/health` retorna `status: "ok"` e conclua a criação do administrador. Em **Segurança → Diagnóstico da instalação**, confira o D1 e a última migração, os bindings, o cofre e a última execução de cada tarefa agendada. Uma tarefa sem registro aparece como **Aguardando execução**; com 15 minutos ou mais desde o último agendamento registrado, aparece como atrasada se a última execução não falhou. A presença do binding não confirma que o consumidor esteja ativo, e a presença de uma chave no cofre não prova que ela possa decifrar dados de um backup.
+
+Em **Webhooks**, teste a captura e a entrega de um evento permitido pelo gateway; em **Meta Ads**, sincronize um período curto e confirme o status na atividade recente. **Webhooks → Saúde da fila** mostra as pendências registradas no D1 e as retentativas, falhas e tentativas esgotadas observadas nas últimas 24 horas. Cotações PTAX não têm contador de pendências. Confira o consumidor e o volume real da fila de falhas (DLQ) no painel Cloudflare. Investigue as mensagens antes de reenviá-las.
 
 ```sh
 npx wrangler queues info pulso-sync
@@ -73,4 +76,19 @@ npx wrangler queues consumer add pulso-sync pulso-metrics \
   --dead-letter-queue pulso-sync-dlq
 ```
 
-Evite publicar capturas de dados reais ou URLs de webhook. A URL de produção de cada conexão funciona como um segredo. O payload fica criptografado por até sete dias para permitir reprocessamento; o histórico preserva metadados de entrega.
+Evite publicar capturas de dados reais ou URLs de webhook. A URL de produção de cada conexão funciona como um segredo.
+
+## Retenção automática
+
+O Cron existente roda a cada cinco minutos. Cada disparo remove até 1.000 dos registros elegíveis mais antigos por categoria; se sobrar trabalho, a limpeza continua nos próximos disparos. A data é contada a partir do evento informado na tabela.
+
+| O que é limpo                                  | Quando fica elegível                                       |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| Sessão de acesso e amostra de teste de webhook | Ao expirar                                                 |
+| Escuta de teste de webhook                     | 24 horas após expirar                                      |
+| Payload criptografado de webhook finalizado    | 7 dias após o recebimento; o registro da entrega permanece |
+| Visitas e eventos detalhados                   | 90 dias após o evento                                      |
+| Entrega CAPI com status `sent`                 | 30 dias após o envio                                       |
+| Observação de falha da fila                    | 48 horas após a observação                                 |
+
+Pedidos, resumos de atribuição, payloads de entregas pendentes ou em processamento e CAPI não enviada são preservados. O diagnóstico em **Segurança** registra a última execução e mostra as contagens da última limpeza bem-sucedida.

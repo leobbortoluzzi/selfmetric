@@ -432,18 +432,6 @@ export async function scheduledTracking(env: Env, timestamp: number) {
     .all<{ provider: string; external_id: string; source_id: string }>()
   for (const sale of pendingLinks.results)
     await linkPurchase(env.DB, sale.provider, sale.external_id, sale.source_id)
-  const before = new Date(timestamp - 90 * 86400000).toISOString()
-  await env.DB.batch([
-    env.DB.prepare("DELETE FROM tracking_visits WHERE occurred_at < ?").bind(
-      before
-    ),
-    env.DB.prepare("DELETE FROM tracking_events WHERE occurred_at < ?").bind(
-      new Date(timestamp - 90 * 86400000).toISOString()
-    ),
-    env.DB.prepare(
-      "DELETE FROM capi_deliveries WHERE status = 'sent' AND sent_at < ?"
-    ).bind(new Date(timestamp - 30 * 86400000).toISOString()),
-  ])
 }
 
 export const reportRoutes = new Hono<WorkerBindings>()

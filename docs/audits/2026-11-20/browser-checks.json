@@ -1,0 +1,665 @@
+{
+  "events": [],
+  "results": [
+    {
+      "view": "overview",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "campaigns",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "funnel",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "sales",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "pixels",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "visits",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "meta-ads",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "security",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "campaigns",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "funnel",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "sales",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "pixels",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "visits",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "meta-ads",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "security",
+      "width": 768,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "campaigns",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "funnel",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "sales",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "pixels",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "visits",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "meta-ads",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "security",
+      "width": 390,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "campaigns",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "funnel",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "sales",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "pixels",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "visits",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "meta-ads",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "security",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "sales",
+      "width": 320,
+      "suffix": "origins",
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 390,
+      "suffix": "menu",
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "suffix": "period",
+      "violations": []
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "suffix": "deductions",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "configuration",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "mapping",
+      "violations": []
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "events",
+      "violations": []
+    },
+    {
+      "view": "sales",
+      "width": 1440,
+      "suffix": "details",
+      "violations": []
+    },
+    {
+      "view": "login",
+      "width": 1440,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "login",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    },
+    {
+      "view": "setup",
+      "width": 320,
+      "suffix": "",
+      "violations": []
+    }
+  ],
+  "layout": [
+    {
+      "view": "overview",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "campaigns",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "funnel",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "sales",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "pixels",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "visits",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "meta-ads",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "webhooks",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "security",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "overview",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "campaigns",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "funnel",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "sales",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "pixels",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "visits",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "meta-ads",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "webhooks",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "security",
+      "width": 768,
+      "suffix": "",
+      "window": 768,
+      "document": 768,
+      "body": 768
+    },
+    {
+      "view": "overview",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "campaigns",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "funnel",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "sales",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "pixels",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "visits",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "meta-ads",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "webhooks",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "security",
+      "width": 390,
+      "suffix": "",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "overview",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "campaigns",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "funnel",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "sales",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "pixels",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "visits",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "meta-ads",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "security",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "sales",
+      "width": 320,
+      "suffix": "origins",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "overview",
+      "width": 390,
+      "suffix": "menu",
+      "window": 390,
+      "document": 390,
+      "body": 390
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "suffix": "period",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "suffix": "deductions",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "configuration",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "mapping",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "webhooks",
+      "width": 320,
+      "suffix": "events",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "sales",
+      "width": 1440,
+      "suffix": "details",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "login",
+      "width": 1440,
+      "suffix": "",
+      "window": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "view": "login",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    },
+    {
+      "view": "setup",
+      "width": 320,
+      "suffix": "",
+      "window": 320,
+      "document": 320,
+      "body": 320
+    }
+  ]
+}

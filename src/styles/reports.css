@@ -103,7 +103,7 @@
   padding: 0 12px;
   border: 1px solid var(--input);
   border-radius: var(--radius-utility);
-  background: var(--background);
+  background: var(--surface);
   color: var(--foreground);
   font-size: 13px;
   font-weight: 550;
@@ -130,8 +130,8 @@
 .overview-source-filters > summary span {
   min-width: 20px;
   border-radius: var(--radius-pill);
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--selection-surface);
+  color: var(--primary-text);
   text-align: center;
   font-size: 12px;
 }
@@ -180,11 +180,11 @@
   border-left: 1px solid var(--border);
 }
 .primary-metrics .metric-card-emphasis {
-  background: var(--primary-action);
-  color: var(--primary-foreground);
+  background: var(--key-result-surface);
+  color: var(--key-result-ink);
 }
 .metric-card-emphasis :is(.metric-label, .metric-description) {
-  color: var(--inverse-muted-ink);
+  color: var(--key-result-muted);
 }
 .metric-label {
   color: var(--muted-foreground);
@@ -202,14 +202,14 @@
   font-variant-numeric: tabular-nums;
 }
 .metric-card-emphasis .metric-value {
-  color: var(--primary-foreground);
+  color: var(--key-result-ink);
   font-weight: 660;
 }
 .metric-value.metric-value-negative {
   color: var(--negative-ink);
 }
 .metric-card-emphasis .metric-value.metric-value-negative {
-  color: var(--inverse-negative-ink);
+  color: var(--negative-ink);
 }
 .metric-description {
   max-width: 34ch;
@@ -349,10 +349,14 @@
   margin-inline: auto;
 }
 .chart-plot {
+  --chart-active-stroke: var(--chart-revenue-stroke);
   position: relative;
   min-width: 0;
   margin-right: 4px;
   cursor: crosshair;
+}
+.chart-plot:has(.chart-line-spend) {
+  --chart-active-stroke: var(--chart-spend-stroke);
 }
 .chart-plot:has(.chart-scrubber:focus-visible) {
   outline: 2px solid var(--ring);
@@ -382,7 +386,7 @@
   fill: var(--chart-1);
 }
 .chart-area-spend {
-  fill: var(--chart-3);
+  fill: var(--chart-2);
 }
 .chart-cursor,
 .chart-readout {
@@ -398,10 +402,10 @@
   width: 10px;
   height: 10px;
   transform: translate(-50%, -50%);
-  border: 2px solid var(--background);
+  border: 2px solid var(--surface);
   border-radius: 50%;
-  outline: 1px solid var(--foreground);
-  background: var(--foreground);
+  outline: 1px solid var(--chart-active-stroke);
+  background: var(--chart-active-stroke);
 }
 .chart-readout {
   top: 10px;
@@ -1372,6 +1376,10 @@
     text-align: left;
     font-size: 12px;
     line-height: 1.2;
+  }
+  .overview-filter-bar .date-range-button > span {
+    min-width: 0;
+    white-space: normal;
   }
   .overview-filter-bar .date-range-button svg {
     flex-shrink: 0;

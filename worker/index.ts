@@ -1,11 +1,14 @@
-import { consumeWebhook, recoverWebhooks } from "./webhook-connections"
+import { consumeWebhook } from "./webhook-connections"
 import { app } from "./app"
 import { ensureDatabaseSchema } from "./database"
-import { scheduledTracking } from "./tracking"
-import { flushCapi } from "./capi"
+import { runScheduledJobs } from "./scheduled"
 import { type QueueMessage } from "./messages"
 import { consumeMetaSync, consumeFxRate, markMetaSyncFailed } from "./meta"
 import { errorText } from "./http"
+import {
+  recordQueueFailure,
+  SYNC_QUEUE_MAX_ATTEMPTS,
+} from "./queue-health"
 
 export { SecretVault } from "./vault"
 
@@ -13,11 +16,7 @@ export default {
   fetch: app.fetch,
   async scheduled(controller: ScheduledController, env: Env) {
     await ensureDatabaseSchema(env.DB)
-    await Promise.all([
-      scheduledTracking(env, controller.scheduledTime),
-      flushCapi(env),
-      recoverWebhooks(env),
-    ])
+    await runScheduledJobs(env, controller.scheduledTime)
   },
   async queue(batch: MessageBatch<QueueMessage>, env: Env) {
     for (const message of batch.messages) {
@@ -36,7 +35,14 @@ export default {
             message.body.type === "meta_sync" ? message.body.syncId : undefined,
           message: errorText(error),
         })
-        if (message.attempts > 3 && message.body.type === "meta_sync") {
+        const exhausted = message.attempts >= SYNC_QUEUE_MAX_ATTEMPTS
+        try {
+          await recordQueueFailure(env.DB, message, exhausted)
+        } catch {
+          // Telemetry must not prevent a retry, even when D1 is unavailable.
+          console.warn("queue_observation_failed", { type: message.body.type })
+        }
+        if (exhausted && message.body.type === "meta_sync") {
           try {
             await markMetaSyncFailed(env, message.body, error)
           } catch (progressError) {

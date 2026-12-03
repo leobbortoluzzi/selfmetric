@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "chart menu has no download",
+    "daily values remain accessible",
+    "Campanhas desktop",
+    "selected campaigns have no export",
+    "Vendas desktop",
+    "Atribuição desktop",
+    "Campanhas mobile",
+    "Vendas mobile",
+    "authenticated attribution"
+  ],
+  "errors": [],
+  "method": "Local browser with intercepted APIs; no production mutations."
+}

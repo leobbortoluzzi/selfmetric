@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Paleta e acabamento do Selfmetric; referência visual: painel administrativo do Mailflare (1536 × 1024). Sem adotar marca ou estrutura de e-mail.",
+  "platform": "web",
+  "sources": [
+    {
+      "path": "../../../index.html",
+      "sha256": "4faeffc9f6e2f6204f1189b957c5b9ec149ff788bc0f40930e87dbb9a2005fdc"
+    },
+    {
+      "path": "../../../public/selfmetric.svg",
+      "sha256": "983f85ce34f288aab2b573b4d123f72b75d66bc83b051fc1b578c311a2472d61"
+    },
+    {
+      "path": "../../../src/index.css",
+      "sha256": "f30492ee5e7da8a109550e26bc888a1173f95f8531b86334f84c0fab81023d86"
+    },
+    {
+      "path": "../../../src/styles/controls.css",
+      "sha256": "0538e0e8ebd95edeb832a5149e9ba7511023192ffdd862da2a277658643f8d55"
+    },
+    {
+      "path": "../../../src/styles/dashboard-base.css",
+      "sha256": "598fde9ddc3a777824f0025c4aab08105b97f90dc9088154e718a760bc5393e5"
+    },
+    {
+      "path": "../../../src/styles/dashboard-theme.css",
+      "sha256": "b108528eafb9ed46db641087ea410f24421192ce662696158db8c695749610a2"
+    },
+    {
+      "path": "../../../src/styles/design-system.css",
+      "sha256": "70b5bd793cd5afacf4e4631e58ab815fbf8a9a49622d91b945f1a546ec197d34"
+    },
+    {
+      "path": "../../../src/styles/foundation.css",
+      "sha256": "3c350cd8399980f98deb20cf67b1ac10f741c7deef2c326f73da6b9d999379c0"
+    },
+    {
+      "path": "../../../src/styles/reports.css",
+      "sha256": "b613691edcd51f06b1e41d9fd5e40e6f82485e360d6a2c810a08c42f5a648179"
+    },
+    {
+      "path": "../../../src/styles/theme.css",
+      "sha256": "18369941de8eb2783d58e67be7474e552d194f07da4a95092f7354d3fa366b53"
+    },
+    {
+      "path": "../../../src/styles/tracking.css",
+      "sha256": "9e084314d7798c6afec111c80ff76924d559b669d77ceec7e015b5c1248852bb"
+    },
+    {
+      "path": "../../../src/styles/webhooks.css",
+      "sha256": "5551389f5331feb9d3c5808a1baaa62fcc94e59cccdbb1600808d936b36ce869"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-app.tsx",
+      "sha256": "4d5852e85fb0b48f325745b62ad47e3e768a1bca22080a2f99ad847b460c4fff"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-sidebar.tsx",
+      "sha256": "0ce8e063111ef9b6a3f148bbc3188dc5b800c5d1f7e91be0cbb9a0f0ac7494fb"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-topbar.tsx",
+      "sha256": "472f0ae1947cb1e9eedf89702e9703f3c6092a78cc01b819d73dce81ff299161"
+    },
+    {
+      "path": "../../../src/components/dashboard/overview-page.tsx",
+      "sha256": "1476e342475bb65358706717ccd2287389bc028c722513e1994881eda42cfe83"
+    },
+    {
+      "path": "../../../src/components/dashboard/performance-chart.tsx",
+      "sha256": "02c1a3c26170b8212ee440d3e7563bd7c6bc4fbbb8ff8c162a6fc4001df2e049"
+    },
+    {
+      "path": "../../../src/components/dashboard/sales-page.tsx",
+      "sha256": "308f8860c8e4580f96844da34e6958abaf1abd1eb2c3d64932a72ad1e4ffe288"
+    },
+    {
+      "path": "../../../src/components/dashboard/sale-badges.tsx",
+      "sha256": "d16d13e7849b8eb1e64a4e39b8ec141261f2aa72e6b27708385937f060f77e7a"
+    },
+    {
+      "path": "../../../src/components/dashboard/auth-pages.tsx",
+      "sha256": "551648a23008c16daced25eaa10f790cb2117edbcf4cdb1bb709257c1837f49c"
+    }
+  ],
+  "comparison": "existing-system",
+  "requiredChecks": [
+    {
+      "id": "overview-desktop",
+      "kind": "visual"
+    },
+    {
+      "id": "overview-mobile",
+      "kind": "visual"
+    },
+    {
+      "id": "chart-keyboard",
+      "kind": "interaction"
+    },
+    {
+      "id": "sale-states",
+      "kind": "visual"
+    },
+    {
+      "id": "mobile-menu",
+      "kind": "interaction"
+    },
+    {
+      "id": "setup",
+      "kind": "visual"
+    }
+  ],
+  "checks": [
+    {
+      "id": "overview-desktop",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Visão geral de demonstração",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "No mesmo viewport da referência administrativa, fundo frio, cartões brancos, seleção azul e título/indicadores específicos do Selfmetric. Fonte local carregada.",
+      "artifacts": [
+        {
+          "path": "overview-1536.png",
+          "kind": "image",
+          "sha256": "a890916b8b0bce7b3ed0b544e25e40d0d8d0b71108a64195bd662f8b60f35ec3"
+        }
+      ]
+    },
+    {
+      "id": "overview-mobile",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Visão geral de demonstração",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "Indicadores empilhados com valores legíveis. Sem rolagem horizontal de página em 390 e 320 px.",
+      "artifacts": [
+        {
+          "path": "overview-390.png",
+          "kind": "image",
+          "sha256": "46a97e7fd803062eee80f461cdbc483270712fb16adc4e7e5c4a90685889322f"
+        }
+      ]
+    },
+    {
+      "id": "chart-keyboard",
+      "kind": "interaction",
+      "status": "pass",
+      "state": "Investimento com leitura diária expandida",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "Investimento tracejado, marcador com a cor da série, valor do dia e tabela visíveis.",
+      "steps": [
+        "Selecionar Investimento",
+        "Expandir Dados por dia",
+        "Focar o eixo acessível e avançar com seta direita"
+      ],
+      "artifacts": [
+        {
+          "path": "chart-investimento-1536.png",
+          "kind": "image",
+          "sha256": "d4040a284ee2e117bdb7e86dce0200026a28e7217e7072bb34982596aa6f34be"
+        }
+      ]
+    },
+    {
+      "id": "sale-states",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Pedidos fictícios",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "Aprovações, estornos e outros estados retêm rótulos, ícones e cores distintas. As nove áreas do painel abriram sem rolagem horizontal da página no desktop.",
+      "artifacts": [
+        {
+          "path": "sales-1536.png",
+          "kind": "image",
+          "sha256": "b6f70b2a9e55547d725924851585ce0094f196ca727e33ff2a806f60142cb986"
+        }
+      ]
+    },
+    {
+      "id": "mobile-menu",
+      "kind": "interaction",
+      "status": "pass",
+      "state": "Menu móvel aberto por teclado",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "Página atual identificável por texto, peso e fundo; foco visível e devolvido ao botão que abriu o menu.",
+      "steps": [
+        "Focar Abrir menu e pressionar Enter",
+        "Conferir o foco no botão Fechar menu",
+        "Pressionar Escape e verificar retorno do foco"
+      ],
+      "artifacts": [
+        {
+          "path": "menu-390.png",
+          "kind": "image",
+          "sha256": "fcd2259940265b16cc3e8d058016371f8b6497c0ddb6efa4edb34c1c8bbb6cd5"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "visual",
+      "status": "pass",
+      "state": "Formulário inicial com API de sessão simulada",
+      "environment": {
+        "kind": "browser",
+        "name": "Google Chrome 158.0.8127.107",
+        "width": 320,
+        "height": 800
+      },
+      "observed": "Rótulos e campos contidos no cartão e botão azul legível. Em execução separada, confirmação diferente, erro 403 simulado e edição da chave foram verificados sem acesso real.",
+      "artifacts": [
+        {
+          "path": "setup-320.png",
+          "kind": "image",
+          "sha256": "ef67ca742a427b9b9527d82e6cf0cfa49cc44502aefcfedfc7ed9fdd09191deb"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}
