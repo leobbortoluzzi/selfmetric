@@ -9,6 +9,7 @@ import { useDashboardMetrics } from "@/hooks/use-dashboard-metrics"
 import { useState, useEffect, useEffectEvent, useRef, useCallback } from "react"
 import {
   type Page,
+  type ChartMode,
   type AuthState,
   type Gateway,
   type Level,
@@ -72,9 +73,7 @@ export function useDashboardController(
 
   const [helpOpen, setHelpOpen] = useState(false)
 
-  const [chartMode, setChartMode] = useState<"Receita" | "Investimento">(
-    "Receita"
-  )
+  const [chartMode, setChartMode] = useState<ChartMode>("Comparar")
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
@@ -163,33 +162,45 @@ export function useDashboardController(
       accountFilter: "all",
       productFilter: "Todos os produtos",
       gatewayFilter: "Todos os gateways",
-      campaignQuery: "",
-      salesQuery: "",
-      campaignPerformanceFilter: "all",
-      saleStatusFilter: "all",
-      saleAttributionFilter: "all",
+      ...(page === "campaigns" && {
+        campaignQuery: "",
+        campaignPerformanceFilter: "all",
+      }),
+      ...(page === "sales" &&
+        salesTab === "orders" && {
+          salesQuery: "",
+          saleStatusFilter: "all",
+          saleAttributionFilter: "all",
+        }),
     })
   }
 
-  const { visibleCampaigns, totals, displayedSales, salesTotal, salesSummary } =
-    useDashboardMetrics({
-      accountFilter,
-      productFilter,
-      gatewayFilter,
-      campaignQuery,
-      authState,
-      liveCampaigns,
-      campaignPerformanceFilter,
-      rangeDays: period,
-      liveSummary,
-      salesQuery,
-      saleStatusFilter,
-      saleAttributionFilter,
-      liveSales,
-      salesPage,
-      liveSalesTotal,
-      liveSalesSummary,
-    })
+  const {
+    visibleCampaigns,
+    totals,
+    currentSalesPage,
+    displayedSales,
+    salesTotal,
+    salesSummary,
+  } = useDashboardMetrics({
+    accountFilter,
+    productFilter,
+    gatewayFilter,
+    campaignQuery,
+    authState,
+    liveCampaigns,
+    campaignPerformanceFilter,
+    rangeDays: period,
+    level,
+    liveSummary,
+    salesQuery,
+    saleStatusFilter,
+    saleAttributionFilter,
+    liveSales,
+    salesPage,
+    liveSalesTotal,
+    liveSalesSummary,
+  })
 
   const locationUrl = dashboardLocationUrl(location)
   const previousUrl = useRef(locationUrl)
@@ -270,14 +281,15 @@ export function useDashboardController(
       navigate("sales", {
         salesTab: "orders",
         accountFilter: campaign.accountId,
-        productFilter: "Todos os produtos",
-        gatewayFilter: "Todos os gateways",
         saleStatusFilter: "all",
         saleAttributionFilter: "matched",
         salesQuery:
           authState === "authenticated"
             ? campaign.id
-            : (campaign.name.split("•").at(-1)?.trim() ?? campaign.name),
+            : ((campaign.demoCampaignName ?? campaign.name)
+                .split("•")
+                .at(-1)
+                ?.trim() ?? campaign.name),
         campaignPage: 1,
         salesPage: 1,
       })
@@ -388,7 +400,7 @@ export function useDashboardController(
     displayedSales,
     salesTotal,
     salesSummary,
-    salesPage,
+    salesPage: currentSalesPage,
     setSalesPage,
     salesLoading,
     salesError,

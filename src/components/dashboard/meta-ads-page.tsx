@@ -49,6 +49,7 @@ export function MetaAdsPage({
     [open, setOpen] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
+    [registryError, setRegistryError] = useState(""),
     [refresh, setRefresh] = useState(0),
     [baseline, setBaseline] = useState(JSON.stringify(empty)),
     [validatedToken, setValidatedToken] = useState("")
@@ -59,9 +60,12 @@ export function MetaAdsPage({
     void apiRequest<Registry>("/api/meta-connections", {
       signal: controller.signal,
     })
-      .then(setData)
+      .then((result) => {
+        setData(result)
+        setRegistryError("")
+      })
       .catch((e) => {
-        if (!controller.signal.aborted) setError(e.message)
+        if (!controller.signal.aborted) setRegistryError(e.message)
       })
     return () => controller.abort()
   }, [demo, refresh])
@@ -91,6 +95,7 @@ export function MetaAdsPage({
       return
     setOpen(false)
     setForm(empty)
+    setError("")
   }
   async function validate() {
     setBusy(true)
@@ -140,7 +145,8 @@ export function MetaAdsPage({
           )
         else throw e
       }
-      setBaseline(JSON.stringify(form))
+      setForm(empty)
+      setValidatedToken("")
       setOpen(false)
       setRefresh((v) => v + 1)
       window.dispatchEvent(new Event("meta-connections-changed"))
@@ -179,26 +185,30 @@ export function MetaAdsPage({
             Conecte contas de anúncios usando tokens com permissão de leitura.
           </p>
         </div>
-        <div className="heading-actions">
-          {open ? (
-            <Button variant="outline" onClick={close} disabled={busy}>
-              <ArrowLeft data-icon="inline-start" />
-              Voltar à lista
-            </Button>
-          ) : (
-            <Button onClick={() => edit()} disabled={demo || !data}>
-              <Plus data-icon="inline-start" />
-              Adicionar conexão
+        {(open || !!data?.connections.length) && (
+          <div className="heading-actions">
+            {open ? (
+              <Button variant="outline" onClick={close} disabled={busy}>
+                <ArrowLeft data-icon="inline-start" />
+                Voltar à lista
+              </Button>
+            ) : (
+              <Button onClick={() => edit()} disabled={busy}>
+                <Plus data-icon="inline-start" />
+                Adicionar conexão
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+      {(error || registryError) && (
+        <Alert variant="destructive">
+          <AlertDescription>{error || registryError}</AlertDescription>
+          {!error && registryError && (
+            <Button variant="outline" onClick={() => setRefresh((v) => v + 1)}>
+              Tentar novamente
             </Button>
           )}
-        </div>
-      </div>
-      {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-          <Button variant="outline" onClick={() => setRefresh((v) => v + 1)}>
-            Tentar novamente
-          </Button>
         </Alert>
       )}
       {demo ? (
@@ -213,12 +223,16 @@ export function MetaAdsPage({
         </Empty>
       ) : !data ? (
         <p role="status">
-          {error
+          {registryError
             ? "Conexões indisponíveis. Tente consultar novamente."
             : "Carregando conexões…"}
         </p>
       ) : open ? (
-        <form onSubmit={save} className="tracking-form">
+        <form
+          onChange={() => setError("")}
+          onSubmit={save}
+          className="tracking-form"
+        >
           <fieldset disabled={busy} className="tracking-form-fields">
             <FieldGroup>
               <Field>

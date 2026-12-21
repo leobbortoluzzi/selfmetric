@@ -1,19 +1,7 @@
-import {
-  type Period,
-  type FunnelMetrics,
-  type CampaignColumn,
-} from "@/lib/dashboard-types"
+import { type Period, type CampaignColumn } from "@/lib/dashboard-types"
 import { campaigns } from "@/lib/dashboard-data"
 
 export const periodOptions: Period[] = [7, 14, 30, 90, 120]
-
-export const demoFunnelMetrics: FunnelMetrics = {
-  impressions: 184_230,
-  clicks: 5_412,
-  landingPageViews: 4_625,
-  checkouts: 872,
-  purchases: 149,
-}
 
 export const campaignColumnOptions: Array<[CampaignColumn, string]> = [
   ["account", "Conta de anúncio"],

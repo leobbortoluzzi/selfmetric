@@ -1,32 +1,18 @@
-import { useGatewayOptions } from "@/hooks/use-gateway-options"
-import { type OverviewPageProps, type Gateway } from "@/lib/dashboard-types"
+import { ReportFilters } from "./report-filters"
+import { type OverviewPageProps } from "@/lib/dashboard-types"
 import { useMemo } from "react"
+import { isPeriodSelected } from "@/lib/chart-dates"
 import { daysBetween } from "@/lib/dashboard-dates"
 import { dailyMetrics } from "@/lib/dashboard-data"
 import { Button } from "@/components/ui/button"
-import {
-  ArrowRight,
-  Clock3,
-  SlidersHorizontal,
-  ChevronDown,
-  Info,
-  Plug,
-  Webhook,
-} from "lucide-react"
+import { Clock3, ChevronDown, Plug, Webhook } from "lucide-react"
 import {
   Empty,
   EmptyHeader,
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty"
-import {
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertAction,
-} from "@/components/ui/alert"
-import { PeriodSelector } from "@/components/dashboard/period-selector"
-import { FilterSelect } from "@/components/dashboard/filter-select"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { MetricCard } from "@/components/dashboard/metric-card"
 import { preciseCurrency, formatPercent, numberFormat } from "@/lib/formatters"
 import { AD_TAX_RATE, PRODUCT_TAX_RATE } from "@/lib/metrics"
@@ -35,18 +21,19 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { PerformanceChart } from "@/components/dashboard/performance-chart"
 
 export function OverviewPage(props: OverviewPageProps) {
-  const gatewayOptions = useGatewayOptions(props.demo)
-
-  const filterCount =
-    Number(props.accountFilter !== "all") +
-    Number(props.productFilter !== "Todos os produtos") +
-    Number(props.gatewayFilter !== "Todos os gateways")
-  const filtered = filterCount > 0
+  const filtered =
+    props.accountFilter !== "all" ||
+    props.productFilter !== "Todos os produtos" ||
+    props.gatewayFilter !== "Todos os gateways"
   const noMovement =
     props.dataReady &&
     props.totals.spend === 0 &&
     props.totals.revenue === 0 &&
-    props.totals.orders === 0
+    props.totals.orders === 0 &&
+    props.totals.refunds === 0 &&
+    props.totals.chargebacks === 0 &&
+    props.totals.impressions === 0 &&
+    props.totals.clicks === 0
   const disconnected =
     noMovement &&
     props.accountsReady &&
@@ -99,112 +86,12 @@ export function OverviewPage(props: OverviewPageProps) {
       <div className="page-heading">
         <div>
           <h1>Visão geral</h1>
-          <p>Acompanhe investimento, receita e lucro no período selecionado.</p>
+          <p>Compare o investimento em anúncios com as vendas aprovadas.</p>
         </div>
       </div>
 
-      {props.demo && (
-        <Alert className="demo-notice" role="note">
-          <Info aria-hidden="true" />
-          <div className="demo-notice-copy">
-            <AlertTitle>Dados de demonstração</AlertTitle>
-            <AlertDescription>
-              Explore o painel com exemplos. Saia da demonstração para usar suas
-              integrações.
-            </AlertDescription>
-          </div>
-          <AlertAction className="demo-notice-action">
-            <Button
-              nativeButton={false}
-              render={<a href={window.location.pathname} />}
-              size="sm"
-              variant="link"
-            >
-              Abrir workspace
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </AlertAction>
-        </Alert>
-      )}
-
-      <div className="filter-bar overview-filter-bar">
-        <PeriodSelector
-          ariaLabel="Período"
-          onDateRangeApply={props.onDateRangeApply}
-          onPeriodChange={props.setPeriod}
-          period={props.period}
-          value={props.dateRange}
-        />
-        <details className="overview-source-filters">
-          <summary>
-            <SlidersHorizontal size={15} aria-hidden="true" />
-            Filtros
-            {filtered && (
-              <span aria-label={`${filterCount} filtros ativos`}>
-                {filterCount}
-              </span>
-            )}
-            <ChevronDown
-              size={14}
-              className="filter-chevron"
-              aria-hidden="true"
-            />
-          </summary>
-          <div className="overview-source-grid">
-            <div className="select-filter">
-              <span>Conta</span>
-              <FilterSelect
-                ariaLabel="Filtrar por conta"
-                value={props.accountFilter}
-                onValueChange={props.setAccountFilter}
-                className="select-filter-control"
-                options={[
-                  { value: "all", label: "Todas as contas" },
-                  ...props.accountOptions.map((account) => ({
-                    value: account.id,
-                    label: account.name,
-                  })),
-                ]}
-              />
-            </div>
-            <div className="select-filter product-filter">
-              <span>Produto</span>
-              <FilterSelect
-                ariaLabel="Filtrar por produto"
-                value={props.productFilter}
-                onValueChange={props.setProductFilter}
-                className="select-filter-control"
-                options={[
-                  { value: "Todos os produtos", label: "Todos os produtos" },
-                  ...props.productOptions.map((product) => ({
-                    value: product,
-                    label: product,
-                  })),
-                ]}
-              />
-            </div>
-            <div className="select-filter gateway-filter">
-              <span>Gateway</span>
-              <FilterSelect
-                ariaLabel="Filtrar por gateway"
-                value={props.gatewayFilter}
-                onValueChange={(value) =>
-                  props.setGatewayFilter(value as Gateway)
-                }
-                className="select-filter-control"
-                options={gatewayOptions}
-              />
-            </div>
-            {filtered && (
-              <Button variant="ghost" onClick={props.onClearFilters}>
-                Limpar filtros
-              </Button>
-            )}
-          </div>
-        </details>
-      </div>
-
-      {props.error && (
+      <ReportFilters filters={props} />
+      {props.error ? (
         <Alert className="inline-error" variant="destructive">
           <AlertDescription>
             {props.error} Tente novamente para consultar os indicadores.
@@ -213,9 +100,8 @@ export function OverviewPage(props: OverviewPageProps) {
             Tentar novamente
           </Button>
         </Alert>
-      )}
-      {!props.dataReady || props.loading ? (
-        <Empty className="data-state" aria-busy={props.loading}>
+      ) : !props.dataReady || props.loading ? (
+        <Empty className="data-state" role="status" aria-busy={props.loading}>
           <EmptyHeader>
             <EmptyTitle>
               {props.loading
@@ -265,10 +151,7 @@ export function OverviewPage(props: OverviewPageProps) {
             </div>
           ) : (
             <div className="data-state-actions">
-              {filtered && (
-                <Button onClick={props.onClearFilters}>Limpar filtros</Button>
-              )}
-              {props.period !== 14 && (
+              {!isPeriodSelected(props.dateRange, 14) && (
                 <Button
                   variant={filtered ? "outline" : "default"}
                   onClick={() => props.setPeriod(14)}
@@ -285,19 +168,19 @@ export function OverviewPage(props: OverviewPageProps) {
             <MetricCard
               label="Investimento"
               value={preciseCurrency.format(props.totals.spend)}
-              detail="Valor investido no Meta Ads, sem imposto estimado."
+              detail="Gasto no Meta Ads antes dos impostos."
             />
             <MetricCard
               label="Receita líquida"
               value={preciseCurrency.format(props.totals.revenue)}
-              detail="Vendas aprovadas; reembolsos e chargebacks excluídos."
+              detail="Valor líquido das vendas aprovadas."
             />
             <MetricCard
               label="Lucro estimado"
               emphasis
               tone={props.totals.profit < 0 ? "negative" : undefined}
               value={preciseCurrency.format(props.totals.profit)}
-              detail="Receita menos investimento e impostos estimados."
+              detail="Após descontar anúncios e impostos."
             />
           </dl>
           <dl className="efficiency-metrics" aria-label="Eficiência e volume">
@@ -343,19 +226,36 @@ export function OverviewPage(props: OverviewPageProps) {
                 </div>
                 <div className="chart-actions">
                   <ToggleGroup
-                    aria-label="Métrica do gráfico"
+                    multiple
+                    aria-label="Séries do gráfico"
                     className="chart-switch"
                     onValueChange={(selected) => {
-                      if (selected[0]) {
-                        props.setChartMode(
-                          selected[0] as "Receita" | "Investimento"
-                        )
+                      if (selected.length === 2) props.setChartMode("Comparar")
+                      else if (
+                        selected[0] === "Receita" ||
+                        selected[0] === "Investimento"
+                      ) {
+                        props.setChartMode(selected[0])
                       }
                     }}
-                    value={[props.chartMode]}
+                    value={
+                      props.chartMode === "Comparar"
+                        ? ["Receita", "Investimento"]
+                        : [props.chartMode]
+                    }
                   >
-                    <ToggleGroupItem value="Receita">Receita</ToggleGroupItem>
-                    <ToggleGroupItem value="Investimento">
+                    <ToggleGroupItem
+                      value="Receita"
+                      aria-disabled={props.chartMode === "Receita"}
+                    >
+                      <span className="series-key revenue" aria-hidden="true" />
+                      Receita
+                    </ToggleGroupItem>
+                    <ToggleGroupItem
+                      value="Investimento"
+                      aria-disabled={props.chartMode === "Investimento"}
+                    >
+                      <span className="series-key spend" aria-hidden="true" />
                       Investimento
                     </ToggleGroupItem>
                   </ToggleGroup>
@@ -474,13 +374,13 @@ export function OverviewPage(props: OverviewPageProps) {
               sincronização das fontes pode ter ocorrido antes.
             </p>
           )}
+          <div className="disclaimer">
+            <Clock3 size={14} /> O lucro e o ROI incluem estimativas de 12,5%
+            sobre anúncios e 6% sobre a receita líquida. A receita média
+            considera vendas aprovadas, sem representar usuários distintos.
+          </div>
         </>
       )}
-      <div className="disclaimer">
-        <Clock3 size={14} /> O lucro e o ROI incluem estimativas de 12,5% sobre
-        anúncios e 6% sobre a receita líquida. A receita média considera vendas
-        aprovadas, sem representar usuários distintos.
-      </div>
     </>
   )
 }

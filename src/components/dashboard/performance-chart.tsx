@@ -1,12 +1,14 @@
-import { useState, type PointerEvent } from "react"
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react"
+import { gsap } from "gsap"
 import { compactCurrency, preciseCurrency } from "@/lib/formatters"
-
-type DailyPoint = {
-  label: string
-  date?: string
-  spend: number
-  revenue: number
-}
+import type { ChartMode } from "@/lib/dashboard-types"
+import { chartScale, type DailyPoint } from "@/lib/chart-scale"
 
 const plotWidth = 1000
 const plotHeight = 240
@@ -15,12 +17,25 @@ export function PerformanceChart({
   mode,
   data,
 }: {
-  mode: "Receita" | "Investimento"
+  mode: ChartMode
   data: DailyPoint[]
 }) {
   const [pointerIndex, setPointerIndex] = useState<number | null>(null)
   const [keyboardIndex, setKeyboardIndex] = useState(0)
   const [focused, setFocused] = useState(false)
+  const clipId = useId()
+  const reveal = useRef<SVGRectElement>(null)
+
+  useLayoutEffect(() => {
+    const rect = reveal.current
+    if (!rect) return
+    // Reveal both series together without changing values or stretching the dashes.
+    const media = gsap.matchMedia()
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(rect, { attr: { width: 0 }, duration: 0.4, ease: "power2.out" })
+    })
+    return () => media.revert()
+  }, [data, mode])
 
   if (!data.length) {
     return (
@@ -30,37 +45,13 @@ export function PerformanceChart({
     )
   }
 
-  const revenue = mode === "Receita"
-  const label = revenue ? "Receita líquida" : mode
-  const values = data.map((point) => (revenue ? point.revenue : point.spend))
-  const last = values.length - 1
-  const min = Math.min(...values, 0)
-  const max = Math.max(...values, 1)
-  const targetStep = (max - min) / 4
-  const unit = 10 ** Math.floor(Math.log10(targetStep))
-  const step =
-    ([1, 2, 2.5, 5, 10].find((factor) => factor * unit >= targetStep) ?? 10) *
-    unit
-  const firstTick = Math.floor(min / step)
-  const lastTick = Math.ceil(max / step)
-  const ticks = Array.from(
-    { length: lastTick - firstTick + 1 },
-    (_, i) => (lastTick - i) * step
-  )
+  const { series, ticks, getY } = chartScale(data, mode)
+  const last = data.length - 1
   const getX = (index: number) => (last ? index / last : 0.5)
-  const getY = (value: number) =>
-    (lastTick - value / step) / (lastTick - firstTick)
-  const line = values
-    .map(
-      (value, index) =>
-        `${index ? "L" : "M"}${(getX(index) * plotWidth).toFixed(2)},${(getY(value) * plotHeight).toFixed(2)}`
-    )
-    .join(" ")
   const baseline = getY(0) * plotHeight
-  const activeIndex = pointerIndex ?? (focused ? keyboardIndex : null)
-  const active =
-    activeIndex === null ? (last === 0 ? 0 : null) : Math.min(activeIndex, last)
   const selected = Math.min(keyboardIndex, last)
+  const inspecting = focused || pointerIndex !== null
+  const active = Math.min(pointerIndex ?? (focused ? selected : last), last)
 
   function inspectPoint(event: PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -105,16 +96,41 @@ export function PerformanceChart({
           })}
           {last > 0 && (
             <>
-              <path
-                d={`${line} L${plotWidth},${baseline} L0,${baseline} Z`}
-                className={revenue ? "chart-area-revenue" : "chart-area-spend"}
-                fillOpacity=".06"
-              />
-              <path
-                d={line}
-                fill="none"
-                className={`chart-line ${revenue ? "chart-line-revenue" : "chart-line-spend"}`}
-              />
+              <defs>
+                <clipPath id={clipId}>
+                  <rect
+                    ref={reveal}
+                    x={-5}
+                    y={-5}
+                    width={plotWidth + 10}
+                    height={plotHeight + 10}
+                  />
+                </clipPath>
+              </defs>
+              <g clipPath={`url(#${clipId})`}>
+                {series.map(({ key }) => {
+                  const line = data
+                    .map(
+                      (point, index) =>
+                        `${index ? "L" : "M"}${(getX(index) * plotWidth).toFixed(2)},${(getY(point[key]) * plotHeight).toFixed(2)}`
+                    )
+                    .join(" ")
+                  return (
+                    <g key={key}>
+                      <path
+                        d={`${line} L${plotWidth},${baseline} L0,${baseline} Z`}
+                        className={`chart-area-${key}`}
+                        fillOpacity=".08"
+                      />
+                      <path
+                        d={line}
+                        fill="none"
+                        className={`chart-line chart-line-${key}`}
+                      />
+                    </g>
+                  )
+                })}
+              </g>
             </>
           )}
         </svg>
@@ -124,41 +140,57 @@ export function PerformanceChart({
           min={0}
           max={last}
           value={selected}
-          aria-label={`${label} por dia no gráfico`}
-          aria-valuetext={`${data[selected].label}: ${preciseCurrency.format(values[selected])}`}
+          aria-label={`${series.map((item) => item.label).join(" e ")} por dia no gráfico`}
+          aria-valuetext={`${data[selected].label}, ${series.map(({ key, label }) => label + " " + preciseCurrency.format(data[selected][key])).join(", ")}`}
           onChange={(event) => {
             setPointerIndex(null)
             setKeyboardIndex(event.target.valueAsNumber)
           }}
-          onFocus={() => setFocused(true)}
+          onFocus={() => {
+            setPointerIndex(null)
+            setFocused(true)
+          }}
           onBlur={() => setFocused(false)}
         />
-        {active !== null && (
+        {(inspecting || !last) && (
           <div
             className="chart-cursor"
             aria-hidden="true"
             style={{ left: `${getX(active) * 100}%` }}
           >
-            <span
-              className="chart-cursor-point"
-              style={{ top: `${getY(values[active]) * 100}%` }}
-            />
+            {series.map(({ key }) => (
+              <span
+                key={key}
+                className={`chart-cursor-point ${key}`}
+                style={{ top: `${getY(data[active][key]) * 100}%` }}
+              />
+            ))}
           </div>
         )}
-        {active !== null && (focused || pointerIndex !== null) && (
+        {inspecting && (
           <div
             className="chart-readout"
             aria-hidden="true"
-            style={{ left: `clamp(77px, ${getX(active) * 100}%, 100% - 77px)` }}
+            style={{
+              left: `clamp(50% - var(--travel), ${getX(active) * 100}%, 50% + var(--travel))`,
+            }}
           >
             <span>{data[active].label}</span>
-            <strong>{preciseCurrency.format(values[active])}</strong>
+            {series.map(({ key, label }) => (
+              <div key={key}>
+                <span className={`series-key ${key}`} />
+                {label}
+                <strong>{preciseCurrency.format(data[active][key])}</strong>
+              </div>
+            ))}
           </div>
         )}
       </div>
       <div className="chart-axis-dates" aria-hidden="true">
         {[...new Set([0, Math.floor(last / 2), last])].map((index) => (
-          <span key={index}>{data[index].label.slice(0, 5)}</span>
+          <span key={index} style={{ left: `${getX(index) * 100}%` }}>
+            {data[index].label.slice(0, 5)}
+          </span>
         ))}
       </div>
     </div>

@@ -349,39 +349,6 @@ body,
 .integration-tab-list [data-slot="tabs-trigger"] {
   min-height: 40px;
 }
-.demo-notice {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 24px;
-  padding: 16px;
-  border-color: var(--border);
-  border-radius: var(--radius-card);
-  background: var(--muted);
-  color: var(--foreground);
-  box-shadow: none;
-}
-.demo-notice-copy {
-  flex: 1 1 240px;
-}
-.demo-notice [data-slot="alert-title"] {
-  font-size: 14px;
-  font-weight: 400;
-}
-.demo-notice [data-slot="alert-description"] {
-  font-size: 14px;
-}
-.demo-notice button {
-  font-size: 14px;
-  min-height: 40px;
-}
-.demo-notice-action {
-  position: static;
-}
-.notice-spark {
-  display: none;
-}
 [data-slot="alert"][data-variant="destructive"],
 .inline-error {
   margin-bottom: 16px;
@@ -515,7 +482,7 @@ body,
   font-weight: 400;
 }
 .help-guide-steps strong {
-  font-weight: 400;
+  font-weight: 600;
 }
 .auth-screen {
   grid-template-columns: minmax(0, 1fr);

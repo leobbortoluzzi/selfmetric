@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Selfmetric, navegação, relatórios e configurações",
+  "platform": "web",
+  "sources": [
+    {
+      "path": "../../../index.html",
+      "sha256": "39e7560f762657e8504dbe16ee558bdb279124376480e16afb481d035477a52b"
+    },
+    {
+      "path": "../../../package-lock.json",
+      "sha256": "dd54b323f1caa8ebfcbcd5bf36625246d0b401a578a87051afffbc35b9fbd6ad"
+    },
+    {
+      "path": "../../../package.json",
+      "sha256": "9f6bd6e0cc6f8bc629dac64d792b68b967cab4a7f3e79ea4a10056a2d4d6e3fc"
+    },
+    {
+      "path": "../../../public/selfmetric.svg",
+      "sha256": "983f85ce34f288aab2b573b4d123f72b75d66bc83b051fc1b578c311a2472d61"
+    },
+    {
+      "path": "../../../src/App.tsx",
+      "sha256": "ec5626bfa16dac3b565f370945a0ed2dfb51d08bd6d2f828b6550f223d37138b"
+    },
+    {
+      "path": "../../../src/components/dashboard/attribution-page.tsx",
+      "sha256": "0813e10d36d563ae3d0f1d0ba1f54b4d2643fad483569bdb75d1a9c5efaf1edd"
+    },
+    {
+      "path": "../../../src/components/dashboard/auth-pages.tsx",
+      "sha256": "656f4c19691751a4a350f976a6c8649a9cce9258c0e7142fd0d4a3539a427551"
+    },
+    {
+      "path": "../../../src/components/dashboard/campaign-table.tsx",
+      "sha256": "5e86e8f8b903a795e65a8b4d9b108d933bdca8a6287ba5c85f55984c8eb38406"
+    },
+    {
+      "path": "../../../src/components/dashboard/campaigns-page.tsx",
+      "sha256": "da27d91ccbeeae5c0d37932b6bbf0d28c9d43554e236bc8fbdf9774e340f8fc9"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-app.tsx",
+      "sha256": "92655335ded767235389d8d059678f7c2d050d4dda44fcc267d934645c4e7cc5"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-content.tsx",
+      "sha256": "890114b6cfa44a5b0bc411a99105484bdfaf611bf1b08ab8670922da75ecbb2a"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-sidebar.tsx",
+      "sha256": "191f5e10b6db81ff9e30ca344cfa7dbf43081a62f4cb365dbb41daa6e0acf02e"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-topbar.tsx",
+      "sha256": "82f9f1e824ae855d2a7b49494d158991c31c13f2e8a06371e6bd6d1ed12a87ad"
+    },
+    {
+      "path": "../../../src/components/dashboard/funnel-page.tsx",
+      "sha256": "b935bb847e699a77d08b44c7eeb70cf9d95136a284b5f95cba43eeb9973186c0"
+    },
+    {
+      "path": "../../../src/components/dashboard/help-guide.tsx",
+      "sha256": "16b802aea57e22ba6417fba54bf7c01de26e88a3a962ec983116bb5c51c79dba"
+    },
+    {
+      "path": "../../../src/components/dashboard/meta-ads-page.tsx",
+      "sha256": "f8d5386814d3d640733cbcc259408e84350d75ed389dae6f2267423dc35fd4f3"
+    },
+    {
+      "path": "../../../src/components/dashboard/overview-page.tsx",
+      "sha256": "562b0b134998eec40b8612314a5049382bfd7a7d158fbf1a1a6b01cb2236575a"
+    },
+    {
+      "path": "../../../src/components/dashboard/page-error-boundary.tsx",
+      "sha256": "e3dbdc5180f6ceacb93c6ea6b91afabbe15b7498760106d60d78736593f51ef3"
+    },
+    {
+      "path": "../../../src/components/dashboard/performance-chart.tsx",
+      "sha256": "4c4b9090f8e2916cb048ac60249e24b7cb01692c14a32cef83338a04c0287a27"
+    },
+    {
+      "path": "../../../src/components/dashboard/pixels-page.tsx",
+      "sha256": "4e73cf2df18c80f7f2fa759e52164640b7c85ef4c3fdc851d80c56afb843fe7a"
+    },
+    {
+      "path": "../../../src/components/dashboard/popover.tsx",
+      "sha256": "d42565338cd7dd1b81940c6a20da2dc0518ebdc691815bcce63fda23798a80a7"
+    },
+    {
+      "path": "../../../src/components/dashboard/report-filters.tsx",
+      "sha256": "00b0bcb0064a6ce1565dd37a4be30c04b8d3c9115a63835b6c0c3ebd0fe95408"
+    },
+    {
+      "path": "../../../src/components/dashboard/sales-page.tsx",
+      "sha256": "879db4b15519d7ce8e69b84237b144882986e72519eafe0503e381a255d7b973"
+    },
+    {
+      "path": "../../../src/components/dashboard/security-page.tsx",
+      "sha256": "09e8fde59987805d5ec81ce1a3a87b8045b51374b992f66cb663182036a57385"
+    },
+    {
+      "path": "../../../src/components/dashboard/visits-page.tsx",
+      "sha256": "3cbf5aa872eb65f5351d8357d42f32f442386c983a12e5b91e7bf63753ca3e34"
+    },
+    {
+      "path": "../../../src/components/dashboard/webhooks-page.tsx",
+      "sha256": "3c8a968e3b07f79c25ca4679ab14a51d0f433ca26f9bb0cfb9d81d07670818d5"
+    },
+    {
+      "path": "../../../src/hooks/use-dashboard-controller.ts",
+      "sha256": "db0172dbc8be314ea0ff7199d6468fe41a0f60f61d2cebac3dfad729b7ce4efa"
+    },
+    {
+      "path": "../../../src/hooks/use-dashboard-metrics.ts",
+      "sha256": "aee9aaa1e1a4966164b76e64afacb3a5f5322a38a1213666a11e218478f98dec"
+    },
+    {
+      "path": "../../../src/hooks/use-sync-controller.ts",
+      "sha256": "f04dd16531ded209f2b7841dea3fce9198cbfeaa96d9aa2bf270c400416ed688"
+    },
+    {
+      "path": "../../../src/index.css",
+      "sha256": "ce8b89f74bd9bae199c1f06eb7a3c03f4faab00aed68b964f98a9483631b7837"
+    },
+    {
+      "path": "../../../src/lib/chart-scale.ts",
+      "sha256": "a5e01ea88396afddd14e6ba18fba12eca0b0595d2793f884918320180c01f044"
+    },
+    {
+      "path": "../../../src/lib/dashboard-config.ts",
+      "sha256": "d7fccc70e6e8ed5c6bdaa2805ee56210458d109ccace9e8ee3d40d2c35b5f7d3"
+    },
+    {
+      "path": "../../../src/lib/dashboard-data.ts",
+      "sha256": "e7baf6ab73f0e2270870eb40d001f9c9e4aa194829650b0e71c3500b81be78b0"
+    },
+    {
+      "path": "../../../src/lib/dashboard-types.ts",
+      "sha256": "c0f7fc6aa61e3c69897665863666533696025529e5a96ed811173cbd9c1905d6"
+    },
+    {
+      "path": "../../../src/lib/demo-reports.ts",
+      "sha256": "fabb624620da27e41aac9d3cc18de40455423afd9d72373c7f56bb0de2f6aa8a"
+    },
+    {
+      "path": "../../../src/lib/navigation.ts",
+      "sha256": "bea3178c0652d10b56d7cb377c50ad7426fdfe388586ad4aded611fcaa2ba107"
+    },
+    {
+      "path": "../../../src/main.tsx",
+      "sha256": "f6eb7f1f5350c078eda5991a32eec42e8fa25587221592ffe0f494bf28595d24"
+    },
+    {
+      "path": "../../../src/styles/controls.css",
+      "sha256": "b269f5a502120ab2a7af106646e422e537cbeeecc00cba7286c432268c940f59"
+    },
+    {
+      "path": "../../../src/styles/dashboard-base.css",
+      "sha256": "fdaf2b6c9a5c8d46446a863fc816a470e01b6d73be5680c8e426e8452730a278"
+    },
+    {
+      "path": "../../../src/styles/dashboard-theme.css",
+      "sha256": "f26f3c433fc8d668d46cacd51b638ca381c5b1da07f97acb94e2b910d751ce80"
+    },
+    {
+      "path": "../../../src/styles/design-system.css",
+      "sha256": "fe40fac1fd1cf0701846cd8257b9ae994de24da5722c669289665892648a3838"
+    },
+    {
+      "path": "../../../src/styles/foundation.css",
+      "sha256": "93537b0d2249c8d253d5d6ccebe6ba72c91c713b5d357c7836ccfa9941372fca"
+    },
+    {
+      "path": "../../../src/styles/reports.css",
+      "sha256": "788c66e774990cf311e37f87185ac8f7a813b52f11c4317e546fe884c7f1b6ff"
+    },
+    {
+      "path": "../../../src/styles/tracking.css",
+      "sha256": "8e85ae930dab148939f689cc5bde50004e288d57da0572c738b18eb228fa3625"
+    },
+    {
+      "path": "../../../src/styles/webhooks.css",
+      "sha256": "e70e8b7113958527e13717de4f63e24ea559d9bc8b408e71b08e4df4f2472020"
+    }
+  ],
+  "comparison": "existing-system",
+  "requiredChecks": [
+    {
+      "id": "comparacao",
+      "kind": "visual"
+    },
+    {
+      "id": "celular",
+      "kind": "visual"
+    },
+    {
+      "id": "filtros",
+      "kind": "interaction"
+    },
+    {
+      "id": "acesso",
+      "kind": "interaction"
+    },
+    {
+      "id": "movimento",
+      "kind": "motion"
+    }
+  ],
+  "checks": [
+    {
+      "id": "comparacao",
+      "status": "pass",
+      "state": "Visão geral, 14 dias de dados fictícios",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.108",
+        "width": 1536,
+        "height": 1024
+      },
+      "observed": "No mesmo tamanho de janela o gráfico passou a mostrar as duas séries, a tabela expansível e o acesso à composição do resultado. A identificação de demonstração fica no cabeçalho.",
+      "artifacts": [
+        {
+          "path": "antes-1536.png",
+          "sha256": "abbf79e9f408dba37cf31efe57f7ead23b8b37687ea7ef971e6778a6e447dd7e",
+          "kind": "image"
+        },
+        {
+          "path": "../../screenshots/overview.png",
+          "sha256": "20daeff3476e6a9da5d99312a13a377dd29802f242e047649ff8ed789c344fd1",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "celular",
+      "status": "pass",
+      "state": "Visão geral e vendas na demonstração",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.108",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "Valores alinhados aos rótulos, busca em linha própria e acesso aos pedidos sem rolagem horizontal do documento.",
+      "artifacts": [
+        {
+          "path": "visao-geral-390.png",
+          "sha256": "2909d31779bb3c07788306fac41998a456c5546f8d94b1be182aca21d2b012ca",
+          "kind": "image"
+        },
+        {
+          "path": "vendas-390.png",
+          "sha256": "7c436b6bab1066ed97fdf17c9d080d4a8efa1709435f629d5a91c4cb02e65441",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "filtros",
+      "status": "pass",
+      "state": "Filtro de pedidos aberto após navegar de Campanhas para Vendas",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.108",
+        "width": 320,
+        "height": 640
+      },
+      "observed": "O seletor de datas termina antes da grade de filtros. Escape devolve o foco ao botão de menu. Com movimento reduzido o gráfico aparece completo.",
+      "artifacts": [
+        {
+          "path": "filtros-320.png",
+          "sha256": "e1b4c6b8a6b2dcfd533c113ffa715a9dde1384e5eb8858547bd2352e349e0d1d",
+          "kind": "image"
+        },
+        {
+          "path": "guia-320.png",
+          "sha256": "c2b44c0f3251986fafd922667b87581eacb36d128498aa3f35dd02b3eba3027d",
+          "kind": "image"
+        }
+      ],
+      "steps": [
+        "Selecionar um produto e abrir as vendas atribuídas de uma campanha",
+        "Abrir e fechar os detalhes, voltar, remover o filtro e pesquisar conjuntos e anúncios",
+        "Abrir Vendas, trocar de aba e recarregar, buscar um pedido e expandir filtros",
+        "Abrir e fechar o menu com Escape, acessar o guia e abrir Meta Ads",
+        "Ativar redução de movimento, recarregar a visão geral e selecionar uma conta"
+      ]
+    },
+    {
+      "id": "acesso",
+      "status": "pass",
+      "state": "Workspace sem integrações no D1 local isolado",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.108",
+        "width": 390,
+        "height": 844
+      },
+      "observed": "O primeiro acesso apontou a divergência na confirmação de senha e aceitou a correção. O login abriu o painel vazio e os atalhos levaram aos formulários. A troca de senha também foi validada em desktop.",
+      "artifacts": [
+        {
+          "path": "inicio-390.png",
+          "sha256": "b5d4821c9d8d21f5703468b3558b9e0524cd696b5d095e1a8a3e0e145d16a2fd",
+          "kind": "image"
+        },
+        {
+          "path": "webhook-390.png",
+          "sha256": "1320175d0b5ed14f0e4292f74ec2cd47a3e2f3c15513d603243ef8957c2652fb",
+          "kind": "image"
+        }
+      ],
+      "steps": [
+        "Criar administrador com confirmação incorreta e corrigir o campo em foco",
+        "Entrar, abrir Meta Ads e iniciar o cadastro de um webhook",
+        "Abrir Pixels, Visitas, Pedidos, Por origem, Funil e Campanhas",
+        "Em 1440 × 960, corrigir confirmação de senha, alterar, fechar o aviso, sair e entrar com a nova senha"
+      ]
+    },
+    {
+      "id": "movimento",
+      "status": "pass",
+      "state": "Animações do gráfico, menu e funil na demonstração",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.108",
+        "width": 820,
+        "height": 1024
+      },
+      "observed": "As séries compartilham a escala e a revelação do gráfico. Ao alternar em sequência, a animação termina com as duas curvas completas. O menu dá acesso ao funil e fecha com Escape.",
+      "artifacts": [
+        {
+          "path": "movimento.mp4",
+          "sha256": "4a2b58552c8f9ee3da805875f7149a9f89e0c3a8e5dab146944308142822c102",
+          "kind": "video"
+        }
+      ],
+      "steps": [
+        "Isolar receita e alternar séries antes do fim da animação",
+        "Consultar valores no gráfico",
+        "Abrir menu e entrar em Funil",
+        "Mudar para 7 dias, abrir o menu e pressionar Escape"
+      ]
+    }
+  ],
+  "responsive": {
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1536
+    ],
+    "views": [
+      "Visão geral",
+      "Campanhas",
+      "Vendas",
+      "Funil",
+      "Meta Ads",
+      "Pixels",
+      "Webhooks",
+      "Visitas",
+      "Segurança"
+    ],
+    "count": 45,
+    "observed": "Sem exceder a largura da janela, erros de console ou requisições de API na demonstração."
+  },
+  "limits": [
+    "Dados fictícios, respostas simuladas para falhas e D1 local. Nenhuma integração de produção foi acionada.",
+    "Chrome em larguras simuladas. Não inclui dispositivos físicos."
+  ],
+  "unresolved": []
+}

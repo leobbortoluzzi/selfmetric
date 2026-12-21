@@ -404,64 +404,66 @@ export function VisitsPage({
         ) : null
       ) : (
         <>
-          <div className="filter-bar">
-            <PeriodSelector
-              ariaLabel="Período das visitas"
-              period={period}
-              value={dateRange}
-              onPeriodChange={(p) => {
-                setPage(1)
-                onPeriodChange(p)
-              }}
-              onDateRangeApply={(r) => {
-                setPage(1)
-                onDateRangeApply(r)
-              }}
-            />
-            <FilterSelect
-              ariaLabel="Filtrar visitas por pixel"
-              value={pixel}
-              onValueChange={(v) => {
-                setPixel(v)
-                setPage(1)
-              }}
-              options={[
-                { value: "all", label: "Todos os pixels" },
-                ...pixels.map((p) => ({ value: p.id, label: p.name })),
-              ]}
-            />
-            <FilterSelect
-              ariaLabel="Filtrar visitas por conversão"
-              value={converted}
-              onValueChange={(v) => {
-                setConverted(v)
-                setPage(1)
-              }}
-              options={[
-                { value: "all", label: "Todas as jornadas" },
-                { value: "yes", label: "Com compra" },
-                { value: "no", label: "Sem compra" },
-              ]}
-            />
-            <Input
-              aria-label="Filtrar origem"
-              placeholder="Origem (utm_source)"
-              value={source}
-              onChange={(e) => {
-                setSource(e.target.value)
-                setPage(1)
-              }}
-            />
-            <Input
-              aria-label="Buscar visitante ou campanha"
-              placeholder="Visitante, página ou campanha"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setPage(1)
-              }}
-            />
-          </div>
+          {!demo && (
+            <div className="filter-bar">
+              <PeriodSelector
+                ariaLabel="Período das visitas"
+                period={period}
+                value={dateRange}
+                onPeriodChange={(p) => {
+                  setPage(1)
+                  onPeriodChange(p)
+                }}
+                onDateRangeApply={(r) => {
+                  setPage(1)
+                  onDateRangeApply(r)
+                }}
+              />
+              <FilterSelect
+                ariaLabel="Filtrar visitas por pixel"
+                value={pixel}
+                onValueChange={(v) => {
+                  setPixel(v)
+                  setPage(1)
+                }}
+                options={[
+                  { value: "all", label: "Todos os pixels" },
+                  ...pixels.map((p) => ({ value: p.id, label: p.name })),
+                ]}
+              />
+              <FilterSelect
+                ariaLabel="Filtrar visitas por conversão"
+                value={converted}
+                onValueChange={(v) => {
+                  setConverted(v)
+                  setPage(1)
+                }}
+                options={[
+                  { value: "all", label: "Todas as jornadas" },
+                  { value: "yes", label: "Com compra" },
+                  { value: "no", label: "Sem compra" },
+                ]}
+              />
+              <Input
+                aria-label="Filtrar origem"
+                placeholder="Origem (utm_source)"
+                value={source}
+                onChange={(e) => {
+                  setSource(e.target.value)
+                  setPage(1)
+                }}
+              />
+              <Input
+                aria-label="Buscar visitante ou campanha"
+                placeholder="Visitante, página ou campanha"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setPage(1)
+                }}
+              />
+            </div>
+          )}
           {pixelQuery.status === "error" && (
             <div className="report-notice" role="status">
               <p>{pixelQuery.error}</p>

@@ -1,11 +1,8 @@
+import { demoCampaigns } from "@/lib/demo-reports"
 import { useMemo } from "react"
+import { sales, type Campaign, type Sale } from "@/lib/dashboard-data"
 import {
-  sales,
-  campaigns,
-  type Campaign,
-  type Sale,
-} from "@/lib/dashboard-data"
-import {
+  type Level,
   type DashboardTotals,
   type Gateway,
   type AuthState,
@@ -29,6 +26,7 @@ export function useDashboardMetrics({
   liveCampaigns,
   campaignPerformanceFilter,
   rangeDays,
+  level,
   liveSummary,
   salesQuery,
   saleStatusFilter,
@@ -46,6 +44,7 @@ export function useDashboardMetrics({
   liveCampaigns: Campaign[] | null
   campaignPerformanceFilter: CampaignPerformanceFilter
   rangeDays: number
+  level: Level
   liveSummary: LiveDashboardSummary | null
   salesQuery: string
   saleStatusFilter: SaleStatusFilter
@@ -72,23 +71,8 @@ export function useDashboardMetrics({
   )
 
   const demoCampaignRows = useMemo(
-    () =>
-      campaigns.map((campaign) => {
-        const reversedRevenue = dashboardDemoSales.reduce((sum, sale) => {
-          const isReversed =
-            sale.status === "Reembolsada" || sale.status === "Chargeback"
-          const belongsToCampaign =
-            sale.matched &&
-            sale.accountId === campaign.accountId &&
-            sale.campaign !== "Sem atribuição" &&
-            campaign.name
-              .toLocaleLowerCase("pt-BR")
-              .includes(sale.campaign.toLocaleLowerCase("pt-BR"))
-          return isReversed && belongsToCampaign ? sum + sale.amount : sum
-        }, 0)
-        return { ...campaign, revenue: campaign.revenue - reversedRevenue }
-      }),
-    [dashboardDemoSales]
+    () => (authState === "demo" ? demoCampaigns(rangeDays, level) : []),
+    [authState, rangeDays, level]
   )
 
   const visibleCampaigns = useMemo(() => {
@@ -136,7 +120,7 @@ export function useDashboardMetrics({
 
   const overviewCampaigns = useMemo(() => {
     if (authState !== "demo") return []
-    return campaigns.filter(
+    return demoCampaigns(rangeDays).filter(
       (campaign) =>
         (accountFilter === "all" || campaign.accountId === accountFilter) &&
         (productFilter === "Todos os produtos" ||
@@ -144,9 +128,7 @@ export function useDashboardMetrics({
         (gatewayFilter === "Todos os gateways" ||
           campaign.gateway === gatewayFilter)
     )
-  }, [accountFilter, authState, gatewayFilter, productFilter])
-
-  const scale = rangeDays / 14
+  }, [accountFilter, authState, gatewayFilter, productFilter, rangeDays])
 
   const totals = useMemo<DashboardTotals>(() => {
     if (authState === "authenticated" && !liveSummary) {
@@ -197,39 +179,21 @@ export function useDashboardMetrics({
         roi: netPerformance.roi,
       }
     }
-    const spend =
-      overviewCampaigns.reduce((sum, campaign) => sum + campaign.spend, 0) *
-      scale
-    const approvedRevenue =
-      overviewCampaigns.reduce((sum, campaign) => sum + campaign.revenue, 0) *
-      scale
+    const spend = overviewCampaigns.reduce((sum, row) => sum + row.spend, 0)
+    const revenue = overviewCampaigns.reduce((sum, row) => sum + row.revenue, 0)
     const demoSalesSummary = summarizeSales(dashboardDemoSales)
-    const revenue = approvedRevenue
-    const orders = Math.round(
-      overviewCampaigns.reduce((sum, campaign) => sum + campaign.sales, 0) *
-        scale
-    )
+    const orders = overviewCampaigns.reduce((sum, row) => sum + row.sales, 0)
     const clicks = Math.round(
-      overviewCampaigns.reduce((sum, campaign) => sum + campaign.clicks, 0) *
-        scale
+      overviewCampaigns.reduce((sum, row) => sum + row.clicks, 0)
     )
     const impressions = Math.round(
-      overviewCampaigns.reduce(
-        (sum, campaign) => sum + campaign.impressions,
-        0
-      ) * scale
+      overviewCampaigns.reduce((sum, row) => sum + row.impressions, 0)
     )
     const matchedRevenue = overviewCampaigns.reduce(
       (sum, campaign) => sum + (campaign.revenue * campaign.matchRate) / 100,
       0
     )
-    const baseRevenue = overviewCampaigns.reduce(
-      (sum, campaign) => sum + campaign.revenue,
-      0
-    )
-    const matchRate = baseRevenue
-      ? Math.round((matchedRevenue / baseRevenue) * 100)
-      : 0
+    const matchRate = revenue ? Math.round((matchedRevenue / revenue) * 100) : 0
     const netPerformance = calculateNetPerformance(spend, revenue)
     const settledSales =
       demoSalesSummary.approved +
@@ -256,7 +220,7 @@ export function useDashboardMetrics({
       roas: netPerformance.roas,
       roi: netPerformance.roi,
     }
-  }, [authState, dashboardDemoSales, liveSummary, overviewCampaigns, scale])
+  }, [authState, dashboardDemoSales, liveSummary, overviewCampaigns])
 
   const demoFilteredSales = useMemo(() => {
     const normalizedQuery = salesQuery.trim().toLocaleLowerCase("pt-BR")
@@ -302,10 +266,20 @@ export function useDashboardMetrics({
     saleStatusFilter,
   ])
 
+  const currentSalesPage =
+    authState === "demo"
+      ? Math.min(
+          salesPage,
+          Math.max(1, Math.ceil(demoFilteredSales.length / 25))
+        )
+      : salesPage
   const displayedSales =
     authState === "authenticated"
       ? (liveSales ?? [])
-      : demoFilteredSales.slice((salesPage - 1) * 25, salesPage * 25)
+      : demoFilteredSales.slice(
+          (currentSalesPage - 1) * 25,
+          currentSalesPage * 25
+        )
 
   const salesTotal =
     authState === "authenticated" ? liveSalesTotal : demoFilteredSales.length
@@ -320,6 +294,7 @@ export function useDashboardMetrics({
   return {
     visibleCampaigns,
     totals,
+    currentSalesPage,
     displayedSales,
     salesTotal,
     salesSummary,

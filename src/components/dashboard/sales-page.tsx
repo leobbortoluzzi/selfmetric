@@ -1,22 +1,9 @@
-import { useGatewayOptions } from "@/hooks/use-gateway-options"
-import { useState } from "react"
-import { type SalesPageProps, type Gateway } from "@/lib/dashboard-types"
+import { isPeriodSelected } from "@/lib/chart-dates"
+import { ReportFilters } from "./report-filters"
+import { type SalesPageProps } from "@/lib/dashboard-types"
 import { Button } from "@/components/ui/button"
-import {
-  RefreshCw,
-  Sparkles,
-  ArrowRight,
-  Search,
-  Link2,
-  ChevronRight,
-  Clock3,
-} from "lucide-react"
-import {
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertAction,
-} from "@/components/ui/alert"
+import { RefreshCw, Search, Link2, ChevronRight, Clock3 } from "lucide-react"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   Card,
   CardHeader,
@@ -26,9 +13,6 @@ import {
 } from "@/components/ui/card"
 import { preciseCurrency } from "@/lib/formatters"
 import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { FilterSelect } from "@/components/dashboard/filter-select"
-import { PeriodSelector } from "@/components/dashboard/period-selector"
 import { type SaleStatusFilter, type SaleAttributionFilter } from "@/lib/sales"
 import {
   Table,
@@ -48,18 +32,7 @@ import {
 } from "@/components/ui/empty"
 import { Pagination } from "@/components/dashboard/pagination"
 
-export function SalesPage(props: SalesPageProps & { embedded?: boolean }) {
-  const gatewayOptions = useGatewayOptions(props.demo)
-
-  const [filtersOpen, setFiltersOpen] = useState(
-    () => window.matchMedia("(min-width: 761px)").matches
-  )
-  const filterCount =
-    Number(props.accountFilter !== "all") +
-    Number(props.productFilter !== "Todos os produtos") +
-    Number(props.gatewayFilter !== "Todos os gateways") +
-    Number(props.statusFilter !== "all") +
-    Number(props.attributionFilter !== "all")
+export function SalesPage(props: SalesPageProps) {
   const summary = props.summary
   const matchedRate = summary?.total
     ? Math.round((summary.matched / summary.total) * 100)
@@ -69,180 +42,42 @@ export function SalesPage(props: SalesPageProps & { embedded?: boolean }) {
 
   return (
     <>
-      {!props.embedded && (
-        <div className="page-heading">
-          <div>
-            <h1>Vendas</h1>
-            <p>
-              Pedidos dos seus gateways, com origem e status em um só lugar.
-            </p>
-          </div>
-        </div>
-      )}
-      {props.demo && (
-        <Alert className="demo-notice">
-          <span className="notice-spark">
-            <Sparkles size={15} />
-          </span>
-          <div className="demo-notice-copy">
-            <AlertTitle>Dados de demonstração</AlertTitle>
-            <AlertDescription>
-              Pedidos reais chegam pelos webhooks dos gateways.
-            </AlertDescription>
-          </div>
-          <AlertAction className="demo-notice-action">
-            <Button
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("navigate-webhooks"))
-              }
-              size="sm"
-              variant="link"
-            >
-              Configurar gateways
-              <ArrowRight data-icon="inline-end" />
-            </Button>
-          </AlertAction>
-        </Alert>
-      )}
-      <section className="sales-context" aria-label="Filtros de vendas">
-        {" "}
-        <PeriodSelector
-          ariaLabel="Período"
-          dateRangeClassName="sales-date-range"
-          onDateRangeApply={props.onDateRangeApply}
-          onPeriodChange={props.setPeriod}
-          period={props.period}
-          value={props.dateRange}
-        />
-        <details
-          className="analysis-filters"
-          open={filtersOpen}
-          onToggle={(event) => setFiltersOpen(event.currentTarget.open)}
-        >
-          <summary>
-            Conta, produto, gateway e status
-            {filterCount ? ` · ${filterCount} filtros ativos` : " · todos"}
-          </summary>
-          <div className="sales-filter-row">
-            <FilterSelect
-              className="inline-filter"
-              ariaLabel="Filtrar conta de anúncio"
-              value={props.accountFilter}
-              onValueChange={props.setAccountFilter}
-              options={[
-                { value: "all", label: "Todas as contas" },
-                ...props.accountOptions.map((account) => ({
-                  value: account.id,
-                  label: account.name,
-                })),
-              ]}
-            />
-            <FilterSelect
-              className="inline-filter"
-              ariaLabel="Filtrar produto"
-              value={props.productFilter}
-              onValueChange={props.setProductFilter}
-              options={[
-                { value: "Todos os produtos", label: "Todos os produtos" },
-                ...props.productOptions.map((product) => ({
-                  value: product,
-                  label: product,
-                })),
-              ]}
-            />
-            <FilterSelect
-              className="inline-filter"
-              ariaLabel="Filtrar status da venda"
-              value={props.statusFilter}
-              onValueChange={(value) =>
-                props.setStatusFilter(value as SaleStatusFilter)
-              }
-              options={[
-                { value: "all", label: "Todos os status" },
-                { value: "approved", label: "Aprovadas" },
-                { value: "refunded", label: "Reembolsadas" },
-                { value: "chargeback", label: "Chargebacks" },
-                { value: "pending", label: "Aguardando" },
-                { value: "refused", label: "Recusada" },
-                { value: "canceled", label: "Cancelada" },
-              ]}
-            />
-            <FilterSelect
-              className="inline-filter"
-              ariaLabel="Filtrar atribuição"
-              value={props.attributionFilter}
-              onValueChange={(value) =>
-                props.setAttributionFilter(value as SaleAttributionFilter)
-              }
-              options={[
-                { value: "all", label: "Toda atribuição" },
-                { value: "matched", label: "Atribuídas" },
-                { value: "unmatched", label: "Sem atribuição" },
-              ]}
-            />
-            <FilterSelect
-              ariaLabel="Filtrar gateway"
-              value={props.gatewayFilter}
-              onValueChange={(value) =>
-                props.setGatewayFilter(value as Gateway)
-              }
-              className="inline-filter"
-              options={gatewayOptions}
-            />{" "}
-            <div className="sales-live-note">
-              <span /> Atualizado sob demanda
-            </div>
-          </div>
-        </details>
-        <div className="table-tools sales-tools">
-          <div className="table-search">
-            <Search size={15} />
-            <Input
-              aria-label="Buscar venda"
-              placeholder="Buscar por produto, campanha ou ID..."
-              value={props.query}
-              onChange={(event) => props.setQuery(event.target.value)}
-            />
-          </div>
-        </div>
-        <Button variant="ghost" onClick={props.onClearFilters}>
-          Limpar filtros
-        </Button>
-        {filterCount > 0 && (
-          <p className="active-filter-context">
-            {[
-              props.accountFilter !== "all"
-                ? (props.accountOptions.find(
-                    (account) => account.id === props.accountFilter
-                  )?.name ?? props.accountFilter)
-                : null,
-              props.productFilter !== "Todos os produtos"
-                ? props.productFilter
-                : null,
-              props.gatewayFilter !== "Todos os gateways"
-                ? props.gatewayFilter
-                : null,
-              props.statusFilter !== "all"
-                ? {
-                    approved: "Aprovadas",
-                    pending: "Aguardando",
-                    refused: "Recusadas",
-                    canceled: "Canceladas",
-                    refunded: "Reembolsadas",
-                    chargeback: "Chargebacks",
-                  }[props.statusFilter]
-                : null,
-              props.attributionFilter === "matched"
-                ? "Atribuídas"
-                : props.attributionFilter === "unmatched"
-                  ? "Sem atribuição"
-                  : null,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-        )}
-      </section>
+      <ReportFilters
+        filters={props}
+        search={{
+          label: "Buscar venda",
+          placeholder: "Produto, campanha ou ID",
+          query: props.query,
+          setQuery: props.setQuery,
+        }}
+        extra={[
+          {
+            label: "Status",
+            value: props.statusFilter,
+            select: (value) => props.setStatusFilter(value as SaleStatusFilter),
+            options: [
+              { value: "all", label: "Todos os status" },
+              { value: "approved", label: "Aprovadas" },
+              { value: "refunded", label: "Reembolsadas" },
+              { value: "chargeback", label: "Chargebacks" },
+              { value: "pending", label: "Aguardando" },
+              { value: "refused", label: "Recusadas" },
+              { value: "canceled", label: "Canceladas" },
+            ],
+          },
+          {
+            label: "Atribuição",
+            value: props.attributionFilter,
+            select: (value) =>
+              props.setAttributionFilter(value as SaleAttributionFilter),
+            options: [
+              { value: "all", label: "Toda atribuição" },
+              { value: "matched", label: "Atribuídas" },
+              { value: "unmatched", label: "Sem atribuição" },
+            ],
+          },
+        ]}
+      />
       {summary && !props.loading && !props.error && (
         <div
           className="sales-summary-grid"
@@ -250,7 +85,9 @@ export function SalesPage(props: SalesPageProps & { embedded?: boolean }) {
         >
           <Card className="sales-summary-card">
             <CardHeader className="sales-summary-header">
-              <CardTitle>Pedidos no período</CardTitle>
+              <CardTitle>
+                {props.demo ? "Pedidos na amostra" : "Pedidos no período"}
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <strong className="sales-summary-value">
@@ -421,31 +258,32 @@ export function SalesPage(props: SalesPageProps & { embedded?: boolean }) {
                   Experimente ajustar período, filtros ou busca.
                 </EmptyDescription>
               </EmptyHeader>
-              <Button onClick={props.onClearFilters} variant="outline">
-                Limpar filtros
-              </Button>
-              <Button onClick={() => props.setPeriod(14)} variant="ghost">
-                Ver últimos 14 dias
-              </Button>
+              {!isPeriodSelected(props.dateRange, 14) && !props.demo && (
+                <Button onClick={() => props.setPeriod(14)} variant="ghost">
+                  Ver últimos 14 dias
+                </Button>
+              )}
             </Empty>
           )}
-          <div className="table-footer">
-            <span>
-              Exibindo{" "}
-              <strong>
-                {firstRow}–{lastRow}
-              </strong>{" "}
-              de <strong>{props.total}</strong>{" "}
-              {props.demo ? "transações demonstrativas" : "transações"}
-            </span>
-            <Pagination
-              label="vendas"
-              onChange={props.setPage}
-              page={props.page}
-              pageSize={25}
-              totalItems={props.total}
-            />
-          </div>
+          {!props.loading && !props.error && props.total > 0 && (
+            <div className="table-footer">
+              <span>
+                Exibindo{" "}
+                <strong>
+                  {firstRow}–{lastRow}
+                </strong>{" "}
+                de <strong>{props.total}</strong>{" "}
+                {props.demo ? "transações demonstrativas" : "transações"}
+              </span>
+              <Pagination
+                label="vendas"
+                onChange={props.setPage}
+                page={props.page}
+                pageSize={25}
+                totalItems={props.total}
+              />
+            </div>
+          )}
         </CardContent>
       </Card>
       <div className="disclaimer">

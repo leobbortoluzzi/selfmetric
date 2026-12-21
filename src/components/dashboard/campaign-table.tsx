@@ -7,11 +7,7 @@ import {
   type SortDirection,
 } from "@/lib/campaign-sort"
 import { type Campaign, type AdAccount } from "@/lib/dashboard-data"
-import {
-  type Level,
-  type Period,
-  type CampaignColumn,
-} from "@/lib/dashboard-types"
+import { type Level, type CampaignColumn } from "@/lib/dashboard-types"
 import {
   Empty,
   EmptyHeader,
@@ -57,7 +53,6 @@ import { Pagination } from "@/components/dashboard/pagination"
 export function CampaignTable({
   rows,
   level,
-  period,
   accounts: accountOptions,
   live,
   page,
@@ -71,7 +66,6 @@ export function CampaignTable({
 }: {
   rows: Campaign[]
   level: Level
-  period: Period
   accounts: AdAccount[]
   live: boolean
   page: number
@@ -86,39 +80,10 @@ export function CampaignTable({
   const [sortKey, setSortKey] = useState<CampaignSortKey>("spend")
   const [sortDirection, setSortDirection] =
     useState<SortDirection>("descending")
-  const sourceRows =
-    live || level === "Campanhas"
-      ? rows.map((campaign) => ({
-          campaign,
-          name: campaign.name,
-          id: campaign.id,
-          scale: 1,
-        }))
-      : rows.flatMap((campaign) =>
-          (campaign.adsets?.length ? campaign.adsets : [campaign.name]).map(
-            (name, index) => ({
-              campaign,
-              name:
-                level === "Anúncios" ? `${name} · Criativo ${index + 1}` : name,
-              id: `${campaign.id}-${index}`,
-              scale: 0.5,
-            })
-          )
-        )
-  const expandedRows = sourceRows.toSorted((left, right) =>
+  const expandedRows = rows.toSorted((left, right) =>
     compareCampaignValues(
-      campaignSortValue(
-        left.campaign,
-        sortKey,
-        live ? 1 : (period / 14) * left.scale,
-        left.name
-      ),
-      campaignSortValue(
-        right.campaign,
-        sortKey,
-        live ? 1 : (period / 14) * right.scale,
-        right.name
-      ),
+      campaignSortValue(left, sortKey),
+      campaignSortValue(right, sortKey),
       sortDirection
     )
   )
@@ -198,14 +163,16 @@ export function CampaignTable({
         <Button onClick={onClearFilters} variant="outline">
           Limpar filtros
         </Button>
-        <Button
-          onClick={() =>
-            window.dispatchEvent(new CustomEvent("navigate-integrations"))
-          }
-          variant="ghost"
-        >
-          Conectar conta Meta
-        </Button>
+        {live && (
+          <Button
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("navigate-integrations"))
+            }
+            variant="ghost"
+          >
+            Conectar conta Meta
+          </Button>
+        )}
       </Empty>
     )
 
@@ -252,13 +219,16 @@ export function CampaignTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {pageRows.map(({ campaign, name, id, scale: rowScale }) => {
-            const factor = live ? 1 : (period / 14) * rowScale
-            const spend = campaign.spend * factor
-            const revenue = campaign.revenue * factor
-            const rowOrders = Math.round(campaign.sales * factor)
-            const clicks = campaign.clicks * factor
-            const impressions = campaign.impressions * factor
+          {pageRows.map((campaign) => {
+            const {
+              name,
+              id,
+              spend,
+              revenue,
+              sales: rowOrders,
+              clicks,
+              impressions,
+            } = campaign
             const rowProfit = calculateNetPerformance(spend, revenue).profit
             const account = accountOptions.find(
               (item) => item.id === campaign.accountId
@@ -407,13 +377,7 @@ export function CampaignTable({
                           <Copy data-icon="inline-start" /> Copiar ID
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onClick={() =>
-                            onShowSales(
-                              live ? { ...campaign, id, name } : campaign
-                            )
-                          }
-                        >
+                        <DropdownMenuItem onClick={() => onShowSales(campaign)}>
                           <ShoppingBag data-icon="inline-start" />
                           Ver vendas atribuídas
                         </DropdownMenuItem>

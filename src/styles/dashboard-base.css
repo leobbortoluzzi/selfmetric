@@ -245,8 +245,7 @@
   color: var(--muted-foreground);
   font-size: 10px;
 }
-.live-status > span,
-.sales-live-note > span {
+.live-status > span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -383,49 +382,6 @@ p {
 }
 .button-secondary:hover {
   background: var(--card);
-}
-.demo-notice {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 40px;
-  margin-bottom: 14px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card);
-  color: var(--muted-foreground);
-  font-size: 9px;
-}
-.demo-notice strong {
-  color: var(--foreground);
-  font-weight: 600;
-}
-.notice-spark {
-  display: grid;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 6px;
-  background: var(--muted);
-  color: var(--muted-foreground);
-}
-.demo-notice > span:nth-child(2) {
-  flex: 1;
-}
-.demo-notice button {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 0 5px 8px;
-  border: 0;
-  background: transparent;
-  color: var(--foreground);
-  font-size: 9px;
-  font-weight: 400;
-  cursor: pointer;
-  white-space: nowrap;
 }
 .filter-bar {
   display: flex;
@@ -1205,45 +1161,6 @@ p {
   min-height: 67px;
   padding: 11px 15px 9px;
 }
-.sales-tools {
-  gap: 8px;
-}
-.sales-tools .table-search {
-  min-width: 190px;
-}
-.inline-filter {
-  height: 29px;
-  padding: 0 9px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--muted-foreground);
-  font-size: 8px;
-  cursor: pointer;
-}
-.sales-filter-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 41px;
-  padding: 0 15px;
-  border-top: 1px solid var(--border);
-}
-.sales-filter-row .period-switch {
-  margin-right: 2px;
-}
-.sales-live-note {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  color: var(--muted-foreground);
-  font-size: 8px;
-}
-.sales-live-note > span {
-  width: 5px;
-  height: 5px;
-}
 .sales-table th:first-child,
 .sales-table td:first-child {
   padding-left: 15px;
@@ -1534,8 +1451,7 @@ p {
   }
 }
 @media (max-width: 760px) {
-  .filter-bar > .period-switch,
-  .sales-filter-row .period-switch {
+  .filter-bar > .period-switch {
     flex-wrap: wrap;
     justify-content: flex-start;
     min-width: 0;
@@ -1608,17 +1524,7 @@ p {
   .heading-actions .button {
     flex: 1;
   }
-  .demo-notice {
-    align-items: flex-start;
-    padding-top: 9px;
-    padding-bottom: 9px;
-    line-height: 1.5;
-  }
 
-  .demo-notice button svg {
-    width: 16px;
-    height: 16px;
-  }
   .filter-bar {
     gap: 7px;
   }
@@ -1736,23 +1642,6 @@ p {
     align-items: flex-start;
     flex-direction: column;
     padding: 12px;
-  }
-  .sales-tools {
-    width: 100%;
-  }
-  .sales-tools .table-search {
-    flex: 1;
-    min-width: 0;
-  }
-  .sales-filter-row {
-    flex-wrap: wrap;
-    padding: 8px 12px;
-  }
-  .sales-filter-row .inline-filter {
-    flex: 1;
-  }
-  .sales-live-note {
-    display: none;
   }
   .sales-table {
     min-width: 770px;

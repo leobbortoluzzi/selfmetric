@@ -64,7 +64,7 @@
   --input: var(--color-outline);
   --ring: var(--primary-focus);
   --chart-1: #2869d6;
-  --chart-2: #7f538d;
+  --chart-2: #a25821;
   --chart-3: var(--brand-blue-tint);
   --chart-4: var(--color-outline);
   --chart-5: var(--color-mist);
@@ -89,7 +89,7 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   --overlay: rgb(0 0 0 / 40%);
-  --sidebar: var(--canvas);
+  --sidebar: var(--surface);
   --sidebar-foreground: var(--color-ink);
   --sidebar-primary: var(--primary-action);
   --sidebar-primary-foreground: var(--color-paper);

@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/api-client"
-import { useState, type FormEvent } from "react"
+import { useRef, useState, type FormEvent } from "react"
 import { ArrowRight, BadgeCheck } from "lucide-react"
 
 function AuthBrand() {
@@ -20,6 +20,7 @@ export function SetupPage({
   available: boolean
   onAccountCreated: () => void
 }) {
+  const confirmation = useRef<HTMLInputElement>(null)
   const [setupKey, setSetupKey] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
@@ -31,6 +32,7 @@ export function SetupPage({
     setError("")
     if (password !== confirmPassword) {
       setError("As senhas não coincidem.")
+      confirmation.current?.focus()
       return
     }
     setSubmitting(true)
@@ -85,7 +87,11 @@ export function SetupPage({
 
   return (
     <main className="auth-screen">
-      <form className="login-card" onSubmit={submit}>
+      <form
+        className="login-card"
+        onSubmit={submit}
+        onChange={() => setError("")}
+      >
         <AuthBrand />
         <h1>Configure seu acesso</h1>
         <p>
@@ -105,7 +111,6 @@ export function SetupPage({
             value={setupKey}
             onChange={(event) => {
               setSetupKey(event.target.value.trim())
-              setError("")
             }}
             required
           />
@@ -136,6 +141,9 @@ export function SetupPage({
           <input
             type="password"
             name="confirmPassword"
+            ref={confirmation}
+            aria-invalid={Boolean(error) && password !== confirmPassword}
+            aria-describedby={error ? "auth-error" : undefined}
             autoComplete="new-password"
             minLength={12}
             maxLength={128}
@@ -145,7 +153,7 @@ export function SetupPage({
           />
         </label>
         {error && (
-          <div className="login-error" role="alert">
+          <div id="auth-error" className="login-error" role="alert">
             {error}
           </div>
         )}
@@ -201,7 +209,11 @@ export function LoginPage({
 
   return (
     <main className="auth-screen">
-      <form className="login-card" onSubmit={submit}>
+      <form
+        className="login-card"
+        onSubmit={submit}
+        onChange={() => setError("")}
+      >
         <AuthBrand />
         <h1>Entre no painel</h1>
         <p>Digite sua senha para acessar os dados de campanhas e vendas.</p>
@@ -222,7 +234,7 @@ export function LoginPage({
           />
         </label>
         {error && (
-          <div className="login-error" role="alert">
+          <div id="auth-error" className="login-error" role="alert">
             {error}
           </div>
         )}

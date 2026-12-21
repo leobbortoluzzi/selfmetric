@@ -38,22 +38,17 @@ export function HelpGuide({ onClose, onOpenIntegrations }: HelpGuideProps) {
             <X size={17} />
           </button>
         </div>
-        <div className="panel-kicker">GUIA RÁPIDO</div>
         <DialogTitle id="help-guide-title">
           Conecte suas fontes de dados
         </DialogTitle>
         <ol className="help-guide-steps">
           <li>
             <strong>Adicione uma conexão Meta Ads</strong>
-            <span>
-              No menu da conta, abra Meta Ads e valide um token com ads_read.
-            </span>
+            <span>Valide um token com a permissão ads_read.</span>
           </li>
           <li>
             <strong>Conecte suas contas de anúncio</strong>
-            <span>
-              Selecione as contas acessíveis pelo token e salve a conexão.
-            </span>
+            <span>Escolha as contas que deseja sincronizar e salve.</span>
           </li>
           <li>
             <strong>Crie seus webhooks</strong>
@@ -72,8 +67,8 @@ export function HelpGuide({ onClose, onOpenIntegrations }: HelpGuideProps) {
           <li>
             <strong>Atualize os dados</strong>
             <span>
-              No cabeçalho, use “Atualizar anúncios”. As vendas chegam por
-              webhook; recarregue a página para consultar novos pedidos.
+              Use “Atualizar anúncios” no cabeçalho. Recarregue o painel para
+              consultar as vendas recebidas por webhook.
             </span>
           </li>
         </ol>
@@ -93,7 +88,7 @@ export function HelpGuide({ onClose, onOpenIntegrations }: HelpGuideProps) {
             onClick={onOpenIntegrations}
             type="button"
           >
-            Abrir integrações <ArrowRight data-icon="inline-end" />
+            Abrir Meta Ads <ArrowRight data-icon="inline-end" />
           </Button>
         </div>
       </DialogContent>

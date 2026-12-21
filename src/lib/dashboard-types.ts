@@ -90,23 +90,6 @@ export type FiltersProps = {
   setPeriod: (period: Period) => void
   dateRange: DateRange
   onDateRangeApply: (range: DateRange) => void
-  accountFilter?: string
-  setAccountFilter?: (account: string) => void
-  productFilter: string
-  productOptions: string[]
-  setProductFilter: (product: string) => void
-  gatewayFilter: Gateway
-  setGatewayFilter: (gateway: Gateway) => void
-  query: string
-  setQuery: (query: string) => void
-}
-
-export type OverviewPageProps = {
-  accountsReady: boolean
-  period: Period
-  setPeriod: (period: Period) => void
-  dateRange: DateRange
-  onDateRangeApply: (range: DateRange) => void
   accountFilter: string
   setAccountFilter: (account: string) => void
   productFilter: string
@@ -114,10 +97,23 @@ export type OverviewPageProps = {
   setProductFilter: (product: string) => void
   gatewayFilter: Gateway
   setGatewayFilter: (gateway: Gateway) => void
-  chartMode: "Receita" | "Investimento"
-  setChartMode: (mode: "Receita" | "Investimento") => void
-  totals: DashboardTotals
   accountOptions: AdAccount[]
+  onClearFilters: () => void
+  demo: boolean
+}
+
+type SearchFiltersProps = FiltersProps & {
+  query: string
+  setQuery: (query: string) => void
+}
+
+export type ChartMode = "Comparar" | "Receita" | "Investimento"
+
+export type OverviewPageProps = FiltersProps & {
+  accountsReady: boolean
+  chartMode: ChartMode
+  setChartMode: (mode: ChartMode) => void
+  totals: DashboardTotals
   dailyData?: Array<{
     label: string
     date?: string
@@ -126,31 +122,14 @@ export type OverviewPageProps = {
   }>
   dataReady: boolean
   dataUpdatedAt: string | null
-  onClearFilters: () => void
-  demo: boolean
   loading: boolean
   error: string
   onRetry: () => void
 }
 
-export type CampaignsPageProps = {
+export type CampaignsPageProps = SearchFiltersProps & {
   rowsLimited: boolean
   dataReady: boolean
-  onClearFilters: () => void
-  period: Period
-  setPeriod: (period: Period) => void
-  dateRange: DateRange
-  onDateRangeApply: (range: DateRange) => void
-  accountFilter: string
-  setAccountFilter: (account: string) => void
-  accountOptions: AdAccount[]
-  productFilter: string
-  productOptions: string[]
-  setProductFilter: (product: string) => void
-  gatewayFilter: Gateway
-  setGatewayFilter: (gateway: Gateway) => void
-  query: string
-  setQuery: (query: string) => void
   performanceFilter: CampaignPerformanceFilter
   setPerformanceFilter: (filter: CampaignPerformanceFilter) => void
   level: Level
@@ -164,7 +143,6 @@ export type CampaignsPageProps = {
   setColumns: (columns: Record<CampaignColumn, boolean>) => void
   onShowSales: (campaign: Campaign) => void
   onToast: Notify
-  demo: boolean
   live: boolean
   loading: boolean
   error: string
@@ -190,8 +168,7 @@ export type FunnelPageProps = {
   onRetry: () => void
 }
 
-export type SalesPageProps = FiltersProps & {
-  onClearFilters: () => void
+export type SalesPageProps = SearchFiltersProps & {
   rows: Sale[]
   total: number
   summary: SalesSummary | null
@@ -205,10 +182,6 @@ export type SalesPageProps = FiltersProps & {
   attributionFilter: SaleAttributionFilter
   setAttributionFilter: (filter: SaleAttributionFilter) => void
   onSelectSale: (sale: Sale) => void
-  demo: boolean
-  accountFilter: string
-  setAccountFilter: (account: string) => void
-  accountOptions: AdAccount[]
 }
 
 export type AuthState =

@@ -171,7 +171,10 @@ export function WebhooksPage({
   const [target, setTarget] = useState<MappingField>("orderId")
   const [override, setOverride] = useState("")
   const snapshot = JSON.stringify({ name, sourceId, authMode, config })
-  useUnsavedChanges(!!selected && (!!secret || snapshot !== saved))
+  useUnsavedChanges(
+    (creating && name.trim() !== "") ||
+      (!!selected && (!!secret || snapshot !== saved))
+  )
   const registry = useReportQuery(
     demo ? null : "/api/webhook-connections",
     registryRevision,
@@ -484,9 +487,9 @@ export function WebhooksPage({
               : "Conecte suas plataformas e defina como os eventos viram pedidos."}
           </p>
         </div>
-        {!selected && !creating && (
+        {!demo && !selected && !creating && (
           <Button
-            disabled={demo || registry.status !== "ready"}
+            disabled={registry.status !== "ready"}
             onClick={() => {
               setName("")
               setCreating(true)
@@ -570,31 +573,33 @@ export function WebhooksPage({
       )}
       {!selected && !creating && registry.status === "ready" && (
         <>
-          <div className="wh-filters">
-            <label>
-              Buscar webhook
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Nome ou plataforma"
-              />
-            </label>
-            <label>
-              Estado
-              <select
-                aria-label="Estado"
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-              >
-                <option value="all">Todos os estados</option>
-                {["draft", "active", "paused"].map((value) => (
-                  <option key={value} value={value}>
-                    {statuses[value]}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+          {connections.length > 0 && (
+            <div className="wh-filters">
+              <label>
+                Buscar webhook
+                <Input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Nome ou plataforma"
+                />
+              </label>
+              <label>
+                Estado
+                <select
+                  aria-label="Estado"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value)}
+                >
+                  <option value="all">Todos os estados</option>
+                  {["draft", "active", "paused"].map((value) => (
+                    <option key={value} value={value}>
+                      {statuses[value]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
           <div className="wh-list">
             {visibleConnections.map((c) => (
               <div className="wh-row" key={c.id}>

@@ -69,9 +69,7 @@
   color: var(--muted-foreground);
   font-weight: 400;
 }
-.select-filter-control,
-.inline-filter,
-.campaign-filter-control {
+.select-filter-control {
   min-height: 40px;
   border-radius: var(--radius-utility);
   font-size: 14px;
@@ -84,16 +82,27 @@
 .gateway-filter {
   min-width: 0;
 }
-.overview-filter-bar {
+.report-controls {
+  margin-bottom: 18px;
+}
+.report-toolbar {
   position: relative;
-  display: block;
-  margin-bottom: 24px;
-  padding-bottom: 18px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 132px;
+  column-gap: 12px;
+  align-items: center;
 }
-.overview-filter-bar > .period-switch {
-  padding-right: 148px;
+.report-toolbar .table-search {
+  width: min(100%, 400px);
+  justify-self: end;
+  background: var(--surface);
+  border-color: var(--input);
 }
-.overview-source-filters > summary,
+.report-source-filters {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.report-source-filters > summary,
 .chart-values > summary {
   display: flex;
   width: fit-content;
@@ -110,24 +119,26 @@
   list-style: none;
   cursor: pointer;
 }
-.overview-source-filters > summary::-webkit-details-marker,
+.report-source-filters > summary::-webkit-details-marker,
 .chart-values > summary::-webkit-details-marker {
   display: none;
 }
-.overview-source-filters > summary {
+.report-source-filters > summary {
+  gap: 6px;
+  padding-inline: 10px;
   position: absolute;
   top: 0;
   right: 0;
 }
-.overview-source-filters > summary:hover,
+.report-source-filters > summary:hover,
 .chart-values > summary:hover {
   background: var(--muted);
 }
-.overview-source-filters[open] > summary .filter-chevron,
+.report-source-filters[open] > summary .filter-chevron,
 .chart-values[open] > summary svg {
   transform: rotate(180deg);
 }
-.overview-source-filters > summary span {
+.report-source-filters > summary span {
   min-width: 20px;
   border-radius: var(--radius-pill);
   background: var(--selection-surface);
@@ -135,9 +146,9 @@
   text-align: center;
   font-size: 12px;
 }
-.overview-source-grid {
+.report-source-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 178px), 1fr));
   gap: 12px;
   margin-top: 12px;
   padding: 12px;
@@ -145,18 +156,42 @@
   border-radius: var(--radius-card);
   background: var(--muted);
 }
-.overview-source-grid .select-filter {
+.report-source-grid .select-filter {
   display: grid;
   justify-content: stretch;
   gap: 4px;
   padding: 0;
 }
-.overview-source-grid [data-slot="select-trigger"] {
+.report-source-grid [data-slot="select-trigger"] {
   width: 100%;
 }
-.overview-source-grid > [data-slot="button"] {
-  grid-column: 1 / -1;
-  justify-self: end;
+.applied-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+.applied-filters button {
+  min-height: 36px;
+  font-size: 13px;
+}
+.applied-filters button:not([data-slot]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-utility);
+  background: var(--selection-surface);
+  color: var(--primary-text);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.applied-filters svg {
+  flex: none;
+}
+.applied-filters button:hover {
+  text-decoration: underline;
 }
 .primary-metrics {
   display: grid;
@@ -170,7 +205,7 @@
 .primary-metrics .metric-card {
   min-width: 0;
   min-height: 0;
-  padding: clamp(16px, 2vw, 28px);
+  padding: clamp(16px, 1.7vw, 24px);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -187,6 +222,7 @@
   color: var(--key-result-muted);
 }
 .metric-label {
+  margin-top: 0;
   color: var(--muted-foreground);
   font-size: 13px;
   font-weight: 550;
@@ -194,7 +230,7 @@
 .metric-value {
   margin: 6px 0;
   color: var(--foreground);
-  font-size: clamp(22px, 2.45vw, 38px);
+  font-size: clamp(21px, 2.35vw, 36px);
   font-weight: 530;
   line-height: 1.12;
   letter-spacing: -0.04em;
@@ -212,7 +248,7 @@
   color: var(--negative-ink);
 }
 .metric-description {
-  max-width: 34ch;
+  max-width: 40ch;
   color: var(--muted-foreground);
   font-size: 12px;
   line-height: 1.5;
@@ -226,12 +262,12 @@
   padding: 0 8px 24px;
 }
 .efficiency-metrics {
-  margin-bottom: 24px;
-  padding: 14px 0 16px;
-  border-bottom: 1px solid var(--border);
+  gap: 0;
+  margin-bottom: 18px;
+  padding: 14px 0 0;
 }
 .efficiency-metrics > div {
-  padding-inline: clamp(8px, 2vw, 28px);
+  padding-inline: clamp(8px, 1.7vw, 24px);
 }
 .efficiency-metrics dt,
 .deductions-list dt {
@@ -341,12 +377,19 @@
 }
 .chart-axis-dates {
   grid-column: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  position: relative;
+  height: 1.5em;
+  margin-right: 4px;
 }
-.chart-axis-dates span:only-child {
-  margin-inline: auto;
+.chart-axis-dates span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.chart-axis-dates span:first-child:not(:only-child) {
+  transform: none;
+}
+.chart-axis-dates span:last-child:not(:only-child) {
+  transform: translateX(-100%);
 }
 .chart-plot {
   --chart-active-stroke: var(--chart-revenue-stroke);
@@ -355,7 +398,21 @@
   margin-right: 4px;
   cursor: crosshair;
 }
-.chart-plot:has(.chart-line-spend) {
+.series-key {
+  display: inline-block;
+  width: 16px;
+  border-top: 3px solid var(--chart-revenue-stroke);
+}
+.series-key.spend {
+  border-top: 3px dashed var(--chart-spend-stroke);
+}
+.chart-switch [aria-pressed="false"] .series-key {
+  border-color: var(--muted-foreground);
+}
+.chart-switch [aria-disabled="true"] {
+  cursor: default;
+}
+.chart-cursor-point.spend {
   --chart-active-stroke: var(--chart-spend-stroke);
 }
 .chart-plot:has(.chart-scrubber:focus-visible) {
@@ -375,7 +432,7 @@
 }
 .chart-line-revenue {
   stroke: var(--chart-revenue-stroke);
-  stroke-width: 2;
+  stroke-width: 2.5;
 }
 .chart-line-spend {
   stroke: var(--chart-spend-stroke);
@@ -411,8 +468,10 @@
   top: 10px;
   display: grid;
   gap: 2px;
-  width: 148px;
+  --travel: max(0px, 50% - 112px);
+  width: min(224px, 100%);
   padding: 8px 10px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--foreground) 10%, transparent);
   transform: translateX(-50%);
   border: 1px solid var(--border);
   border-radius: var(--radius-utility);
@@ -420,7 +479,15 @@
   color: var(--muted-foreground);
   font-size: 12px;
 }
+.chart-readout > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+}
 .chart-readout strong {
+  margin-left: auto;
+  overflow-wrap: anywhere;
   color: var(--foreground);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -543,48 +610,6 @@
   margin-block: 8px;
   font-size: 14px;
 }
-.campaign-date-filter {
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-}
-.campaign-filter-panel {
-  display: grid;
-  gap: 12px;
-  border: 0;
-  border-radius: 0;
-  margin-bottom: 24px;
-  padding: 0;
-  background: transparent;
-}
-.campaign-filter-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-}
-.campaign-filter-heading {
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-.campaign-filter-heading strong {
-  font-weight: 400;
-}
-.campaign-filter-heading > button {
-  margin-left: auto;
-}
-.campaign-filters {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.campaign-filter-control {
-  width: 100%;
-  min-width: 0;
-}
-.campaign-search {
-  grid-column: 1 / -1;
-  max-width: 480px;
-}
 .table-search {
   min-width: 0;
   height: 44px;
@@ -605,10 +630,8 @@
 .sales-summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin: 0 0 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  margin: 0 0 18px;
 }
 .campaign-summary-card[data-slot="card"],
 .sales-summary-card[data-slot="card"] {
@@ -780,40 +803,6 @@
   max-width: 100%;
   overscroll-behavior-inline: contain;
 }
-.sales-context {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-.sales-filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.sales-filter-row .period-switch {
-  flex-wrap: wrap;
-}
-.sales-tools {
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-  gap: 12px;
-}
-.sales-tools .table-search {
-  flex: 1 1 240px;
-  max-width: 480px;
-}
-.sales-live-note {
-  display: none;
-}
 .sales-table {
   min-width: 940px;
 }
@@ -918,7 +907,8 @@
 .funnel-stage-track > span {
   display: block;
   height: 100%;
-  background: var(--foreground);
+  background: var(--primary-action);
+  transform-origin: left;
 }
 .integration-section-heading {
   margin-bottom: 24px;
@@ -976,12 +966,6 @@
   width: min(100%, 640px);
 }
 @media (max-width: 1200px) {
-  .campaign-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .campaign-search {
-    max-width: none;
-  }
   .funnel-stage-card {
     grid-template-columns: minmax(160px, 1.5fr) minmax(80px, 0.6fr) minmax(
         120px,
@@ -1043,33 +1027,14 @@
   .deductions-list dd {
     font-size: 18px;
   }
-  .campaign-filter-heading > svg {
-    display: none;
-  }
-  .campaign-filter-heading > strong {
-    font-size: 13px;
-  }
-  .campaign-filter-panel {
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .campaign-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .campaign-filter-control {
-    font-size: 12px;
-    min-height: 40px;
-  }
   .campaign-summary-grid,
   .sales-summary-grid {
     gap: 12px;
     margin-bottom: 16px;
-    padding-bottom: 16px;
   }
   .campaign-summary-card strong,
   .sales-summary-value {
-    font-size: 20px;
+    font-size: clamp(16px, 5vw, 20px);
   }
   .campaign-summary-card span,
   .sales-summary-card [data-slot="card-description"] {
@@ -1105,44 +1070,12 @@
   .campaign-table {
     min-width: 640px;
   }
-  .campaign-table .column-account,
-  .campaign-table .column-cpa,
-  .campaign-table .column-cpc,
-  .campaign-table .column-cpm,
-  .campaign-table .column-ctr {
-    display: none;
-  }
   .campaign-copy strong {
     max-width: 200px;
     font-size: 13px;
   }
   .table-footer {
     padding: 16px;
-  }
-  .sales-context {
-    gap: 12px;
-    padding-bottom: 16px;
-    margin-bottom: 16px;
-  }
-  .sales-filter-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .sales-filter-row .period-switch {
-    grid-column: 1 / -1;
-  }
-  .sales-filter-row [data-slot="select-trigger"] {
-    width: 100%;
-    min-width: 0;
-    font-size: 12px;
-  }
-  .sales-tools .table-search {
-    width: 100%;
-    flex-basis: 100%;
-  }
-  .sales-tools [data-slot="select-trigger"] {
-    font-size: 12px;
   }
   .sales-table {
     min-width: 360px;
@@ -1222,8 +1155,8 @@
     min-width: 340px;
   }
   .chart-switch [data-slot="toggle-group-item"] {
-    padding-inline: 10px;
-    font-size: 13px;
+    padding-inline: 6px;
+    font-size: 12px;
   }
 }
 
@@ -1250,36 +1183,6 @@
   position: static;
   border-radius: var(--radius-pill);
 }
-.analysis-filters {
-  min-width: 0;
-  width: 100%;
-  flex: 1;
-}
-.analysis-filters > summary {
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1.5;
-  padding-block: 8px;
-  min-height: 40px;
-  color: var(--foreground);
-}
-.analysis-filters[open] > summary {
-  margin-bottom: 8px;
-}
-.sales-context > .analysis-filters {
-  flex-basis: 100%;
-}
-.sales-context > .period-switch {
-  width: 100%;
-}
-.active-filter-context {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted-foreground);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  flex-basis: 100%;
-}
 .panel .table-scroll-hint {
   font-size: 12px;
   line-height: 1.5;
@@ -1293,30 +1196,11 @@
     align-items: flex-start;
     flex-direction: column;
   }
-  .sales-tools {
-    flex: 1 1 200px;
-    width: auto;
-  }
-  .sales-context > .period-switch {
-    width: 100%;
-  }
-  .campaign-filter-heading {
-    flex-wrap: nowrap;
-    align-items: baseline;
-  }
-  .campaign-filter-heading > [data-slot="button"] {
-    padding-inline: 8px;
-    font-size: 12px;
-  }
   .campaign-header .settings-filter {
     position: static;
   }
   .campaign-header .level-switch {
     justify-content: flex-start;
-  }
-  .campaign-search {
-    grid-column: auto;
-    width: 100%;
   }
   .sales-table .sale-status {
     font-size: 12px;
@@ -1329,70 +1213,73 @@
   }
 }
 
-@media (max-width: 760px) {
-  .overview-filter-bar {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .overview-filter-bar > .period-switch {
-    padding-right: 0;
-    width: auto;
-  }
-  .overview-source-filters {
-    flex: 1 1 auto;
-  }
-  .overview-source-filters > summary {
-    position: static;
-  }
-  .overview-source-filters[open] {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 640px) {
-  .overview-source-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .overview-filter-bar {
-    display: grid;
+@media (max-width: 1279px) {
+  .report-toolbar {
     grid-template-columns: minmax(0, 1fr) 132px;
   }
-  .overview-filter-bar > .period-switch {
+  .report-toolbar .table-search {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .report-toolbar {
+    gap: 8px;
+  }
+  .applied-filters button {
+    min-height: 44px;
+  }
+  .filter-bar .select-filter,
+  .report-source-grid .select-filter {
+    border: 0;
+    padding: 0;
+  }
+  .report-source-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-toolbar > .period-switch {
     display: contents;
   }
-  .overview-filter-bar .period-toggle {
+  .report-toolbar .period-toggle {
     grid-column: 1 / -1;
     width: 100%;
     justify-content: space-between;
   }
-  .overview-filter-bar .popover-root {
+  .report-toolbar .popover-root {
+    align-self: start;
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
   }
-  .overview-filter-bar .date-range-button {
+  .report-toolbar .date-range-button {
     max-width: 100%;
     gap: 5px;
     text-align: left;
     font-size: 12px;
     line-height: 1.2;
   }
-  .overview-filter-bar .date-range-button > span {
+  .report-toolbar .date-range-button > span {
     min-width: 0;
     white-space: normal;
   }
-  .overview-filter-bar .date-range-button svg {
+  .report-toolbar .date-range-button svg {
     flex-shrink: 0;
   }
-  .overview-source-filters {
+  .report-source-filters {
     grid-column: 1 / -1;
     grid-row: 2;
     pointer-events: none;
   }
-  .overview-source-filters > summary {
+  .report-toolbar .table-search {
+    margin-top: 0;
+  }
+  .report-source-filters > summary {
+    position: static;
     margin-left: auto;
   }
-  .overview-source-filters > :is(summary, .overview-source-grid) {
+  .report-source-filters > :is(summary, .report-source-grid) {
     pointer-events: auto;
   }
   .primary-metrics {
@@ -1421,6 +1308,7 @@
     max-width: none;
   }
   .efficiency-metrics {
+    align-items: end;
     gap: 4px;
     margin-bottom: 16px;
   }

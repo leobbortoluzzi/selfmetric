@@ -22,6 +22,7 @@ export type Campaign = {
   matchRate: number
   change: number
   adsets?: string[]
+  demoCampaignName?: string
 }
 
 export type Sale = {

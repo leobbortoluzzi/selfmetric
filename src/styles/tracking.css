@@ -6,7 +6,8 @@
 }
 
 .tracking-page .page-heading,
-.tracking-page .filter-bar {
+.tracking-page .filter-bar,
+.tracking-page .report-controls {
   margin-bottom: 0;
 }
 
@@ -232,12 +233,6 @@
   .tracking-gateway-grid,
   .report-secondary-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .attribution-filters > .period-switch {
-    min-width: 0;
-    flex-wrap: wrap;
-    justify-content: flex-start;
   }
 
   .attribution-group {
@@ -526,8 +521,11 @@
 .pixel-collection .tracking-advanced {
   margin-top: 16px;
 }
-.sales-workspace > [role="tablist"] {
-  margin-bottom: 24px;
+.integration-tabs.sales-workspace {
+  gap: 16px;
+}
+.sales-workspace > .page-heading {
+  margin-bottom: 0;
 }
 @media (max-width: 600px) {
   .collection-pages li {

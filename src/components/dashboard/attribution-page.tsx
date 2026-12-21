@@ -1,6 +1,7 @@
-import { useGatewayOptions } from "@/hooks/use-gateway-options"
-import { apiRequest } from "@/lib/api-client"
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import { useReportQuery } from "@/hooks/use-report-query"
+import { ReportFilters } from "./report-filters"
+import type { FiltersProps } from "@/lib/dashboard-types"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -18,12 +19,7 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table"
-import { PeriodSelector } from "@/components/dashboard/period-selector"
 import { FilterSelect } from "@/components/dashboard/filter-select"
-import type { Period } from "@/lib/dashboard-types"
-import { RefreshCw } from "lucide-react"
-import type { DateRange } from "@/lib/dashboard-dates"
-
 import {
   Empty,
   EmptyHeader,
@@ -76,85 +72,55 @@ const brl = new Intl.NumberFormat("pt-BR", {
 function money(value: number | null) {
   return value === null ? "—" : brl.format(value)
 }
-export function AttributionPage({
-  embedded,
-  revision = 0,
-  dateRange,
-  period,
-  onPeriodChange,
-  onDateRangeApply,
-  accountId,
-  product,
-  provider,
-  demo,
-  accounts,
-  products,
-  onAccountChange,
-  onProductChange,
-  onProviderChange,
-}: {
-  revision?: number
-  embedded?: boolean
-  dateRange: DateRange
-  period: Period
-  onPeriodChange: (period: Period) => void
-  onDateRangeApply: (range: DateRange) => void
-  accountId: string
-  product: string
-  provider: string
-  demo: boolean
-  accounts: { id: string; name: string }[]
-  products: string[]
-  onAccountChange: (value: string) => void
-  onProductChange: (value: string) => void
-  onProviderChange: (value: string) => void
-}) {
-  const gatewayOptions = useGatewayOptions(demo)
 
+function readReport(report: Report) {
+  if (
+    !Array.isArray(report.rows) ||
+    !Array.isArray(report.payments) ||
+    !Array.isArray(report.byHour)
+  )
+    throw new Error("O relatório de atribuição está incompleto.")
+  return report
+}
+
+export function AttributionPage({
+  filters,
+  revision,
+  onRetry,
+}: {
+  filters: FiltersProps
+  revision: number
+  onRetry: () => void
+}) {
+  const {
+    dateRange,
+    accountFilter: accountId,
+    productFilter: product,
+    gatewayFilter: provider,
+    demo,
+  } = filters
   const [group, setGroup] = useState("campaign")
-  const [report, setReport] = useState<Report | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
-  const [refresh, setRefresh] = useState(0)
-  useEffect(() => {
-    if (demo) return
-    const controller = new AbortController()
-    function load() {
-      setLoading(true)
-      setError("")
-      const params = new URLSearchParams({
-        from: dateRange.from,
-        to: dateRange.to,
-        group,
-      })
-      if (accountId !== "all") params.set("accountId", accountId)
-      if (product !== "Todos os produtos") params.set("product", product)
-      if (provider !== "Todos os gateways")
-        params.set(
-          "provider",
-          provider === "Genérico" ? "generic" : provider.toLowerCase()
-        )
-      return apiRequest<Report>(
-        `/api/analytics/report?${params}`,
-        { signal: controller.signal },
-        "Falha ao carregar relatório."
-      )
-        .then((data) => {
-          if (!controller.signal.aborted) setReport(data)
-        })
-        .catch((e) => {
-          if (!controller.signal.aborted) {
-            setError(String(e.message))
-            setReport(null)
-          }
-        })
-        .finally(() => {
-          if (!controller.signal.aborted) setLoading(false)
-        })
-    }
-    void load()
-    return () => controller.abort()
-  }, [dateRange, accountId, product, provider, group, demo, refresh, revision])
+  const params = new URLSearchParams({
+    from: dateRange.from,
+    to: dateRange.to,
+    group,
+  })
+  if (accountId !== "all") params.set("accountId", accountId)
+  if (product !== "Todos os produtos") params.set("product", product)
+  if (provider !== "Todos os gateways")
+    params.set(
+      "provider",
+      provider === "Genérico" ? "generic" : provider.toLowerCase()
+    )
+  const query = useReportQuery(
+    demo ? null : `/api/analytics/report?${params}`,
+    revision,
+    "Falha ao carregar relatório.",
+    readReport
+  )
+  const report = query.status === "ready" ? query.data : null
+  const loading = query.status === "loading"
+  const error = query.status === "error" ? query.error : ""
   const totalGross = report?.payments.reduce((sum, p) => sum + p.gross, 0) ?? 0
   const totalNet = report?.payments.reduce((sum, p) => sum + p.net, 0) ?? 0
   const grossMissing =
@@ -163,98 +129,15 @@ export function AttributionPage({
     report?.payments.reduce((sum, p) => sum + p.net_missing, 0) ?? 0
   return (
     <div className="tracking-page attribution-page">
-      {!embedded && (
-        <div className="page-heading">
-          <div>
-            <h1>Atribuição</h1>
-            <p>
-              Compare a origem das vendas e a aprovação por forma de pagamento.
-            </p>
-          </div>
-          <div className="heading-actions">
-            <Button
-              className="dashboard-action"
-              size="lg"
-              onClick={() => setRefresh((v) => v + 1)}
-              disabled={loading || demo}
-            >
-              <RefreshCw
-                className={loading ? "spin" : ""}
-                data-icon="inline-start"
-              />
-              {loading ? "Atualizando…" : "Atualizar relatório"}
-            </Button>
-          </div>
-        </div>
+      {!demo && (
+        <>
+          <ReportFilters filters={filters} />
+          <p className="filter-scope">
+            Filtros aplicados às vendas e à receita. Datas e horários de
+            Brasília.
+          </p>
+        </>
       )}
-      {embedded && (
-        <p className="tracking-hint">
-          Compare a origem das vendas e a aprovação por forma de pagamento.
-        </p>
-      )}
-      <div
-        className="filter-bar attribution-filters"
-        role="group"
-        aria-label="Filtros de atribuição"
-      >
-        <PeriodSelector
-          ariaLabel="Período"
-          value={dateRange}
-          period={period}
-          onPeriodChange={onPeriodChange}
-          onDateRangeApply={onDateRangeApply}
-        />
-        <div className="filter-divider" />
-        <div className="select-filter">
-          <span>Conta</span>
-          <FilterSelect
-            ariaLabel="Filtrar por conta"
-            value={accountId}
-            onValueChange={onAccountChange}
-            className="select-filter-control"
-            options={[
-              { value: "all", label: "Todas as contas" },
-              ...accounts.map((a) => ({ value: a.id, label: a.name })),
-            ]}
-          />
-        </div>
-        <div className="select-filter product-filter">
-          <span>Produto</span>
-          <FilterSelect
-            ariaLabel="Filtrar por produto"
-            value={product}
-            onValueChange={onProductChange}
-            className="select-filter-control"
-            options={["Todos os produtos", ...products].map((value) => ({
-              value,
-              label: value,
-            }))}
-          />
-        </div>
-        <div className="select-filter gateway-filter">
-          <span>Gateway</span>
-          <FilterSelect
-            ariaLabel="Filtrar por gateway"
-            value={provider}
-            onValueChange={onProviderChange}
-            className="select-filter-control"
-            options={gatewayOptions}
-          />
-        </div>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            onAccountChange("all")
-            onProductChange("Todos os produtos")
-            onProviderChange("Todos os gateways")
-          }}
-        >
-          Limpar filtros
-        </Button>
-      </div>
-      <p className="filter-scope">
-        Filtros aplicados às vendas e à receita. Datas e horários de Brasília.
-      </p>
       {demo && (
         <Alert>
           <AlertDescription>
@@ -269,17 +152,13 @@ export function AttributionPage({
             variant="outline"
             size="sm"
             disabled={loading}
-            onClick={() => setRefresh((v) => v + 1)}
+            onClick={onRetry}
           >
             Tentar novamente
           </Button>
         </Alert>
       )}
-      {loading && (
-        <p role="status">
-          {report ? "Atualizando relatório…" : "Carregando relatório…"}
-        </p>
-      )}
+      {loading && <p role="status">Carregando relatório…</p>}
       {netMissing > 0 && (
         <Alert>
           <AlertDescription>
@@ -301,16 +180,6 @@ export function AttributionPage({
                 conecte seus gateways.
               </EmptyDescription>
             </EmptyHeader>
-            <Button
-              variant="outline"
-              onClick={() => {
-                onAccountChange("all")
-                onProductChange("Todos os produtos")
-                onProviderChange("Todos os gateways")
-              }}
-            >
-              Limpar filtros
-            </Button>
             <Button
               variant="ghost"
               onClick={() =>

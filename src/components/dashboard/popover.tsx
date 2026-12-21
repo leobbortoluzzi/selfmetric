@@ -1,3 +1,4 @@
+import { m } from "framer-motion"
 import { createPortal } from "react-dom"
 import {
   useEffect,
@@ -69,7 +70,7 @@ export function Popover({
       const panel = panelRef.current
       if (!triggerRect || !panel) return
 
-      const panelRect = panel.getBoundingClientRect()
+      const panelRect = { width: panel.offsetWidth, height: panel.offsetHeight }
       const margin = 12
       let top = triggerRect.bottom + 8
       if (top + panelRect.height > window.innerHeight - margin)
@@ -108,7 +109,10 @@ export function Popover({
     document.getElementById(triggerId)?.focus({ preventScroll: true })
   }
   const panel = open ? (
-    <div
+    <m.div
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.13 }}
       aria-label={label}
       id={panelId}
       tabIndex={-1}
@@ -131,7 +135,7 @@ export function Popover({
       }
     >
       {children(close)}
-    </div>
+    </m.div>
   ) : null
 
   return (

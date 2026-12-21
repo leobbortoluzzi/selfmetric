@@ -35,7 +35,7 @@ export function SecurityPage({
 
   async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (saving) return
+    if (saving || demo) return
     setError("")
     if (newPassword !== confirmPassword) {
       setError("As novas senhas não coincidem.")
@@ -87,80 +87,86 @@ export function SecurityPage({
         <CardHeader>
           <CardTitle>Alterar senha</CardTitle>
           <CardDescription>
-            Confirme sua senha atual para escolher uma nova senha.
+            {demo
+              ? "Entre no workspace para alterar sua senha."
+              : "Confirme sua senha atual para escolher uma nova senha."}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={changePassword}>
-            <FieldGroup>
-              <Field data-disabled={saving}>
-                <FieldLabel htmlFor="current-password">Senha atual</FieldLabel>
-                <Input
-                  id="current-password"
-                  name="currentPassword"
-                  autoComplete="current-password"
-                  type="password"
-                  minLength={12}
-                  maxLength={128}
-                  required
-                  disabled={saving}
-                  value={currentPassword}
-                  onChange={(event) => setCurrentPassword(event.target.value)}
-                />
-              </Field>
-              <Field data-disabled={saving}>
-                <FieldLabel htmlFor="new-password">Nova senha</FieldLabel>
-                <Input
-                  id="new-password"
-                  name="newPassword"
-                  autoComplete="new-password"
-                  type="password"
-                  minLength={12}
-                  maxLength={128}
-                  required
-                  aria-describedby="new-password-help"
-                  disabled={saving}
-                  value={newPassword}
-                  onChange={(event) => setNewPassword(event.target.value)}
-                />
-                <FieldDescription id="new-password-help">
-                  Use de 12 a 128 caracteres.
-                </FieldDescription>
-              </Field>
-              <Field data-disabled={saving}>
-                <FieldLabel htmlFor="confirm-password">
-                  Confirmar nova senha
-                </FieldLabel>
-                <Input
-                  id="confirm-password"
-                  name="confirmPassword"
-                  ref={confirmPasswordRef}
-                  aria-invalid={
-                    Boolean(error) && newPassword !== confirmPassword
-                  }
-                  aria-describedby={error ? "security-error" : undefined}
-                  autoComplete="new-password"
-                  type="password"
-                  minLength={12}
-                  maxLength={128}
-                  required
-                  disabled={saving}
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                />
-              </Field>
-              {error && (
-                <Alert id="security-error" variant="destructive" role="alert">
-                  <AlertDescription>{error}</AlertDescription>
-                </Alert>
-              )}
-              <div className="settings-actions">
-                <Button type="submit" disabled={saving} size="lg">
-                  {saving ? "Alterando…" : "Alterar senha"}
-                </Button>
-              </div>
-            </FieldGroup>
-          </form>
+          {!demo && (
+            <form onSubmit={changePassword} onChange={() => setError("")}>
+              <FieldGroup>
+                <Field data-disabled={saving}>
+                  <FieldLabel htmlFor="current-password">
+                    Senha atual
+                  </FieldLabel>
+                  <Input
+                    id="current-password"
+                    name="currentPassword"
+                    autoComplete="current-password"
+                    type="password"
+                    minLength={12}
+                    maxLength={128}
+                    required
+                    disabled={saving}
+                    value={currentPassword}
+                    onChange={(event) => setCurrentPassword(event.target.value)}
+                  />
+                </Field>
+                <Field data-disabled={saving}>
+                  <FieldLabel htmlFor="new-password">Nova senha</FieldLabel>
+                  <Input
+                    id="new-password"
+                    name="newPassword"
+                    autoComplete="new-password"
+                    type="password"
+                    minLength={12}
+                    maxLength={128}
+                    required
+                    aria-describedby="new-password-help"
+                    disabled={saving}
+                    value={newPassword}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                  />
+                  <FieldDescription id="new-password-help">
+                    Use de 12 a 128 caracteres.
+                  </FieldDescription>
+                </Field>
+                <Field data-disabled={saving}>
+                  <FieldLabel htmlFor="confirm-password">
+                    Confirmar nova senha
+                  </FieldLabel>
+                  <Input
+                    id="confirm-password"
+                    name="confirmPassword"
+                    ref={confirmPasswordRef}
+                    aria-invalid={
+                      Boolean(error) && newPassword !== confirmPassword
+                    }
+                    aria-describedby={error ? "security-error" : undefined}
+                    autoComplete="new-password"
+                    type="password"
+                    minLength={12}
+                    maxLength={128}
+                    required
+                    disabled={saving}
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                  />
+                </Field>
+                {error && (
+                  <Alert id="security-error" variant="destructive" role="alert">
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                )}
+                <div className="settings-actions">
+                  <Button type="submit" disabled={saving} size="lg">
+                    {saving ? "Alterando…" : "Alterar senha"}
+                  </Button>
+                </div>
+              </FieldGroup>
+            </form>
+          )}
         </CardContent>
       </Card>
     </>

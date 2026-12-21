@@ -177,7 +177,6 @@ input:focus-visible {
 }
 
 .filter-bar,
-.sales-filter-row,
 .table-tools {
   border-color: var(--line);
 }
@@ -211,8 +210,7 @@ input:focus-visible {
 .metric-icon.sage,
 .metric-icon.lime,
 .metric-icon.lavender,
-.metric-icon.coral,
-.notice-spark {
+.metric-icon.coral {
   background: var(--muted);
   color: var(--primary-text);
 }
@@ -602,8 +600,9 @@ input:focus-visible {
 .help-guide-steps {
   display: grid;
   gap: 14px;
-  padding-left: 23px;
-  margin: 22px 0;
+  list-style: decimal;
+  padding-left: 18px;
+  margin: 4px 0;
 }
 
 .help-guide-steps li {
@@ -677,19 +676,6 @@ input:focus-visible {
   background: var(--primary);
 }
 
-.demo-notice {
-  border-color: var(--border);
-  background: var(--muted);
-}
-
-.demo-notice strong {
-  color: var(--ink);
-}
-
-.demo-notice button {
-  color: var(--primary-text);
-}
-
 @media (max-width: 760px) {
   .page-heading h1 {
     font-size: 34px;
@@ -729,10 +715,6 @@ input:focus-visible {
 
   .selection-toolbar > span {
     width: 100%;
-  }
-
-  .sales-filter-row .date-range-button {
-    max-width: 210px;
   }
 }
 

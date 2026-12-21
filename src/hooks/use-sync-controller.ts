@@ -105,7 +105,9 @@ export function useSyncController({
 
   async function requestSync() {
     if (!adAccountList.length) {
-      setToast("Conecte primeiro uma conta em Meta Ads, no menu da conta.")
+      setToast(
+        "Conecte uma conta em Configurações → Meta Ads para atualizar os anúncios."
+      )
       return
     }
     setSyncing(true)

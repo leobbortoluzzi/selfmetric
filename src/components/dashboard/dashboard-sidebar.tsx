@@ -1,55 +1,17 @@
+import { m } from "framer-motion"
+import { navigation } from "@/lib/navigation"
 import { useLayoutEffect, useRef } from "react"
 import {
-  Webhook,
-  ScanLine,
-  Footprints,
   X,
-  LayoutDashboard,
-  Megaphone,
-  Filter,
-  ShoppingBag,
-  ShieldCheck,
   Plus,
   MoreHorizontal,
   Settings2,
-  Plug,
   LogOut,
   UserRound,
 } from "lucide-react"
 import { Popover } from "@/components/dashboard/popover"
 
-import type { Page } from "@/lib/dashboard-types"
 import type { DashboardController } from "@/hooks/use-dashboard-controller"
-
-const navigation: Array<{
-  label: string
-  links: Array<{ page: Page; label: string; Icon: typeof LayoutDashboard }>
-}> = [
-  {
-    label: "Desempenho",
-    links: [
-      { page: "overview", label: "Visão geral", Icon: LayoutDashboard },
-      { page: "campaigns", label: "Campanhas", Icon: Megaphone },
-      { page: "funnel", label: "Funil", Icon: Filter },
-      { page: "sales", label: "Vendas", Icon: ShoppingBag },
-    ],
-  },
-  {
-    label: "Rastreamento",
-    links: [
-      { page: "pixels", label: "Pixels", Icon: ScanLine },
-      { page: "visits", label: "Visitas", Icon: Footprints },
-    ],
-  },
-  {
-    label: "Configurações",
-    links: [
-      { page: "meta-ads", label: "Meta Ads", Icon: Plug },
-      { page: "webhooks", label: "Webhooks", Icon: Webhook },
-      { page: "security", label: "Segurança", Icon: ShieldCheck },
-    ],
-  },
-]
 
 export function DashboardSidebar({
   mobileNavOpen,
@@ -135,8 +97,14 @@ export function DashboardSidebar({
       })
     }
   }, [mobileNavOpen, setMobileNavOpen])
+  function selectAccount(id: string) {
+    updateAccountFilter(id)
+    setMobileNavOpen(false)
+  }
   return (
-    <aside
+    <m.aside
+      initial={false}
+      animate={mobileNavOpen ? { x: ["-100%", "0%"] } : { x: "0%" }}
       ref={sidebarRef}
       id="dashboard-sidebar"
       role={mobileNavOpen ? "dialog" : undefined}
@@ -185,6 +153,14 @@ export function DashboardSidebar({
                 >
                   <Icon size={17} strokeWidth={1.65} aria-hidden="true" />
                   <span>{label}</span>
+                  {page === destination && (
+                    <m.span
+                      className="nav-marker"
+                      aria-hidden="true"
+                      initial={{ scaleY: 0 }}
+                      animate={{ scaleY: 1 }}
+                    />
+                  )}
                 </a>
               ))}
             </div>
@@ -206,7 +182,7 @@ export function DashboardSidebar({
           {adAccountList.length > 0 && (
             <button
               className={`account-nav-item ${accountFilter === "all" ? "selected" : ""}`}
-              onClick={() => updateAccountFilter("all")}
+              onClick={() => selectAccount("all")}
               aria-pressed={accountFilter === "all"}
             >
               Todas as contas
@@ -217,9 +193,7 @@ export function DashboardSidebar({
               className={`account-nav-item ${accountFilter === account.id ? "selected" : ""}`}
               key={account.id}
               aria-pressed={accountFilter === account.id}
-              onClick={() => {
-                updateAccountFilter(account.id)
-              }}
+              onClick={() => selectAccount(account.id)}
             >
               <span className="account-avatar">{account.initials}</span>
               <span>{account.name}</span>
@@ -249,47 +223,53 @@ export function DashboardSidebar({
       </div>
 
       <div className="sidebar-bottom">
-        <Popover
-          label="Administrador, menu da conta"
-          trigger={
-            <>
-              <span className="profile-avatar" aria-hidden="true">
-                <UserRound size={15} />
-              </span>
-              <span className="profile-copy">
-                <strong>Administrador</strong>
-              </span>
-              <MoreHorizontal size={19} />
-            </>
-          }
-          triggerClassName="profile-button"
-          panelClassName="profile-menu"
-        >
-          {(close) => (
-            <div className="popover-actions">
-              <strong>Conta administrativa</strong>
-              <button
-                onClick={() => {
-                  close()
-                  navigate("security")
-                }}
-                type="button"
-              >
-                <Settings2 size={15} /> Alterar senha
-              </button>
-              <button
-                onClick={() => {
-                  close()
-                  void logOut()
-                }}
-                type="button"
-              >
-                <LogOut size={15} /> Sair do dashboard
-              </button>
-            </div>
-          )}
-        </Popover>
+        {authState === "demo" ? (
+          <a className="demo-exit" href={window.location.pathname}>
+            <LogOut size={17} aria-hidden="true" /> Sair da demonstração
+          </a>
+        ) : (
+          <Popover
+            label="Administrador, menu da conta"
+            trigger={
+              <>
+                <span className="profile-avatar" aria-hidden="true">
+                  <UserRound size={15} />
+                </span>
+                <span className="profile-copy">
+                  <strong>Administrador</strong>
+                </span>
+                <MoreHorizontal size={19} />
+              </>
+            }
+            triggerClassName="profile-button"
+            panelClassName="profile-menu"
+          >
+            {(close) => (
+              <div className="popover-actions">
+                <strong>Conta administrativa</strong>
+                <button
+                  onClick={() => {
+                    close()
+                    navigate("security")
+                  }}
+                  type="button"
+                >
+                  <Settings2 size={15} /> Alterar senha
+                </button>
+                <button
+                  onClick={() => {
+                    close()
+                    void logOut()
+                  }}
+                  type="button"
+                >
+                  <LogOut size={15} /> Sair do dashboard
+                </button>
+              </div>
+            )}
+          </Popover>
+        )}
       </div>
-    </aside>
+    </m.aside>
   )
 }

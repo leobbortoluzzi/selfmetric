@@ -274,30 +274,34 @@ export function PixelsPage({
           <h1>Pixels</h1>
           <p>Organize eventos e compras por produto ou nicho.</p>
         </div>
-        <div className="heading-actions">
-          {open ? (
-            <Button variant="outline" onClick={close} disabled={busy}>
-              <ArrowLeft data-icon="inline-start" />
-              Voltar à lista
-            </Button>
-          ) : (
-            <Button onClick={() => edit()} disabled={demo || !data}>
-              <Plus data-icon="inline-start" />
-              Adicionar pixel
-            </Button>
-          )}
-        </div>
+        {(open || !!data?.pixels.length) && (
+          <div className="heading-actions">
+            {open ? (
+              <Button variant="outline" onClick={close} disabled={busy}>
+                <ArrowLeft data-icon="inline-start" />
+                Voltar à lista
+              </Button>
+            ) : (
+              <Button onClick={() => edit()} disabled={busy}>
+                <Plus data-icon="inline-start" />
+                Adicionar pixel
+              </Button>
+            )}
+          </div>
+        )}
       </div>
       {(error || registryError) && (
         <Alert variant="destructive">
           <AlertDescription>{error || registryError}</AlertDescription>
-          <Button
-            variant="outline"
-            onClick={() => setRefresh((v) => v + 1)}
-            disabled={busy}
-          >
-            Tentar novamente
-          </Button>
+          {!error && registryError && (
+            <Button
+              variant="outline"
+              onClick={() => setRefresh((v) => v + 1)}
+              disabled={busy}
+            >
+              Tentar novamente
+            </Button>
+          )}
         </Alert>
       )}
       {demo ? (
@@ -317,12 +321,14 @@ export function PixelsPage({
         </p>
       ) : !open ? (
         <>
-          <Input
-            aria-label="Buscar pixels"
-            placeholder="Buscar por nome ou ID Meta"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          {data.pixels.length > 0 && (
+            <Input
+              aria-label="Buscar pixels"
+              placeholder="Buscar por nome ou ID Meta"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          )}
           {visiblePixels.length ? (
             <Table className="data-table" containerLabel="Lista de pixels">
               <TableHeader>
@@ -426,11 +432,18 @@ export function PixelsPage({
                     : "Adicione seu primeiro pixel"}
                 </EmptyTitle>
                 <EmptyDescription>
-                  Vincule páginas e produtos para enviar cada evento ao pixel
-                  correto.
+                  {data.pixels.length
+                    ? "Confira o nome ou o ID informado."
+                    : "Vincule páginas e produtos para enviar cada evento ao pixel correto."}
                 </EmptyDescription>
               </EmptyHeader>
-              <Button onClick={() => edit()}>Adicionar pixel</Button>
+              {data.pixels.length ? (
+                <Button variant="outline" onClick={() => setQuery("")}>
+                  Limpar busca
+                </Button>
+              ) : (
+                <Button onClick={() => edit()}>Adicionar pixel</Button>
+              )}
             </Empty>
           )}
         </>

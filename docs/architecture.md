@@ -2,10 +2,15 @@
 
 ## Interface
 
-`src/App.tsx` monta o dashboard. `DashboardApp` verifica o acesso antes de
-montar o workspace. `DashboardContent` carrega cada página sob demanda e
-oferece recarga local quando a tela falha ao abrir. As páginas recebem dados e ações por props e reutilizam os componentes
-em `src/components/ui/`.
+`src/App.tsx` verifica a sessão e apresenta o primeiro acesso ou o login.
+Após a autenticação ou ao abrir a demonstração local, carrega `DashboardApp`
+sob demanda. `DashboardContent` carrega cada página conforme a navegação.
+O painel e as páginas oferecem uma opção de recarga se algum módulo falhar.
+
+`ReportFilters` mantém os mesmos controles de período, conta, produto e
+gateway nos relatórios. O Framer Motion anima o menu, os avisos e as barras
+do funil. A visão geral carrega o GSAP para revelar as séries do gráfico.
+Os dois respeitam a preferência de movimento reduzido do sistema.
 
 `src/hooks/use-dashboard-controller.ts` coordena seleção e navegação. A URL
 representa os filtros, períodos e páginas de resultados. `use-dashboard-metrics.ts`

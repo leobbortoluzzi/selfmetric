@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react"
-import { apiRequest } from "@/lib/api-client"
+import { useState } from "react"
+import { m } from "framer-motion"
+import { useReportQuery } from "@/hooks/use-report-query"
 import { type FunnelPageProps } from "@/lib/dashboard-types"
 import { Button } from "@/components/ui/button"
-import { Sparkles, ArrowRight } from "lucide-react"
 import {
   Alert,
   AlertTitle,
@@ -24,21 +24,21 @@ import {
   formatFunnelPercent,
 } from "@/lib/formatters"
 
+function readPixels(result: { pixels: { id: string; name: string }[] }) {
+  if (!Array.isArray(result.pixels))
+    throw new Error("A lista de pixels está indisponível.")
+  return result.pixels
+}
+
 export function FunnelPage(props: FunnelPageProps) {
-  const [pixels, setPixels] = useState<{ id: string; name: string }[]>([])
-  const [pixelError, setPixelError] = useState("")
-  useEffect(() => {
-    if (props.demo) return
-    const controller = new AbortController()
-    void apiRequest<{ pixels: typeof pixels }>("/api/pixels", {
-      signal: controller.signal,
-    })
-      .then((r) => setPixels(r.pixels))
-      .catch((e) => {
-        if (!controller.signal.aborted) setPixelError(e.message)
-      })
-    return () => controller.abort()
-  }, [props.demo])
+  const [revision, setRevision] = useState(0)
+  const pixelQuery = useReportQuery(
+    props.demo ? null : "/api/pixels",
+    revision,
+    "Não foi possível carregar os pixels.",
+    readPixels
+  )
+  const pixels = pixelQuery.status === "ready" ? pixelQuery.data : []
   const all = props.funnelMode === "all"
   const stages = all ? funnelStageLabels.slice(2) : funnelStageLabels
   const fullValues: Array<number | null> = props.metrics
@@ -62,31 +62,6 @@ export function FunnelPage(props: FunnelPageProps) {
         </div>
       </div>
 
-      {props.demo && (
-        <Alert className="demo-notice">
-          <span className="notice-spark">
-            <Sparkles size={15} />
-          </span>
-          <div className="demo-notice-copy">
-            <AlertTitle>Funil de demonstração</AlertTitle>
-            <AlertDescription>
-              Os números exibidos são fictícios e servem apenas como exemplo.
-            </AlertDescription>
-          </div>
-          <AlertAction className="demo-notice-action">
-            <Button
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("navigate-integrations"))
-              }
-              size="sm"
-              variant="link"
-            >
-              Configurar Meta Ads <ArrowRight data-icon="inline-end" />
-            </Button>
-          </AlertAction>
-        </Alert>
-      )}
-
       <div className="filter-bar funnel-date-filter">
         <PeriodSelector
           ariaLabel="Período do funil"
@@ -105,15 +80,17 @@ export function FunnelPage(props: FunnelPageProps) {
             { value: "all", label: "Todos os acessos" },
           ]}
         />
-        <FilterSelect
-          ariaLabel="Filtrar funil por pixel"
-          value={props.pixelFilter}
-          onValueChange={props.setPixelFilter}
-          options={[
-            { value: "all", label: "Todos os pixels" },
-            ...pixels.map((p) => ({ value: p.id, label: p.name })),
-          ]}
-        />
+        {!props.demo && (
+          <FilterSelect
+            ariaLabel="Filtrar funil por pixel"
+            value={props.pixelFilter}
+            onValueChange={props.setPixelFilter}
+            options={[
+              { value: "all", label: "Todos os pixels" },
+              ...pixels.map((p) => ({ value: p.id, label: p.name })),
+            ]}
+          />
+        )}
         {!all && (
           <div className="select-filter">
             <span>Conta</span>
@@ -134,11 +111,18 @@ export function FunnelPage(props: FunnelPageProps) {
         )}
       </div>
 
-      {pixelError && (
+      {pixelQuery.status === "error" && (
         <Alert variant="destructive">
-          <AlertDescription>
-            Não foi possível consultar pixels: {pixelError}
-          </AlertDescription>
+          <AlertDescription>{pixelQuery.error}</AlertDescription>
+          <AlertAction>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setRevision((value) => value + 1)}
+            >
+              Recarregar pixels
+            </Button>
+          </AlertAction>
         </Alert>
       )}
       {props.error && (
@@ -157,21 +141,21 @@ export function FunnelPage(props: FunnelPageProps) {
         <CardHeader>
           <CardTitle>Etapas do funil</CardTitle>
           <CardDescription>
-            Visitas e checkouts: visitantes únicos coletados pelo Selfmetric.
-            Compras: pedidos aprovados dos webhooks. A taxa de compra usa
-            compradores com checkout identificado no período.
+            Visitas e checkouts contam visitantes únicos. As compras são pedidos
+            aprovados pelos gateways. A taxa de compra considera quem chegou ao
+            checkout e comprou no período.
             {!all &&
-              " Impressões e cliques são métricas agregadas da Meta, não uma coorte de pessoas."}
+              " A Meta pode contar mais de uma impressão ou clique por pessoa."}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {!all && props.metrics?.coverage === "partial" && (
             <p role="status">
-              Cobertura parcial: existem conjuntos sem pixel identificado.
-              Impressões e cliques mostram apenas os vínculos confirmados.
+              Há conjuntos sem pixel identificado. Impressões e cliques mostram
+              apenas os vínculos confirmados.
             </p>
           )}
-          {props.metrics && (
+          {props.metrics && props.metrics.purchases > 0 && (
             <p>
               {props.metrics.identifiedBuyers ?? 0} compradores identificados ·{" "}
               {props.metrics.unlinkedPurchases ?? 0} compras sem visita
@@ -196,9 +180,17 @@ export function FunnelPage(props: FunnelPageProps) {
                       ? null
                       : funnelConversion(current, previous)
                   : null
-              const overall = purchaseStage
-                ? null
-                : funnelConversion(current, impressions)
+              const partial =
+                !all && props.metrics?.coverage === "partial" && index >= 2
+              const overall =
+                partial || (purchaseStage && !all)
+                  ? null
+                  : funnelConversion(
+                      purchaseStage
+                        ? (props.metrics?.visitBuyers ?? null)
+                        : current,
+                      impressions
+                    )
               const barWidth =
                 current === null
                   ? 0
@@ -251,15 +243,18 @@ export function FunnelPage(props: FunnelPageProps) {
                             : "da etapa anterior"}
                       </span>
                       <div className="funnel-stage-track" aria-hidden="true">
-                        <span style={{ width: `${barWidth}%` }} />
+                        <m.span
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: barWidth / 100 }}
+                        />
                       </div>
                     </div>
                     <span className="funnel-stage-meta">
-                      {index > 0
-                        ? `${formatFunnelPercent(overall)} do topo`
-                        : all
-                          ? "Selfmetric"
-                          : "Meta Ads"}
+                      {index === 0
+                        ? stage.source
+                        : overall === null
+                          ? stage.label
+                          : `${formatFunnelPercent(overall)} ${all ? "dos visitantes" : "das impressões"}`}
                     </span>
                   </div>
                 </li>
