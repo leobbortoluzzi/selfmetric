@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import { lazy, Suspense } from "react"
 import { RefreshCw } from "lucide-react"
 import { useAuthSession } from "@/hooks/use-auth-session"
@@ -53,14 +54,10 @@ export default function App() {
             Tente novamente em instantes. Se o problema continuar, peça ao
             responsável pelo workspace para verificar a configuração do acesso.
           </p>
-          <button
-            className="button button-primary"
-            onClick={() => window.location.reload()}
-            type="button"
-          >
+          <Button onClick={() => window.location.reload()} type="button">
             Tentar novamente
             <RefreshCw size={15} />
-          </button>
+          </Button>
         </section>
       </main>
     )

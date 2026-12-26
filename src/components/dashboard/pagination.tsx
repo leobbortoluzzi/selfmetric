@@ -1,3 +1,9 @@
+import {
+  Pagination as PaginationNav,
+  PaginationContent,
+  PaginationItem,
+} from "@/components/ui/pagination"
+import { Button } from "@/components/ui/button"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
 type PaginationProps = {
@@ -19,26 +25,39 @@ export function Pagination({
   if (totalPages <= 1) return null
 
   return (
-    <nav aria-label={`Paginação de ${label}`} className="pagination">
-      <button
-        aria-label="Página anterior"
-        disabled={page <= 1}
-        onClick={() => onChange(page - 1)}
-        type="button"
-      >
-        <ArrowLeft size={15} />
-      </button>
-      <span aria-current="page" className="current-page">
-        {page} / {totalPages}
-      </span>
-      <button
-        aria-label="Próxima página"
-        disabled={page >= totalPages}
-        onClick={() => onChange(page + 1)}
-        type="button"
-      >
-        <ArrowRight size={15} />
-      </button>
-    </nav>
+    <PaginationNav
+      aria-label={`Paginação de ${label}`}
+      className="pagination mx-0 w-auto"
+    >
+      <PaginationContent className="gap-2">
+        <PaginationItem>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Página anterior"
+            disabled={page <= 1}
+            onClick={() => onChange(page - 1)}
+            type="button"
+          >
+            <ArrowLeft size={15} />
+          </Button>
+        </PaginationItem>
+        <PaginationItem aria-current="page" className="current-page">
+          {page} / {totalPages}
+        </PaginationItem>
+        <PaginationItem>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Próxima página"
+            disabled={page >= totalPages}
+            onClick={() => onChange(page + 1)}
+            type="button"
+          >
+            <ArrowRight size={15} />
+          </Button>
+        </PaginationItem>
+      </PaginationContent>
+    </PaginationNav>
   )
 }

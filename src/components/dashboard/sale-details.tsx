@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import type { Notify } from "@/hooks/use-feedback"
 import { useState } from "react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
@@ -46,14 +47,15 @@ export function SaleDetails({ sale, onClose, onToast }: SaleDetailsProps) {
             <div className="panel-kicker">DETALHES DA TRANSAÇÃO</div>
             <DialogTitle id="sale-details-title">{sale.id}</DialogTitle>
           </div>
-          <button
+          <Button
             aria-label="Fechar detalhes"
-            className="icon-button"
+            variant="ghost"
+            size="icon"
             onClick={onClose}
             type="button"
           >
             <X size={17} />
-          </button>
+          </Button>
         </div>
         <dl className="sale-details-list">
           <div>
@@ -117,13 +119,9 @@ export function SaleDetails({ sale, onClose, onToast }: SaleDetailsProps) {
           O selfmetric não armazena dados pessoais do comprador nesta tela.
         </p>
         {copyFeedback && <p role="status">{copyFeedback}</p>}
-        <button
-          className="button button-secondary"
-          onClick={() => void copyId()}
-          type="button"
-        >
+        <Button variant="outline" onClick={() => void copyId()} type="button">
           <Copy size={15} /> Copiar ID
-        </button>
+        </Button>
       </DialogContent>
     </Dialog>
   )

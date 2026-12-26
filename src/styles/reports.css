@@ -38,22 +38,6 @@
   background: var(--background);
   color: var(--foreground);
 }
-.date-range-form > button {
-  font-size: 14px;
-  background: var(--primary-action);
-  color: var(--primary-foreground);
-  border-radius: var(--radius-pill);
-  min-height: 44px;
-}
-.date-range-form {
-  gap: 12px;
-}
-.date-range-form input {
-  padding: 8px 12px;
-}
-.date-range-form label {
-  font-size: 14px;
-}
 .filter-divider {
   display: none;
 }
@@ -102,8 +86,8 @@
   grid-column: 1 / -1;
   min-width: 0;
 }
-.report-source-filters > summary,
-.chart-values > summary {
+.report-source-filters > [data-slot="collapsible-trigger"],
+.chart-values > [data-slot="collapsible-trigger"] {
   display: flex;
   width: fit-content;
   align-items: center;
@@ -116,29 +100,20 @@
   color: var(--foreground);
   font-size: 13px;
   font-weight: 550;
-  list-style: none;
   cursor: pointer;
 }
-.report-source-filters > summary::-webkit-details-marker,
-.chart-values > summary::-webkit-details-marker {
-  display: none;
-}
-.report-source-filters > summary {
+.report-source-filters > [data-slot="collapsible-trigger"] {
   gap: 6px;
   padding-inline: 10px;
   position: absolute;
   top: 0;
   right: 0;
 }
-.report-source-filters > summary:hover,
-.chart-values > summary:hover {
+.report-source-filters > [data-slot="collapsible-trigger"]:hover,
+.chart-values > [data-slot="collapsible-trigger"]:hover {
   background: var(--muted);
 }
-.report-source-filters[open] > summary .filter-chevron,
-.chart-values[open] > summary svg {
-  transform: rotate(180deg);
-}
-.report-source-filters > summary span {
+.report-source-filters > [data-slot="collapsible-trigger"] span {
   min-width: 20px;
   border-radius: var(--radius-pill);
   background: var(--selection-surface);
@@ -176,10 +151,11 @@
   min-height: 36px;
   font-size: 13px;
 }
-.applied-filters button:not([data-slot]) {
+.applied-filters .applied-filter {
   display: flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   padding: 6px 10px;
   border-radius: var(--radius-utility);
   background: var(--selection-surface);
@@ -240,12 +216,6 @@
 .metric-card-emphasis .metric-value {
   color: var(--key-result-ink);
   font-weight: 660;
-}
-.metric-value.metric-value-negative {
-  color: var(--negative-ink);
-}
-.metric-card-emphasis .metric-value.metric-value-negative {
-  color: var(--negative-ink);
 }
 .metric-description {
   max-width: 40ch;
@@ -415,7 +385,7 @@
 .chart-cursor-point.spend {
   --chart-active-stroke: var(--chart-spend-stroke);
 }
-.chart-plot:has(.chart-scrubber:focus-visible) {
+.chart-plot:has(.chart-scrubber:focus-within) {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
 }
@@ -509,7 +479,7 @@
   grid-row: 1;
   grid-column: 1 / -1;
 }
-.chart-values > summary {
+.chart-values > [data-slot="collapsible-trigger"] {
   padding-inline: 4px;
   border-color: transparent;
 }
@@ -529,16 +499,15 @@
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
-.chart-data-table caption {
+.chart-data-table th:first-child {
   text-align: left;
-  margin-bottom: 8px;
 }
 .deductions-panel {
   margin-top: 24px;
   border-block: 1px solid var(--border);
   padding-block: 8px;
 }
-.deductions-panel > summary {
+.deductions-panel > [data-slot="collapsible-trigger"] {
   min-height: 48px;
   padding-block: 12px;
   cursor: pointer;
@@ -546,7 +515,7 @@
   font-size: 14px;
   font-weight: 400;
 }
-.deductions-panel > summary span {
+.deductions-panel small {
   margin-left: 12px;
   color: var(--muted-foreground);
   font-weight: 400;
@@ -745,11 +714,6 @@
 .check-cell {
   width: 40px;
 }
-.data-table input[type="checkbox"] {
-  accent-color: var(--primary-action);
-  width: 16px;
-  height: 16px;
-}
 .campaign-copy {
   gap: 4px;
 }
@@ -843,7 +807,6 @@
   gap: 0;
   padding: 0;
   margin: 0;
-  list-style: none;
 }
 .funnel-stage-list > li + li {
   border-top: 1px solid var(--border);
@@ -1017,7 +980,7 @@
   .chart-axis-values {
     min-width: 52px;
   }
-  .deductions-panel > summary span {
+  .deductions-panel small {
     display: block;
     margin: 8px 0 0 16px;
   }
@@ -1247,13 +1210,11 @@
     width: 100%;
     justify-content: space-between;
   }
-  .report-toolbar .popover-root {
+  .report-toolbar .date-range-button {
     align-self: start;
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
-  }
-  .report-toolbar .date-range-button {
     max-width: 100%;
     gap: 5px;
     text-align: left;
@@ -1275,11 +1236,15 @@
   .report-toolbar .table-search {
     margin-top: 0;
   }
-  .report-source-filters > summary {
+  .report-source-filters > [data-slot="collapsible-trigger"] {
     position: static;
     margin-left: auto;
   }
-  .report-source-filters > :is(summary, .report-source-grid) {
+  .report-source-filters
+    > :is(
+      [data-slot="collapsible-trigger"],
+      [data-slot="collapsible-content"]
+    ) {
     pointer-events: auto;
   }
   .primary-metrics {

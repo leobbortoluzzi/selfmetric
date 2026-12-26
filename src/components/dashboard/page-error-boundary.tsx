@@ -1,3 +1,5 @@
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 import { Component, type ReactNode } from "react"
 
 export class PageErrorBoundary extends Component<
@@ -13,16 +15,16 @@ export class PageErrorBoundary extends Component<
   render() {
     if (!this.state.failed) return this.props.children
     return (
-      <section className="report-notice" role="alert">
-        <p>Não foi possível abrir esta página.</p>
-        <button
+      <Alert variant="destructive" className="inline-error">
+        <AlertDescription>Não foi possível abrir esta página.</AlertDescription>
+        <Button
           type="button"
-          className="button button-secondary"
+          variant="outline"
           onClick={() => window.location.reload()}
         >
           Recarregar página
-        </button>
-      </section>
+        </Button>
+      </Alert>
     )
   }
 }

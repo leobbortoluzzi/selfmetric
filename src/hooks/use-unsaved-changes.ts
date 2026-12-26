@@ -1,9 +1,22 @@
 import { useEffect } from "react"
+import { useConfirmation } from "@/hooks/use-confirmation"
 
-export function confirmPageLeave() {
-  return window.dispatchEvent(
-    new Event("before-page-leave", { cancelable: true })
-  )
+export function useConfirmPageLeave() {
+  const confirm = useConfirmation()
+  return function confirmPageLeave() {
+    const clean = window.dispatchEvent(
+      new Event("before-page-leave", { cancelable: true })
+    )
+    return (
+      clean ||
+      confirm({
+        title: "Descartar alterações?",
+        description:
+          "Se você sair desta tela, as alterações não salvas serão perdidas.",
+        action: "Descartar e sair",
+      })
+    )
+  }
 }
 
 export function useUnsavedChanges(dirty: boolean) {
@@ -14,12 +27,7 @@ export function useUnsavedChanges(dirty: boolean) {
       event.returnValue = ""
     }
     function beforeLeave(event: Event) {
-      if (
-        !window.confirm(
-          "Há alterações não salvas. Sair desta tela e descartar o rascunho?"
-        )
-      )
-        event.preventDefault()
+      event.preventDefault()
     }
     window.addEventListener("beforeunload", beforeUnload)
     window.addEventListener("before-page-leave", beforeLeave)

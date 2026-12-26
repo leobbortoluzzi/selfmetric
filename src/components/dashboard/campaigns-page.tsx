@@ -1,3 +1,4 @@
+import { Label } from "@/components/ui/label"
 import { ReportFilters } from "./report-filters"
 import {
   type CampaignsPageProps,
@@ -5,6 +6,7 @@ import {
   type Level,
 } from "@/lib/dashboard-types"
 import { calculateNetPerformance } from "@/lib/metrics"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import { RefreshCw, Settings2, ExternalLink } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -12,7 +14,12 @@ import { numberFormat, preciseCurrency } from "@/lib/formatters"
 import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { Popover } from "@/components/dashboard/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  PopoverTitle,
+} from "@/components/ui/popover"
 import { campaignColumnOptions } from "@/lib/dashboard-config"
 import { CampaignTable } from "@/components/dashboard/campaign-table"
 
@@ -136,32 +143,30 @@ export function CampaignsPage(props: CampaignsPageProps) {
                 )
               )}
             </ToggleGroup>
-            <Popover
-              label="Configurar colunas da tabela"
-              trigger={<Settings2 size={18} />}
-              triggerClassName="icon-button subtle-icon settings-filter"
-              panelClassName="column-menu"
-            >
-              {() => (
-                <div className="column-menu-content">
-                  <strong>Colunas visíveis</strong>
-                  {campaignColumnOptions.map(([key, label]) => (
-                    <label key={key}>
-                      <input
-                        checked={props.columns[key]}
-                        onChange={(event) =>
-                          props.setColumns({
-                            ...props.columns,
-                            [key]: event.target.checked,
-                          })
-                        }
-                        type="checkbox"
-                      />
-                      {label}
-                    </label>
-                  ))}
-                </div>
-              )}
+            <Popover>
+              <PopoverTrigger
+                aria-label="Configurar colunas da tabela"
+                className="icon-button subtle-icon settings-filter"
+              >
+                <Settings2 size={18} />
+              </PopoverTrigger>
+              <PopoverContent align="end" className="column-menu">
+                <PopoverTitle>Colunas visíveis</PopoverTitle>
+                {campaignColumnOptions.map(([key, label]) => (
+                  <Label key={key}>
+                    <Checkbox
+                      checked={props.columns[key]}
+                      onCheckedChange={(checked) =>
+                        props.setColumns({
+                          ...props.columns,
+                          [key]: checked,
+                        })
+                      }
+                    />
+                    {label}
+                  </Label>
+                ))}
+              </PopoverContent>
             </Popover>
           </div>
         </CardHeader>
@@ -173,9 +178,13 @@ export function CampaignsPage(props: CampaignsPageProps) {
                 ? "item selecionado"
                 : "itens selecionados"}
             </span>
-            <button onClick={() => props.setSelectedIds([])} type="button">
+            <Button
+              variant="ghost"
+              onClick={() => props.setSelectedIds([])}
+              type="button"
+            >
               Limpar seleção
-            </button>
+            </Button>
           </div>
         )}
         <CardContent className="campaigns-panel-content">

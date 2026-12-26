@@ -1,3 +1,4 @@
+import { Slider } from "@/components/ui/slider"
 import {
   useId,
   useLayoutEffect,
@@ -52,6 +53,17 @@ export function PerformanceChart({
   const selected = Math.min(keyboardIndex, last)
   const inspecting = focused || pointerIndex !== null
   const active = Math.min(pointerIndex ?? (focused ? selected : last), last)
+
+  const seriesLabel = series.map((item) => item.label).join(" e ")
+  function describePoint(index: number) {
+    const point = data[index]
+    return [
+      point.label,
+      ...series.map(
+        ({ key, label }) => label + " " + preciseCurrency.format(point[key])
+      ),
+    ].join(", ")
+  }
 
   function inspectPoint(event: PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -134,24 +146,34 @@ export function PerformanceChart({
             </>
           )}
         </svg>
-        <input
-          className="chart-scrubber sr-only"
-          type="range"
-          min={0}
-          max={last}
-          value={selected}
-          aria-label={`${series.map((item) => item.label).join(" e ")} por dia no gráfico`}
-          aria-valuetext={`${data[selected].label}, ${series.map(({ key, label }) => label + " " + preciseCurrency.format(data[selected][key])).join(", ")}`}
-          onChange={(event) => {
-            setPointerIndex(null)
-            setKeyboardIndex(event.target.valueAsNumber)
-          }}
-          onFocus={() => {
-            setPointerIndex(null)
-            setFocused(true)
-          }}
-          onBlur={() => setFocused(false)}
-        />
+        {last > 0 ? (
+          <Slider
+            className="chart-scrubber sr-only"
+            min={0}
+            max={last}
+            value={selected}
+            getAriaLabel={() => `${seriesLabel} por dia no gráfico`}
+            getAriaValueText={(_, index) => describePoint(index)}
+            onValueChange={(value) => {
+              setPointerIndex(null)
+              setKeyboardIndex(typeof value === "number" ? value : value[0])
+            }}
+            onFocus={() => {
+              setPointerIndex(null)
+              setFocused(true)
+            }}
+            onBlur={() => setFocused(false)}
+          />
+        ) : (
+          <span
+            className="chart-scrubber sr-only"
+            role="img"
+            tabIndex={0}
+            aria-label={describePoint(0)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+          />
+        )}
         {(inspecting || !last) && (
           <div
             className="chart-cursor"

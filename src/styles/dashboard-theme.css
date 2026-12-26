@@ -211,50 +211,17 @@ body,
   align-items: center;
   gap: 8px;
 }
-[data-slot="button"],
-.button,
-.dashboard-action,
-.icon-button,
-.row-menu,
-.pagination button {
-  border-radius: var(--radius-pill);
+[data-slot="button"]:where(:not([data-size="plain"])) {
   font-family: var(--font-sans);
-  font-weight: 400;
-}
-[data-slot="button"],
-.button,
-.dashboard-action {
   font-size: 14px;
-  letter-spacing: 0.01em;
-  min-height: 40px;
+  cursor: pointer;
+}
+[data-slot="button"]:where(:not([data-size^="icon"], [data-size="plain"])) {
   padding-inline: 16px;
-  box-shadow: none;
 }
-[data-slot="button"]:disabled,
-.button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.button.button-primary,
-.dashboard-action:not(.dashboard-action-secondary) {
-  background: var(--primary-action);
-  border-color: var(--primary-action);
-  color: var(--primary-foreground);
-}
-.button.button-secondary,
-.dashboard-action-secondary {
-  background: var(--background);
-  border: 1px solid var(--border);
-  color: var(--foreground);
-}
-.button.button-primary:hover,
-.dashboard-action:not(.dashboard-action-secondary):hover {
-  background: var(--brand-blue-hover);
-  border-color: var(--brand-blue-hover);
-}
-.button.button-secondary:hover,
-.dashboard-action-secondary:hover {
-  background: var(--muted);
+[data-slot="button"][data-size="icon"] {
+  width: 44px;
+  padding: 0;
 }
 .icon-button,
 .row-menu {
@@ -264,18 +231,6 @@ body,
   min-height: 40px;
   padding: 0;
   color: var(--foreground);
-}
-[data-slot="input"],
-[data-slot="select-trigger"],
-.login-card input,
-.date-range-form input {
-  border-radius: var(--radius-utility);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  min-height: 44px;
-  color: var(--foreground);
-  background: var(--background);
-  border-color: var(--border);
 }
 [data-slot="badge"] {
   border-radius: var(--radius-pill);
@@ -414,12 +369,13 @@ body,
   color: var(--positive-ink);
 }
 .sale-status.pending {
-  background: var(--warning-surface);
+  background: var(--surface);
   color: var(--warning-ink);
+  border: 1px dashed var(--muted-foreground);
 }
 .sale-status.reversed {
-  background: var(--negative-surface);
-  color: var(--negative-ink);
+  background: var(--destructive);
+  color: var(--destructive-foreground);
 }
 .gateway-badge i {
   color: var(--foreground);
@@ -433,22 +389,7 @@ body,
 .roas-badge {
   font-variant-numeric: tabular-nums;
 }
-.popover-panel {
-  background: var(--popover);
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
-}
-.popover-actions > strong,
-.popover-heading strong {
-  font-weight: 400;
-}
-.popover-actions button {
-  min-height: 40px;
-  font-size: 14px;
-}
-.popover-actions button:hover {
+.profile-menu button:hover {
   background: var(--muted);
   color: var(--foreground);
 }
@@ -508,31 +449,10 @@ body,
   font-size: 14px;
   line-height: 1.6;
 }
-.login-card > label,
-.login-card > label > span {
-  font-size: 14px;
-  font-weight: 400;
-}
-.login-card input {
-  min-height: 44px;
-  padding-inline: 12px;
-}
-.login-card input:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-.login-card > .button {
-  height: 44px;
-}
-.login-error,
 .login-security {
   font-size: 12px;
   color: var(--muted-foreground);
   line-height: 1.5;
-}
-.login-error {
-  background: var(--negative-surface);
-  color: var(--negative-ink);
 }
 .skip-link {
   position: fixed;
@@ -588,16 +508,9 @@ body,
     width: auto;
     max-width: 100%;
   }
-  .heading-actions .dashboard-action {
-    flex: 0 1 auto;
-  }
   .icon-button.sidebar-close,
   .icon-button.mobile-menu {
     display: grid;
-  }
-  .sidebar-scrim {
-    display: block;
-    z-index: 25;
   }
   .toast-message {
     inset: auto 16px 16px;

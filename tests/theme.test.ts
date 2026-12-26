@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest"
+import shell from "../index.html?raw"
+import mark from "../public/selfmetric.svg?raw"
 import styles0 from "../src/styles/foundation.css?raw"
 import styles1 from "../src/styles/dashboard-base.css?raw"
 import styles2 from "../src/styles/controls.css?raw"
@@ -132,6 +134,9 @@ describe.each([":root"])("%s theme contrast", (selector) => {
     for (const series of ["chart-revenue-stroke", "chart-spend-stroke"]) {
       expect(contrast(color(series), color("card"))).toBeGreaterThanOrEqual(3)
     }
+    expect(
+      contrast(color("chart-revenue-stroke"), color("chart-spend-stroke"))
+    ).toBeGreaterThanOrEqual(3)
   })
 
   it("keeps status labels and the highlighted profit readable", () => {
@@ -140,16 +145,25 @@ describe.each([":root"])("%s theme contrast", (selector) => {
         contrast(color(`${tone}-ink`), color(`${tone}-surface`))
       ).toBeGreaterThanOrEqual(4.5)
     }
-    for (const tone of ["key-result-ink", "key-result-muted", "negative-ink"]) {
+    for (const tone of ["key-result-ink", "key-result-muted"]) {
       expect(
         contrast(color(tone), color("key-result-surface"))
       ).toBeGreaterThanOrEqual(4.5)
     }
+    expect(
+      contrast(color("destructive-foreground"), color("destructive"))
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrast(color("warning-ink"), color("surface"))
+    ).toBeGreaterThanOrEqual(4.5)
   })
 
   it("keeps hover actions and active navigation readable", () => {
     expect(
-      contrast(color("primary-foreground"), color("brand-blue-hover"))
+      contrast(color("primary-foreground"), color("primary-hover"))
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrast(color("sidebar-primary-foreground"), color("sidebar-primary"))
     ).toBeGreaterThanOrEqual(4.5)
     expect(
       contrast(color("sidebar-accent-foreground"), color("sidebar-accent"))
@@ -175,12 +189,31 @@ describe.each([":root"])("%s theme contrast", (selector) => {
 describe("semantic theme colors", () => {
   it("resolves semantic roles to the current design palette", () => {
     const color = palette(":root")
-    expect(color("background")).toEqual([246, 248, 252])
+    expect(color("background")).toEqual([248, 248, 248])
     expect(color("card")).toEqual([255, 255, 255])
-    expect(color("primary-action")).toEqual([21, 88, 213])
+    expect(color("primary-action")).toEqual([0, 0, 0])
+    expect(color("sidebar-primary")).toEqual(color("primary-action"))
     expect(color("sidebar-accent-foreground")).toEqual(color("primary-text"))
     expect(color("sidebar-accent")).toEqual(color("selection-surface"))
     expect(color("key-result-surface")).not.toEqual(color("primary-action"))
+  })
+
+  it("keeps the palette, browser chrome and brand mark monochrome", () => {
+    const sources = [themeCss, shell, mark].join("\n")
+    for (const [hex, value] of sources.matchAll(/#([\da-f]{3,8})\b/gi)) {
+      const digits = value.length <= 4 ? 1 : 2
+      const channel = value.slice(0, digits)
+      expect(value.slice(0, 3 * digits), hex).toBe(channel.repeat(3))
+    }
+    for (const [rgb, channels] of sources.matchAll(/\brgba?\(([^)]+)\)/gi)) {
+      const [red, green, blue] = channels.trim().split(/[\s,]+/)
+      expect([green, blue], rgb).toEqual([red, red])
+    }
+    expect(sources).not.toMatch(/\b(?:hsla?|hwb|(?:ok)?l(?:ab|ch)|color)\(/i)
+    expect(shell).toContain(
+      `name="theme-color" content="${declarations(":root")["color-canvas"]}"`
+    )
+    expect(mark).toContain(`fill="${declarations(":root")["color-black"]}"`)
   })
 
   it("uses tokens instead of fixed colors in element rules", () => {

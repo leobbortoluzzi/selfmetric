@@ -1,3 +1,10 @@
+import { Field, FieldLabel } from "@/components/ui/field"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import { useConfirmation } from "@/hooks/use-confirmation"
 import { QueueHealthPanel } from "./queue-health-panel"
 import { useReportQuery } from "@/hooks/use-report-query"
 import {
@@ -10,9 +17,12 @@ import {
 import { ArrowLeft, Copy, Plus, Radio, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { apiRequest, jsonRequest } from "@/lib/api-client"
 import {
-  confirmPageLeave,
+  useConfirmPageLeave,
   useUnsavedChanges,
 } from "@/hooks/use-unsaved-changes"
 import type { Notify } from "@/hooks/use-feedback"
@@ -103,21 +113,26 @@ function JsonTree({
           return (
             <div key={key}>
               {item !== null && typeof item === "object" ? (
-                <details open={path.split(".").length < 3}>
-                  <summary>
+                <Collapsible defaultOpen={path.split(".").length < 3}>
+                  <CollapsibleTrigger>
                     {key} {Array.isArray(item) ? `[${item.length}]` : "{…}"}
-                  </summary>
-                  <JsonTree value={item} path={next} onPick={onPick} />
-                </details>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <JsonTree value={item} path={next} onPick={onPick} />
+                  </CollapsibleContent>
+                </Collapsible>
               ) : (
-                <button
+                <Button
+                  variant="ghost"
+                  size="plain"
+                  className="json-value"
                   type="button"
                   onClick={() => onPick(next)}
                   title={`Mapear ${next}`}
                 >
                   <span>{key}</span>
                   <code>{JSON.stringify(item)}</code>
-                </button>
+                </Button>
               )}
             </div>
           )
@@ -140,6 +155,8 @@ export function WebhooksPage({
   demo: boolean
   onToast: Notify
 }) {
+  const confirm = useConfirmation()
+  const confirmPageLeave = useConfirmPageLeave()
   const [registryRevision, setRegistryRevision] = useState(0)
   const [selected, setSelected] = useState<Connection | null>(null)
   const [creating, setCreating] = useState(false)
@@ -169,6 +186,7 @@ export function WebhooksPage({
   } | null>(null)
   const [listening, setListening] = useState(false)
   const [target, setTarget] = useState<MappingField>("orderId")
+  const [optionalOpen, setOptionalOpen] = useState(false)
   const [override, setOverride] = useState("")
   const snapshot = JSON.stringify({ name, sourceId, authMode, config })
   useUnsavedChanges(
@@ -252,6 +270,7 @@ export function WebhooksPage({
     setCreating(false)
     setTab("configuration")
     setDetailsError("")
+    setOptionalOpen(false)
     setTarget("orderId")
     setOverride("")
     setError("")
@@ -401,7 +420,7 @@ export function WebhooksPage({
       selector = activeFields[field] ?? { path: "" }
     return (
       <div className="wh-field" key={field}>
-        <label htmlFor={`wh-field-${field}`}>{label}</label>
+        <FieldLabel htmlFor={`wh-field-${field}`}>{label}</FieldLabel>
         <Input
           id={`wh-field-${field}`}
           value={
@@ -418,7 +437,7 @@ export function WebhooksPage({
           }
           placeholder="Caminho no JSON"
         />
-        <select
+        <NativeSelect
           aria-label={`Origem de ${label}`}
           value={selector.constant !== undefined ? "constant" : "path"}
           onChange={(e) =>
@@ -438,11 +457,11 @@ export function WebhooksPage({
             )
           }
         >
-          <option value="path">Atributo</option>
-          <option value="constant">Constante</option>
-        </select>
+          <NativeSelectOption value="path">Atributo</NativeSelectOption>
+          <NativeSelectOption value="constant">Constante</NativeSelectOption>
+        </NativeSelect>
         {["amount", "gross"].includes(field) && (
-          <select
+          <NativeSelect
             aria-label={`Unidade de ${label}`}
             value={selector.unit ?? "decimal"}
             onChange={(e) =>
@@ -452,12 +471,16 @@ export function WebhooksPage({
               })
             }
           >
-            <option value="decimal">Decimal (197,00)</option>
-            <option value="minor">Centavos (19700)</option>
-          </select>
+            <NativeSelectOption value="decimal">
+              Decimal (197,00)
+            </NativeSelectOption>
+            <NativeSelectOption value="minor">
+              Centavos (19700)
+            </NativeSelectOption>
+          </NativeSelect>
         )}
         {["purchaseDate", "eventDate"].includes(field) && (
-          <select
+          <NativeSelect
             aria-label={`Formato de ${label}`}
             value={selector.dateFormat ?? "iso"}
             onChange={(e) =>
@@ -467,11 +490,15 @@ export function WebhooksPage({
               })
             }
           >
-            <option value="iso">ISO com fuso</option>
-            <option value="local">Data local</option>
-            <option value="seconds">Unix segundos</option>
-            <option value="milliseconds">Unix milissegundos</option>
-          </select>
+            <NativeSelectOption value="iso">ISO com fuso</NativeSelectOption>
+            <NativeSelectOption value="local">Data local</NativeSelectOption>
+            <NativeSelectOption value="seconds">
+              Unix segundos
+            </NativeSelectOption>
+            <NativeSelectOption value="milliseconds">
+              Unix milissegundos
+            </NativeSelectOption>
+          </NativeSelect>
         )}
       </div>
     )
@@ -506,23 +533,24 @@ export function WebhooksPage({
         </p>
       )}
       {(error || registryError) && (
-        <div role="alert" className="wh-error">
-          {error || registryError}
+        <Alert variant="destructive" className="inline-error">
+          <AlertDescription>{error || registryError}</AlertDescription>
           {registryError && (
             <Button variant="outline" onClick={refreshRegistry}>
               Tentar novamente
             </Button>
           )}
-        </div>
+        </Alert>
       )}
       {!selected && !creating && <QueueHealthPanel demo={demo} />}
       {loading && !selected && <p role="status">Carregando webhooks…</p>}
       {creating && (
         <form className="wh-create" onSubmit={create}>
           <h2>Novo webhook</h2>
-          <label>
-            Nome
+          <Field>
+            <FieldLabel htmlFor="wh-create-name">Nome</FieldLabel>
             <Input
+              id="wh-create-name"
               autoFocus
               required
               maxLength={100}
@@ -530,31 +558,35 @@ export function WebhooksPage({
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex.: Loja principal"
             />
-          </label>
-          <label>
-            Plataforma
-            <select
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="wh-platform">Plataforma</FieldLabel>
+            <NativeSelect
+              id="wh-platform"
               aria-label="Plataforma"
               value={provider}
               onChange={(e) => setProvider(e.target.value as WebhookProvider)}
             >
               {Object.entries(webhookPlatforms).map(([key, value]) => (
-                <option key={key} value={key}>
+                <NativeSelectOption key={key} value={key}>
                   {value}
-                </option>
+                </NativeSelectOption>
               ))}
-            </select>
-          </label>
+            </NativeSelect>
+          </Field>
           {provider === "generic" && (
-            <label>
-              Nome da plataforma
+            <Field>
+              <FieldLabel htmlFor="wh-custom-platform">
+                Nome da plataforma
+              </FieldLabel>
               <Input
+                id="wh-custom-platform"
                 required
                 maxLength={80}
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
               />
-            </label>
+            </Field>
           )}
           <div className="wh-actions">
             <Button disabled={busy} type="submit">
@@ -564,7 +596,9 @@ export function WebhooksPage({
               disabled={busy}
               variant="outline"
               type="button"
-              onClick={() => setCreating(false)}
+              onClick={async () => {
+                if (await confirmPageLeave()) setCreating(false)
+              }}
             >
               Cancelar
             </Button>
@@ -575,40 +609,49 @@ export function WebhooksPage({
         <>
           {connections.length > 0 && (
             <div className="wh-filters">
-              <label>
-                Buscar webhook
+              <Field>
+                <FieldLabel htmlFor="wh-search">Buscar webhook</FieldLabel>
                 <Input
+                  id="wh-search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Nome ou plataforma"
                 />
-              </label>
-              <label>
-                Estado
-                <select
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="wh-status">Estado</FieldLabel>
+                <NativeSelect
+                  id="wh-status"
                   aria-label="Estado"
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
                 >
-                  <option value="all">Todos os estados</option>
+                  <NativeSelectOption value="all">
+                    Todos os estados
+                  </NativeSelectOption>
                   {["draft", "active", "paused"].map((value) => (
-                    <option key={value} value={value}>
+                    <NativeSelectOption key={value} value={value}>
                       {statuses[value]}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-                </select>
-              </label>
+                </NativeSelect>
+              </Field>
             </div>
           )}
           <div className="wh-list">
             {visibleConnections.map((c) => (
               <div className="wh-row" key={c.id}>
-                <button className="wh-open" onClick={() => open(c)}>
+                <Button
+                  variant="ghost"
+                  size="plain"
+                  className="wh-open"
+                  onClick={() => open(c)}
+                >
                   <strong>{c.name}</strong>
                   <span>
                     {c.platform_name} · {statuses[c.status]}
                   </span>
-                </button>
+                </Button>
                 <span className="wh-received">{when(c.last_received_at)}</span>
                 <Button
                   variant="outline"
@@ -654,8 +697,8 @@ export function WebhooksPage({
           <Button
             variant="ghost"
             disabled={busy}
-            onClick={() => {
-              if (confirmPageLeave()) {
+            onClick={async () => {
+              if (await confirmPageLeave()) {
                 setSelected(null)
                 setSaved("")
               }
@@ -665,79 +708,49 @@ export function WebhooksPage({
             Todos os webhooks
           </Button>
           {detailsError && (tab === "mapping" || tab === "events") && (
-            <div className="report-notice" role="alert">
-              <p>{detailsError}</p>
+            <Alert variant="destructive" className="inline-error">
+              <AlertDescription>{detailsError}</AlertDescription>
               <Button
                 variant="outline"
                 onClick={() => setDetailsRevision((value) => value + 1)}
               >
                 Tentar novamente
               </Button>
-            </div>
+            </Alert>
           )}
-          <div
-            className="wh-tabs"
-            role="tablist"
-            aria-label="Configuração do webhook"
+          <Tabs
+            className="integration-tabs wh-tabs"
+            value={tab}
+            onValueChange={(value) => setTab(String(value))}
           >
-            {[
-              ["configuration", "Configuração"],
-              ["mapping", "Mapeamento"],
-              ["events", "Eventos"],
-            ].map(([key, label]) => (
-              <button
-                key={key}
-                role="tab"
-                aria-selected={tab === key}
-                aria-controls={`wh-panel-${key}`}
-                id={`wh-tab-${key}`}
-                onKeyDown={(event) => {
-                  const keys = ["configuration", "mapping", "events"]
-                  const offset =
-                    event.key === "ArrowRight"
-                      ? 1
-                      : event.key === "ArrowLeft"
-                        ? -1
-                        : 0
-                  if (offset || event.key === "Home" || event.key === "End") {
-                    event.preventDefault()
-                    const next =
-                      event.key === "Home"
-                        ? keys[0]
-                        : event.key === "End"
-                          ? keys[2]
-                          : keys[(keys.indexOf(key) + offset + 3) % 3]
-                    setTab(next)
-                    document.getElementById(`wh-tab-${next}`)?.focus()
-                  }
-                }}
-                tabIndex={tab === key ? 0 : -1}
-                onClick={() => setTab(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div
-            role="tabpanel"
-            id={`wh-panel-${tab}`}
-            aria-labelledby={`wh-tab-${tab}`}
-          >
-            {tab === "configuration" && (
+            <TabsList
+              className="integration-tab-list"
+              aria-label="Configuração do webhook"
+              activateOnFocus
+            >
+              <TabsTrigger value="configuration">Configuração</TabsTrigger>
+              <TabsTrigger value="mapping">Mapeamento</TabsTrigger>
+              <TabsTrigger value="events">Eventos</TabsTrigger>
+            </TabsList>
+            <TabsContent value="configuration">
               <div className="wh-config">
                 <section>
                   <h2>Identificação e origem</h2>
-                  <label>
-                    Nome
+                  <Field>
+                    <FieldLabel htmlFor="wh-name">Nome</FieldLabel>
                     <Input
+                      id="wh-name"
                       value={name}
                       maxLength={100}
                       onChange={(e) => setName(e.target.value)}
                     />
-                  </label>
-                  <label>
-                    Conta ou loja de origem
-                    <select
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="wh-source">
+                      Conta ou loja de origem
+                    </FieldLabel>
+                    <NativeSelect
+                      id="wh-source"
                       disabled={!!selected.active_version}
                       value={sourceId}
                       onChange={(e) => setSourceId(e.target.value)}
@@ -749,42 +762,50 @@ export function WebhooksPage({
                             o.platform_name === selected.platform_name
                         )
                         .map((o) => (
-                          <option key={o.id} value={o.id}>
+                          <NativeSelectOption key={o.id} value={o.id}>
                             {o.name}
-                          </option>
+                          </NativeSelectOption>
                         ))}
-                    </select>
-                  </label>
+                    </NativeSelect>
+                  </Field>
                   <p>
                     Use a mesma origem em conexões da mesma conta para
                     reconhecer um pedido recebido mais de uma vez. Contas
                     diferentes precisam de origens diferentes.
                   </p>
-                  <label>
-                    Autenticação
-                    <select
+                  <Field>
+                    <FieldLabel htmlFor="wh-authentication">
+                      Autenticação
+                    </FieldLabel>
+                    <NativeSelect
+                      id="wh-authentication"
                       aria-label="Autenticação"
                       value={authMode}
                       onChange={(e) => setAuthMode(e.target.value)}
                     >
-                      <option value="url">URL secreta</option>
+                      <NativeSelectOption value="url">
+                        URL secreta
+                      </NativeSelectOption>
                       {["hotmart", "kiwify", "cakto"].includes(
                         selected.provider
                       ) && (
-                        <option value={selected.provider}>
+                        <NativeSelectOption value={selected.provider}>
                           {selected.provider === "hotmart"
                             ? "HOTTOK (header)"
                             : selected.provider === "cakto"
                               ? "Assinatura Cakto / secret"
                               : "Assinatura Kiwify (query signature)"}
-                        </option>
+                        </NativeSelectOption>
                       )}
-                    </select>
-                  </label>
+                    </NativeSelect>
+                  </Field>
                   {authMode !== "url" && (
-                    <label>
-                      Token / segredo
+                    <Field>
+                      <FieldLabel htmlFor="wh-secret">
+                        Token / segredo
+                      </FieldLabel>
                       <Input
+                        id="wh-secret"
                         type="password"
                         autoComplete="new-password"
                         value={secret}
@@ -795,7 +816,7 @@ export function WebhooksPage({
                             : "Segredo configurado no gateway"
                         }
                       />
-                    </label>
+                    </Field>
                   )}
                 </section>
                 <section>
@@ -855,11 +876,14 @@ export function WebhooksPage({
                     <Button
                       variant="ghost"
                       disabled={busy}
-                      onClick={() => {
+                      onClick={async () => {
                         if (
-                          window.confirm(
-                            `Excluir ${selected.name}? O recebimento será encerrado. As vendas existentes serão preservadas.`
-                          )
+                          await confirm({
+                            title: `Excluir ${selected.name}?`,
+                            description:
+                              "O recebimento de eventos será encerrado. As vendas existentes serão preservadas.",
+                            action: "Excluir webhook",
+                          })
                         )
                           void perform(async () => {
                             await apiRequest(
@@ -879,310 +903,330 @@ export function WebhooksPage({
                   </div>
                 </section>
               </div>
-            )}
-            {tab === "mapping" && (
-              <>
-                <section className="wh-listen">
-                  <div>
-                    <h2>Ouvir um evento</h2>
-                    <p>
-                      Envie um teste pelo gateway. A captura dura 5 minutos,
-                      recebe até 10 amostras e não altera vendas.
+            </TabsContent>
+            <TabsContent value="mapping">
+              <section className="wh-listen">
+                <div>
+                  <h2>Ouvir um evento</h2>
+                  <p>
+                    Envie um teste pelo gateway. A captura dura 5 minutos,
+                    recebe até 10 amostras e não altera vendas.
+                  </p>
+                </div>
+                <Button
+                  disabled={busy}
+                  variant={listening ? "outline" : "default"}
+                  onClick={() =>
+                    void perform(async () => {
+                      if (listening) {
+                        await apiRequest(
+                          `/api/webhook-connections/${selected.id}/listen`,
+                          { method: "DELETE" }
+                        )
+                        setListening(false)
+                      } else {
+                        const session = await apiRequest<{
+                          url: string
+                          expires_at: string
+                        }>(`/api/webhook-connections/${selected.id}/listen`, {
+                          method: "POST",
+                        })
+                        setListener(session)
+                        setListening(true)
+                      }
+                    })
+                  }
+                >
+                  <Radio size={16} />
+                  {listening ? "Parar de ouvir" : "Ouvir evento"}
+                </Button>
+                {listener && (
+                  <div className="wh-test-url">
+                    <Field>
+                      <FieldLabel htmlFor="wh-test-url">
+                        URL temporária de teste
+                      </FieldLabel>
+                      <Input id="wh-test-url" readOnly value={listener.url} />
+                    </Field>
+                    <Button
+                      variant="outline"
+                      disabled={!listening}
+                      onClick={() => void copy(listener.url)}
+                    >
+                      Copiar URL de teste
+                    </Button>
+                    <p role="status">
+                      {listening
+                        ? `Aguardando eventos até ${new Date(listener.expires_at).toLocaleTimeString("pt-BR")}`
+                        : "Escuta encerrada. Inicie novamente para gerar outra URL."}
                     </p>
                   </div>
-                  <Button
-                    disabled={busy}
-                    variant={listening ? "outline" : "default"}
-                    onClick={() =>
-                      void perform(async () => {
-                        if (listening) {
-                          await apiRequest(
-                            `/api/webhook-connections/${selected.id}/listen`,
-                            { method: "DELETE" }
-                          )
-                          setListening(false)
-                        } else {
-                          const session = await apiRequest<{
-                            url: string
-                            expires_at: string
-                          }>(`/api/webhook-connections/${selected.id}/listen`, {
-                            method: "POST",
-                          })
-                          setListener(session)
-                          setListening(true)
-                        }
-                      })
-                    }
-                  >
-                    <Radio size={16} />
-                    {listening ? "Parar de ouvir" : "Ouvir evento"}
-                  </Button>
-                  {listener && (
-                    <div className="wh-test-url">
-                      <label>
-                        URL temporária de teste
-                        <Input readOnly value={listener.url} />
-                      </label>
-                      <Button
-                        variant="outline"
-                        disabled={!listening}
-                        onClick={() => void copy(listener.url)}
-                      >
-                        Copiar URL de teste
-                      </Button>
-                      <p role="status">
-                        {listening
-                          ? `Aguardando eventos até ${new Date(listener.expires_at).toLocaleTimeString("pt-BR")}`
-                          : "Escuta encerrada. Inicie novamente para gerar outra URL."}
+                )}
+              </section>
+              <div className="wh-mapping">
+                <section className="wh-payload">
+                  <h2>Evento recebido</h2>
+                  {samples.length ? (
+                    <>
+                      <Field>
+                        <FieldLabel htmlFor="wh-sample">Amostra</FieldLabel>
+                        <NativeSelect
+                          id="wh-sample"
+                          aria-label="Amostra"
+                          value={sampleId}
+                          onChange={(e) => setSampleId(e.target.value)}
+                        >
+                          {samples.map((s) => (
+                            <NativeSelectOption key={s.id} value={s.id}>
+                              {when(s.received_at)}
+                            </NativeSelectOption>
+                          ))}
+                        </NativeSelect>
+                      </Field>
+                      <p>
+                        Clique em um atributo para preencher o campo
+                        selecionado. Amostras expiram em 24 horas.
                       </p>
-                    </div>
+                      <Field>
+                        <FieldLabel htmlFor="wh-target">
+                          Mapear atributo como
+                        </FieldLabel>
+                        <NativeSelect
+                          id="wh-target"
+                          aria-label="Mapear atributo como"
+                          value={target}
+                          onChange={(e) =>
+                            setTarget(e.target.value as MappingField)
+                          }
+                        >
+                          {Object.entries(mappingFields).map(([key, label]) => (
+                            <NativeSelectOption value={key} key={key}>
+                              {label}
+                            </NativeSelectOption>
+                          ))}
+                        </NativeSelect>
+                      </Field>
+                      {selectedSample && (
+                        <JsonTree
+                          value={selectedSample.payload}
+                          onPick={(path) => {
+                            if (supplementalFields.has(target))
+                              setOptionalOpen(true)
+                            updateField(target, {
+                              ...activeFields[target],
+                              path: mappingPath(path, config.collectionPath),
+                              constant: undefined,
+                            })
+                          }}
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <p className="wh-empty">
+                      Nenhuma amostra. Inicie a escuta e dispare um teste no
+                      gateway.
+                    </p>
                   )}
                 </section>
-                <div className="wh-mapping">
-                  <section className="wh-payload">
-                    <h2>Evento recebido</h2>
-                    {samples.length ? (
-                      <>
-                        <label>
-                          Amostra
-                          <select
-                            aria-label="Amostra"
-                            value={sampleId}
-                            onChange={(e) => setSampleId(e.target.value)}
-                          >
-                            {samples.map((s) => (
-                              <option key={s.id} value={s.id}>
-                                {when(s.received_at)}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <p>
-                          Clique em um atributo para preencher o campo
-                          selecionado. Amostras expiram em 24 horas.
-                        </p>
-                        <label>
-                          Mapear atributo como
-                          <select
-                            aria-label="Mapear atributo como"
-                            value={target}
-                            onChange={(e) =>
-                              setTarget(e.target.value as MappingField)
-                            }
-                          >
-                            {Object.entries(mappingFields).map(
-                              ([key, label]) => (
-                                <option value={key} key={key}>
-                                  {label}
-                                </option>
-                              )
-                            )}
-                          </select>
-                        </label>
-                        {selectedSample && (
-                          <JsonTree
-                            value={selectedSample.payload}
-                            onPick={(path) => {
-                              if (supplementalFields.has(target)) {
-                                const details = document.getElementById(
-                                  "wh-optional-fields"
-                                ) as HTMLDetailsElement | null
-                                if (details) details.open = true
-                              }
-                              updateField(target, {
-                                ...activeFields[target],
-                                path: mappingPath(path, config.collectionPath),
-                                constant: undefined,
-                              })
-                            }}
-                          />
-                        )}
-                      </>
-                    ) : (
-                      <p className="wh-empty">
-                        Nenhuma amostra. Inicie a escuta e dispare um teste no
-                        gateway.
-                      </p>
-                    )}
-                  </section>
-                  <section className="wh-fields">
-                    <div className="wh-section-heading">
-                      <h2>Campos do pedido</h2>
-                      <Button
-                        variant="ghost"
-                        disabled={busy}
-                        onClick={() => {
-                          if (
-                            window.confirm(
-                              "Restaurar os campos e regras originais? O rascunho atual será substituído."
-                            )
-                          )
-                            setConfig(defaultWebhookConfig(selected.provider))
-                        }}
-                      >
-                        Restaurar padrão
-                      </Button>
-                    </div>
-                    <label>
-                      Aplicar campos a
-                      <select
-                        aria-label="Aplicar campos a"
-                        value={override}
-                        onChange={(e) => setOverride(e.target.value)}
-                      >
-                        <option value="">Todos os eventos</option>
-                        {config.rules.map((rule) => (
-                          <option key={rule.value} value={rule.value}>
-                            {rule.value}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label>
-                      Lista de pedidos (opcional)
-                      <Input
-                        value={config.collectionPath}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            collectionPath: e.target.value,
+                <section className="wh-fields">
+                  <div className="wh-section-heading">
+                    <h2>Campos do pedido</h2>
+                    <Button
+                      variant="ghost"
+                      disabled={busy}
+                      onClick={async () => {
+                        if (
+                          await confirm({
+                            title: "Restaurar os campos e regras originais?",
+                            description:
+                              "O rascunho atual será substituído pelos valores padrão.",
+                            action: "Restaurar",
                           })
-                        }
-                        placeholder="Ex.: data (Cakto V2)"
-                      />
-                    </label>
-                    <label>
+                        )
+                          setConfig(defaultWebhookConfig(selected.provider))
+                      }}
+                    >
+                      Restaurar padrão
+                    </Button>
+                  </div>
+                  <Field>
+                    <FieldLabel htmlFor="wh-override">
+                      Aplicar campos a
+                    </FieldLabel>
+                    <NativeSelect
+                      id="wh-override"
+                      aria-label="Aplicar campos a"
+                      value={override}
+                      onChange={(e) => setOverride(e.target.value)}
+                    >
+                      <NativeSelectOption value="">
+                        Todos os eventos
+                      </NativeSelectOption>
+                      {config.rules.map((rule) => (
+                        <NativeSelectOption key={rule.value} value={rule.value}>
+                          {rule.value}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="wh-collection">
+                      Lista de pedidos (opcional)
+                    </FieldLabel>
+                    <Input
+                      id="wh-collection"
+                      value={config.collectionPath}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          collectionPath: e.target.value,
+                        })
+                      }
+                      placeholder="Ex.: data (Cakto V2)"
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="wh-timezone">
                       Fuso de datas locais
-                      <Input
-                        value={config.timezone}
-                        onChange={(e) =>
-                          setConfig({ ...config, timezone: e.target.value })
-                        }
-                        placeholder="America/Sao_Paulo"
-                      />
-                    </label>
-                    <div className="wh-field-list">
-                      {Object.entries(mappingFields)
-                        .filter(([key]) => !supplementalFields.has(key))
-                        .map(renderMappingField)}
-                      <details
-                        id="wh-optional-fields"
-                        className="wh-optional-fields"
-                      >
-                        <summary>
-                          Pagamento, comprador e atribuição (opcional)
-                        </summary>
+                    </FieldLabel>
+                    <Input
+                      id="wh-timezone"
+                      value={config.timezone}
+                      onChange={(e) =>
+                        setConfig({ ...config, timezone: e.target.value })
+                      }
+                      placeholder="America/Sao_Paulo"
+                    />
+                  </Field>
+                  <div className="wh-field-list">
+                    {Object.entries(mappingFields)
+                      .filter(([key]) => !supplementalFields.has(key))
+                      .map(renderMappingField)}
+                    <Collapsible
+                      id="wh-optional-fields"
+                      open={optionalOpen}
+                      onOpenChange={setOptionalOpen}
+                      className="wh-optional-fields"
+                    >
+                      <CollapsibleTrigger>
+                        Pagamento, comprador e atribuição (opcional)
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
                         {Object.entries(mappingFields)
                           .filter(([key]) => supplementalFields.has(key))
                           .map(renderMappingField)}
-                      </details>
-                    </div>
-                  </section>
-                </div>
-                <section className="wh-rules">
-                  <h2>Regras de eventos</h2>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  </div>
+                </section>
+              </div>
+              <section className="wh-rules">
+                <h2>Regras de eventos</h2>
+                <p>
+                  Declare cada evento recebido e seu efeito. Solicitações de
+                  reembolso e cancelamentos de assinatura devem ser ignorados.
+                  Reembolsos parciais não são processados.
+                </p>
+                {config.rules.map((rule, index) => (
+                  <div className="wh-rule" key={index}>
+                    <Input
+                      aria-label={`Evento ${index + 1}`}
+                      value={rule.value}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          rules: config.rules.map((r, i) =>
+                            i === index ? { ...r, value: e.target.value } : r
+                          ),
+                        })
+                      }
+                      placeholder="Evento original, ex.: order_approved"
+                    />
+                    <NativeSelect
+                      aria-label={`Ação do evento ${index + 1}`}
+                      value={rule.action}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          rules: config.rules.map((r, i) =>
+                            i === index
+                              ? {
+                                  ...r,
+                                  action: e.target.value as EventAction,
+                                }
+                              : r
+                          ),
+                        })
+                      }
+                    >
+                      {Object.entries(actions).map(([key, label]) => (
+                        <NativeSelectOption key={key} value={key}>
+                          {label}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                    <Button
+                      variant="ghost"
+                      aria-label={`Remover regra ${index + 1}`}
+                      onClick={() => {
+                        setOverride("")
+                        setConfig({
+                          ...config,
+                          rules: config.rules.filter((_, i) => i !== index),
+                        })
+                      }}
+                    >
+                      <Trash2 size={14} />
+                    </Button>
+                  </div>
+                ))}
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    setConfig({
+                      ...config,
+                      rules: [
+                        ...config.rules,
+                        { value: "", action: "unsupported" },
+                      ],
+                    })
+                  }
+                >
+                  <Plus size={14} />
+                  Adicionar regra
+                </Button>
+              </section>
+              <section className="wh-preview">
+                <h2>Prévia do pedido</h2>
+                {!selectedSample ? (
                   <p>
-                    Declare cada evento recebido e seu efeito. Solicitações de
-                    reembolso e cancelamentos de assinatura devem ser ignorados.
-                    Reembolsos parciais não são processados.
+                    Capture uma amostra para conferir valores, datas e regras
+                    antes de ativar.
                   </p>
-                  {config.rules.map((rule, index) => (
-                    <div className="wh-rule" key={index}>
-                      <Input
-                        aria-label={`Evento ${index + 1}`}
-                        value={rule.value}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            rules: config.rules.map((r, i) =>
-                              i === index ? { ...r, value: e.target.value } : r
-                            ),
-                          })
-                        }
-                        placeholder="Evento original, ex.: order_approved"
-                      />
-                      <select
-                        aria-label={`Ação do evento ${index + 1}`}
-                        value={rule.action}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            rules: config.rules.map((r, i) =>
-                              i === index
-                                ? {
-                                    ...r,
-                                    action: e.target.value as EventAction,
-                                  }
-                                : r
-                            ),
-                          })
-                        }
-                      >
-                        {Object.entries(actions).map(([key, label]) => (
-                          <option key={key} value={key}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
-                      <Button
-                        variant="ghost"
-                        aria-label={`Remover regra ${index + 1}`}
-                        onClick={() => {
-                          setOverride("")
-                          setConfig({
-                            ...config,
-                            rules: config.rules.filter((_, i) => i !== index),
-                          })
-                        }}
-                      >
-                        <Trash2 size={14} />
-                      </Button>
+                ) : (
+                  preview.map((item, index) => (
+                    <div key={index}>
+                      <strong>
+                        {item.event || "Evento sem identificação"} ·{" "}
+                        {actions[item.action]}
+                      </strong>
+                      {item.errors.length ? (
+                        <Alert variant="destructive">
+                          <AlertDescription>
+                            {item.errors.join(" ")}
+                          </AlertDescription>
+                        </Alert>
+                      ) : "body" in item && item.body ? (
+                        <pre>{JSON.stringify(item.body, null, 2)}</pre>
+                      ) : (
+                        <p>Este evento não altera vendas.</p>
+                      )}
                     </div>
-                  ))}
-                  <Button
-                    variant="outline"
-                    onClick={() =>
-                      setConfig({
-                        ...config,
-                        rules: [
-                          ...config.rules,
-                          { value: "", action: "unsupported" },
-                        ],
-                      })
-                    }
-                  >
-                    <Plus size={14} />
-                    Adicionar regra
-                  </Button>
-                </section>
-                <section className="wh-preview">
-                  <h2>Prévia do pedido</h2>
-                  {!selectedSample ? (
-                    <p>
-                      Capture uma amostra para conferir valores, datas e regras
-                      antes de ativar.
-                    </p>
-                  ) : (
-                    preview.map((item, index) => (
-                      <div key={index}>
-                        <strong>
-                          {item.event || "Evento sem identificação"} ·{" "}
-                          {actions[item.action]}
-                        </strong>
-                        {item.errors.length ? (
-                          <p role="alert">{item.errors.join(" ")}</p>
-                        ) : "body" in item && item.body ? (
-                          <pre>{JSON.stringify(item.body, null, 2)}</pre>
-                        ) : (
-                          <p>Este evento não altera vendas.</p>
-                        )}
-                      </div>
-                    ))
-                  )}
-                </section>
-              </>
-            )}
-            {tab === "events" && (
+                  ))
+                )}
+              </section>
+            </TabsContent>
+            <TabsContent value="events">
               <section className="wh-events">
                 <div className="wh-section-heading">
                   <h2>Eventos de produção</h2>
@@ -1239,8 +1283,8 @@ export function WebhooksPage({
                   </div>
                 ))}
               </section>
-            )}
-          </div>
+            </TabsContent>
+          </Tabs>
           {tab !== "events" && (
             <div className="wh-save">
               <span>

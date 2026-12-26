@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import { Suspense, lazy } from "react"
 import { PageErrorBoundary } from "./page-error-boundary"
 import { demoFunnelMetrics } from "@/lib/demo-reports"
@@ -206,13 +207,9 @@ export function DashboardContent({
       {productsError && ["overview", "campaigns", "sales"].includes(page) && (
         <div className="report-notice" role="status">
           <p>{productsError} O filtro de produtos está indisponível.</p>
-          <button
-            className="button button-secondary"
-            type="button"
-            onClick={retryData}
-          >
+          <Button variant="outline" type="button" onClick={retryData}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
       {authState === "authenticated" &&

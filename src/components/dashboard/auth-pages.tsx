@@ -1,3 +1,7 @@
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Input } from "@/components/ui/input"
+import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Button } from "@/components/ui/button"
 import { apiRequest } from "@/lib/api-client"
 import { useRef, useState, type FormEvent } from "react"
 import { ArrowRight, BadgeCheck } from "lucide-react"
@@ -74,13 +78,13 @@ export function SetupPage({
             arquivo <code>.dev.vars</code> no ambiente local). Depois,
             recarregue a página para criar a conta administrativa.
           </p>
-          <button
-            className="button button-secondary"
+          <Button
+            variant="outline"
             type="button"
             onClick={() => window.location.reload()}
           >
             Verificar configuração
-          </button>
+          </Button>
         </section>
       </main>
     )
@@ -98,12 +102,12 @@ export function SetupPage({
           Use a chave da instalação para criar a senha de administrador do
           painel.
         </p>
-        <label>
-          <span id="setup-key-label">Chave de instalação</span>
-          <input
+        <Field>
+          <FieldLabel htmlFor="setup-key">Chave de instalação</FieldLabel>
+          <Input
+            id="setup-key"
             type="password"
             name="setupKey"
-            aria-labelledby="setup-key-label"
             aria-describedby="setup-key-hint"
             autoComplete="off"
             minLength={64}
@@ -114,14 +118,14 @@ export function SetupPage({
             }}
             required
           />
-          <span className="login-field-hint" id="setup-key-hint">
+          <FieldDescription className="login-field-hint" id="setup-key-hint">
             Use os 64 caracteres do segredo configurado na instalação.
-          </span>
-        </label>
-        <label>
-          <span id="setup-password-label">Senha</span>
-          <input
-            aria-labelledby="setup-password-label"
+          </FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="setup-password">Senha</FieldLabel>
+          <Input
+            id="setup-password"
             aria-describedby="setup-password-hint"
             type="password"
             name="password"
@@ -132,13 +136,17 @@ export function SetupPage({
             onChange={(event) => setPassword(event.target.value)}
             required
           />
-          <span className="login-field-hint" id="setup-password-hint">
+          <FieldDescription
+            className="login-field-hint"
+            id="setup-password-hint"
+          >
             Use pelo menos 12 caracteres.
-          </span>
-        </label>
-        <label>
-          Confirmar senha
-          <input
+          </FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="confirm-password">Confirmar senha</FieldLabel>
+          <Input
+            id="confirm-password"
             type="password"
             name="confirmPassword"
             ref={confirmation}
@@ -151,16 +159,16 @@ export function SetupPage({
             onChange={(event) => setConfirmPassword(event.target.value)}
             required
           />
-        </label>
+        </Field>
         {error && (
-          <div id="auth-error" className="login-error" role="alert">
-            {error}
-          </div>
+          <Alert id="auth-error" variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
         )}
-        <button className="button button-primary" disabled={submitting}>
+        <Button type="submit" disabled={submitting}>
           {submitting ? "Criando acesso…" : "Criar conta e continuar"}
           <ArrowRight size={15} />
-        </button>
+        </Button>
         <span className="login-security">
           <BadgeCheck size={13} /> Acesso exclusivo do administrador
         </span>
@@ -222,26 +230,29 @@ export function LoginPage({
             Sua sessão expirou. Entre novamente para continuar.
           </p>
         )}
-        <label>
-          Senha do painel
-          <input
+        <Field>
+          <FieldLabel htmlFor="password">Senha do painel</FieldLabel>
+          <Input
+            id="password"
             type="password"
             name="password"
             autoComplete="current-password"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? "auth-error" : undefined}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
           />
-        </label>
+        </Field>
         {error && (
-          <div id="auth-error" className="login-error" role="alert">
-            {error}
-          </div>
+          <Alert id="auth-error" variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
         )}
-        <button className="button button-primary" disabled={submitting}>
+        <Button type="submit" disabled={submitting}>
           {submitting ? "Verificando…" : "Entrar"}
           <ArrowRight size={15} />
-        </button>
+        </Button>
         <span className="login-security">
           <BadgeCheck size={13} /> Acesso protegido por sessão privada
         </span>

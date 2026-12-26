@@ -2,28 +2,26 @@
 
 :root {
   --color-paper: #ffffff;
-  --color-canvas: #f6f8fc;
-  --color-fog: #f0f4fb;
-  --color-mist: #e8effa;
-  --color-rule: #dbe4f0;
-  --color-outline: #b9c8dc;
-  --color-steel: #4f5d73;
-  --color-graphite: #293a55;
-  --color-ink: #141e31;
-  --brand-blue: #1558d5;
-  --brand-blue-hover: #1046ad;
-  --brand-blue-ink: #1546a8;
-  --brand-blue-tint: #deebff;
-  --key-result-surface: #eaf2ff;
-  --key-result-ink: #142f65;
-  --key-result-muted: #3b5280;
-  --positive-ink: #16613d;
-  --positive-surface: #e8f5ed;
-  --warning-ink: #79500b;
-  --warning-surface: #fcf3df;
-  --negative-ink: #962626;
-  --negative-surface: #fceded;
+  --color-canvas: #f8f8f8;
+  --color-fog: #f4f4f4;
+  --color-mist: #ededed;
+  --color-rule: #e0e0e0;
+  --color-outline: #c2c2c2;
+  --color-steel: #595959;
+  --color-graphite: #333333;
+  --color-ink: #171717;
+  --color-black: #000000;
+  --key-result-surface: var(--color-ink);
+  --key-result-ink: var(--color-paper);
+  --key-result-muted: var(--color-rule);
+  --positive-ink: var(--color-ink);
+  --positive-surface: var(--color-fog);
+  --warning-ink: var(--color-graphite);
+  --warning-surface: var(--color-mist);
+  --negative-ink: var(--color-black);
+  --negative-surface: var(--color-rule);
   color-scheme: light;
+  accent-color: var(--primary-action);
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-sans);
@@ -33,10 +31,11 @@
   --font-serif: Georgia, Cambria, serif;
   --font-heading: var(--font-sans);
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --primary-action: var(--brand-blue);
-  --primary-text: var(--brand-blue-ink);
+  --primary-action: var(--color-black);
+  --primary-hover: var(--color-graphite);
+  --primary-text: var(--color-black);
   --primary: var(--primary-action);
-  --primary-focus: var(--brand-blue);
+  --primary-focus: var(--color-black);
   --ink: var(--color-ink);
   --muted: var(--color-fog);
   --line: var(--color-rule);
@@ -58,14 +57,14 @@
   --muted-foreground: var(--color-steel);
   --accent: var(--color-mist);
   --accent-foreground: var(--primary-text);
-  --selection-surface: var(--brand-blue-tint);
+  --selection-surface: var(--color-mist);
   --destructive: var(--negative-ink);
   --border: var(--color-rule);
   --input: var(--color-outline);
   --ring: var(--primary-focus);
-  --chart-1: #2869d6;
-  --chart-2: #a25821;
-  --chart-3: var(--brand-blue-tint);
+  --chart-1: var(--color-black);
+  --chart-2: #686868;
+  --chart-3: var(--color-graphite);
   --chart-4: var(--color-outline);
   --chart-5: var(--color-mist);
   --radius: 0.625rem;
@@ -110,13 +109,13 @@ body {
   background: var(--canvas);
 }
 :where(
-  button:not([data-slot]):not(.button),
+  button:not([data-slot]),
   input:not([data-slot]),
   select:not([data-slot])
 ) {
   font: inherit;
 }
-:where(button:not([data-slot]):not(.button)) {
+:where(button:not([data-slot])) {
   color: inherit;
 }
 button:focus-visible,

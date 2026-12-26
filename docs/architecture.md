@@ -7,9 +7,23 @@ Após a autenticação ou ao abrir a demonstração local, carrega `DashboardApp
 sob demanda. `DashboardContent` carrega cada página conforme a navegação.
 O painel e as páginas oferecem uma opção de recarga se algum módulo falhar.
 
+Os componentes do shadcn/ui ficam em `src/components/ui/`. O arquivo
+`components.json` configura o estilo `base-nova`, com Base UI e Tailwind CSS.
+As telas importam os controles por `@/components/ui/`. Os filtros de relatório
+usam `Select` e os formulários de Webhooks usam `NativeSelect` para preservar
+o seletor do sistema em dispositivos móveis. Os menus de período, colunas,
+atividade e conta usam `Popover` para posicionamento e controle de foco.
+
+Em telas de até 833 px, o menu lateral usa `Sheet`. As seções expansíveis usam
+`Collapsible` e o gráfico usa `Slider` para navegar pelos dias com o teclado.
+`AlertDialog` reúne as confirmações de descarte, remoção e restauração.
+Ao recarregar ou fechar a aba, o navegador controla o aviso de alterações
+não salvas.
+
 `ReportFilters` mantém os mesmos controles de período, conta, produto e
-gateway nos relatórios. O Framer Motion anima o menu, os avisos e as barras
-do funil. A visão geral carrega o GSAP para revelar as séries do gráfico.
+gateway nos relatórios. O Framer Motion anima o indicador da página ativa,
+os avisos e as barras do funil. A visão geral carrega o GSAP para revelar
+as séries do gráfico.
 Os dois respeitam a preferência de movimento reduzido do sistema.
 
 `src/hooks/use-dashboard-controller.ts` coordena seleção e navegação. A URL
@@ -85,18 +99,22 @@ Durable Object para criptografar as credenciais.
 ## Estilos e validação
 
 `src/index.css` registra as dependências e a ordem da cascata. `foundation.css`
-concentra os tokens e `theme.css` os mapeia para o Tailwind. O painel usa fundo
-azul-gelo, superfícies brancas e azul para ações, foco e seleção. O lucro estimado
-recebe uma superfície azul clara, distinta dos botões. Verde, âmbar e vermelho
-continuam indicando sucesso, atenção e erro, junto aos rótulos de estado.
+concentra os tokens e `theme.css` os mapeia para o Tailwind. A paleta usa
+preto, branco e cinzas neutros. As ações principais, a página atual e o
+período selecionado têm fundo preto e texto branco. O cartão de resultado
+usa fundo grafite e identifica lucro ou prejuízo no rótulo. Ícones, contornos
+e texto diferenciam os estados dos pedidos e os avisos de operação.
+
 O app serve as fontes variáveis Geist para a interface e Geist Mono para código
 localmente, sem consultar um serviço de fontes no navegador
 ([licença OFL](../public/licenses/geist.txt)). `design-system.css` define o
-acabamento compartilhado, e `reports.css` organiza filtros, indicadores e
-gráficos. Receita usa traço azul contínuo; investimento usa traço violeta
-tracejado; as séries são consultadas uma por vez, também em tabela.
-O teste de contraste verifica as cores resolvidas e inclui os estilos finais
-de `design-system.css`, `webhooks.css` e `operations.css`.
+acabamento compartilhado e `reports.css` organiza filtros, indicadores e
+gráficos. A linha preta contínua representa a receita e a cinza tracejada,
+o investimento. É possível comparar ambas na mesma escala, isolar uma série
+ou consultar os valores diários em tabela.
+
+`tests/theme.test.ts` verifica a neutralidade das cores do tema, do ícone e
+da barra do navegador, além do contraste dos textos, controles e séries.
 
 Execute `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` após
 alterar os limites entre módulos. Os testes cobrem fórmulas, filtros, ingestão,

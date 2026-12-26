@@ -11,15 +11,25 @@ import { SaleDetails } from "@/components/dashboard/sale-details"
 import { useDashboardController } from "@/hooks/use-dashboard-controller"
 import { DashboardContent } from "./dashboard-content"
 import { DashboardTopbar } from "./dashboard-topbar"
+import { ConfirmationProvider } from "./confirmation-provider"
+import { Button } from "@/components/ui/button"
+import { Sheet } from "@/components/ui/sheet"
 import { DashboardSidebar } from "./dashboard-sidebar"
 
-export default function DashboardApp({
-  authState,
-  onLogOut,
-}: {
+type DashboardProps = {
   authState: "authenticated" | "demo"
   onLogOut: () => void
-}) {
+}
+
+export default function DashboardApp(props: DashboardProps) {
+  return (
+    <ConfirmationProvider>
+      <DashboardWorkspace {...props} />
+    </ConfirmationProvider>
+  )
+}
+
+function DashboardWorkspace({ authState, onLogOut }: DashboardProps) {
   const controller = useDashboardController(authState, onLogOut)
   const {
     mobileNavOpen,
@@ -40,32 +50,18 @@ export default function DashboardApp({
     >
       <LazyMotion features={domAnimation} strict>
         <div className="app-shell">
-          <a
-            className="skip-link"
-            href="#main-content"
-            inert={mobileNavOpen || undefined}
-          >
-            Ir para o conteúdo
-          </a>
-          <DashboardSidebar {...controller} />
+          <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+            <a className="skip-link" href="#main-content">
+              Ir para o conteúdo
+            </a>
+            <DashboardSidebar {...controller} />
 
-          {mobileNavOpen && (
-            <m.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="sidebar-scrim"
-              tabIndex={-1}
-              aria-hidden="true"
-              onClick={() => setMobileNavOpen(false)}
-            />
-          )}
+            <div className="main-column">
+              <DashboardTopbar {...controller} />
 
-          <div className="main-column" inert={mobileNavOpen || undefined}>
-            <DashboardTopbar {...controller} />
-
-            <DashboardContent {...controller} />
-          </div>
-
+              <DashboardContent {...controller} />
+            </div>
+          </Sheet>
           <AnimatePresence>
             {toast && (
               <m.div
@@ -86,9 +82,14 @@ export default function DashboardApp({
                   )}
                 </span>
                 {toast}
-                <button aria-label="Fechar aviso" onClick={() => setToast("")}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Fechar aviso"
+                  onClick={() => setToast("")}
+                >
                   <X size={15} />
-                </button>
+                </Button>
               </m.div>
             )}
           </AnimatePresence>

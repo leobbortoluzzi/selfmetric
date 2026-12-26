@@ -6,7 +6,7 @@ O Selfmetric cruza o investimento do Meta Ads com as vendas confirmadas pelos se
 
 [Instalar na Cloudflare](#instale-na-sua-cloudflare) · [Experimentar com dados fictícios](#experimentar-localmente) · [Conectar as integrações](#conecte-anúncios-e-vendas)
 
-![Visão geral do Selfmetric com o investimento e a receita líquida por dia em uma demonstração de 14 dias](docs/screenshots/overview.png)
+![Visão geral do Selfmetric com 14 dias de dados fictícios. A linha contínua mostra a receita líquida e a tracejada mostra o investimento.](docs/screenshots/overview-monochrome.png)
 
 ## Do investimento ao resultado
 

@@ -88,4 +88,16 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   )
 }
 
-export { Table, TableHeader, TableBody, TableHead, TableRow, TableCell }
+function TableCaption(props: React.ComponentProps<"caption">) {
+  return <caption data-slot="table-caption" {...props} />
+}
+
+export {
+  Table,
+  TableCaption,
+  TableHeader,
+  TableBody,
+  TableHead,
+  TableRow,
+  TableCell,
+}

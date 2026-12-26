@@ -1,3 +1,5 @@
+import { SheetTrigger } from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
 import { pageContext } from "@/lib/navigation"
 import {
   Menu,
@@ -7,7 +9,12 @@ import {
   CircleHelp,
   LogOut,
 } from "lucide-react"
-import { Popover } from "@/components/dashboard/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  PopoverTitle,
+} from "@/components/ui/popover"
 import { syncStatusLabel, formatActivityDate } from "@/lib/formatters"
 
 import type { DashboardController } from "@/hooks/use-dashboard-controller"
@@ -15,8 +22,6 @@ import type { DashboardController } from "@/hooks/use-dashboard-controller"
 export function DashboardTopbar({
   page,
   setHelpOpen,
-  setMobileNavOpen,
-  mobileNavOpen,
   dashboardLoading,
   dashboardError,
   accountsError,
@@ -29,8 +34,6 @@ export function DashboardTopbar({
   DashboardController,
   | "page"
   | "setHelpOpen"
-  | "setMobileNavOpen"
-  | "mobileNavOpen"
   | "authState"
   | "recentActivity"
   | "dashboardLoading"
@@ -46,16 +49,19 @@ export function DashboardTopbar({
   return (
     <header className="topbar">
       <div className="topbar-start">
-        <button
-          className="icon-button mobile-menu"
-          id="mobile-menu-trigger"
+        <SheetTrigger
           aria-label="Abrir menu"
-          aria-controls="dashboard-sidebar"
-          aria-expanded={mobileNavOpen}
-          onClick={() => setMobileNavOpen(true)}
+          id="mobile-menu-trigger"
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="icon-button mobile-menu"
+            />
+          }
         >
           <Menu size={19} />
-        </button>
+        </SheetTrigger>
         <span className="topbar-context">
           {context.section} <ChevronRight size={14} aria-hidden="true" />{" "}
           <strong>{context.title}</strong>
@@ -96,7 +102,9 @@ export function DashboardTopbar({
           </div>
         )}
         {authState === "authenticated" && (
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             className="icon-button refresh-ads-button"
             disabled={syncing}
@@ -110,60 +118,53 @@ export function DashboardTopbar({
               className={syncing ? "spin" : ""}
               aria-hidden="true"
             />
-          </button>
+          </Button>
         )}
         {authState === "authenticated" && (
-          <Popover
-            label="Atividade recente"
-            trigger={
-              <>
-                <Bell size={18} />
-                {recentActivity.some((run) =>
-                  ["queued", "running", "partial", "failed"].includes(
-                    run.status
-                  )
-                ) && <i />}
-              </>
-            }
-            triggerClassName="icon-button notification-button"
-            panelClassName="activity-menu"
-          >
-            {() => (
-              <div className="activity-feed">
-                <div className="popover-heading">
-                  <strong>Atividade recente</strong>
-                  <span>{recentActivity.length}</span>
-                </div>
-                {recentActivity.length ? (
-                  recentActivity.map((run) => (
-                    <article className="activity-item" key={run.id}>
-                      <span className={`activity-state ${run.status}`} />
-                      <div>
-                        <strong>Atualização de anúncios</strong>
-                        <span>{syncStatusLabel(run.status)}</span>
-                        <small>
-                          {formatActivityDate(
-                            run.completed_at ?? run.created_at
-                          )}
-                        </small>
-                        {run.error_message && (
-                          <small className="activity-error">
-                            {run.error_message}
-                          </small>
-                        )}
-                      </div>
-                    </article>
-                  ))
-                ) : (
-                  <p className="popover-empty">
-                    Nenhuma sincronização registrada neste workspace.
-                  </p>
-                )}
+          <Popover>
+            <PopoverTrigger
+              aria-label="Atividade recente"
+              className="icon-button notification-button"
+            >
+              <Bell size={18} />
+              {recentActivity.some((run) =>
+                ["queued", "running", "partial", "failed"].includes(run.status)
+              ) && <i />}
+            </PopoverTrigger>
+            <PopoverContent align="end" className="activity-menu">
+              <div className="popover-heading">
+                <PopoverTitle>Atividade recente</PopoverTitle>
+                <span>{recentActivity.length}</span>
               </div>
-            )}
+              {recentActivity.length ? (
+                recentActivity.map((run) => (
+                  <article className="activity-item" key={run.id}>
+                    <span className={`activity-state ${run.status}`} />
+                    <div>
+                      <strong>Atualização de anúncios</strong>
+                      <span>{syncStatusLabel(run.status)}</span>
+                      <small>
+                        {formatActivityDate(run.completed_at ?? run.created_at)}
+                      </small>
+                      {run.error_message && (
+                        <small className="activity-error">
+                          {run.error_message}
+                        </small>
+                      )}
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <p className="popover-empty">
+                  Nenhuma sincronização registrada neste workspace.
+                </p>
+              )}
+            </PopoverContent>
           </Popover>
         )}
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           className="icon-button"
           type="button"
           title="Guia de configuração"
@@ -172,7 +173,7 @@ export function DashboardTopbar({
           onClick={() => setHelpOpen(true)}
         >
           <CircleHelp size={19} aria-hidden="true" />
-        </button>
+        </Button>
       </div>
     </header>
   )

@@ -1,4 +1,9 @@
-import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import { Search, SlidersHorizontal, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useGatewayOptions } from "@/hooks/use-gateway-options"
@@ -84,32 +89,29 @@ export function ReportFilters({
             />
           </div>
         )}
-        <details className="report-source-filters">
-          <summary>
+        <Collapsible className="report-source-filters">
+          <CollapsibleTrigger>
             <SlidersHorizontal size={15} aria-hidden="true" />
             Filtros
             {active.length > 0 && <span>{active.length}</span>}
-            <ChevronDown
-              size={14}
-              className="filter-chevron"
-              aria-hidden="true"
-            />
-          </summary>
-          <div className="report-source-grid">
-            {fields.map((field) => (
-              <div className="select-filter" key={field.label}>
-                <span>{field.label}</span>
-                <FilterSelect
-                  ariaLabel={`Filtrar por ${field.label.toLocaleLowerCase("pt-BR")}`}
-                  value={field.value}
-                  onValueChange={field.select}
-                  className="select-filter-control"
-                  options={field.options}
-                />
-              </div>
-            ))}
-          </div>
-        </details>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <div className="report-source-grid">
+              {fields.map((field) => (
+                <div className="select-filter" key={field.label}>
+                  <span>{field.label}</span>
+                  <FilterSelect
+                    ariaLabel={`Filtrar por ${field.label.toLocaleLowerCase("pt-BR")}`}
+                    value={field.value}
+                    onValueChange={field.select}
+                    className="select-filter-control"
+                    options={field.options}
+                  />
+                </div>
+              ))}
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       </div>
       {(active.length > 0 || search?.query) && (
         <div className="applied-filters">
@@ -117,14 +119,17 @@ export function ReportFilters({
             const text =
               options.find((item) => item.value === value)?.label ?? value
             return (
-              <button
+              <Button
+                variant="secondary"
+                size="plain"
+                className="applied-filter"
                 key={label}
                 type="button"
                 aria-label={`Remover filtro de ${label}, ${text}`}
                 onClick={() => select(options[0].value)}
               >
                 <span>{text}</span> <X size={14} aria-hidden="true" />
-              </button>
+              </Button>
             )
           })}
           <Button variant="ghost" onClick={filters.onClearFilters}>

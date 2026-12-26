@@ -84,22 +84,9 @@
   width: 100%;
 }
 
-.tracking-page textarea {
-  width: 100%;
+.tracking-page [data-slot="textarea"] {
   min-height: 100px;
   resize: vertical;
-  border: 1px solid var(--input);
-  background: var(--background);
-  color: var(--foreground);
-  padding: 10px 12px;
-  border-radius: var(--radius-utility);
-  font: inherit;
-  font-size: 14px;
-}
-
-.tracking-page textarea:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 2px;
 }
 
 .tracking-code {
@@ -153,15 +140,7 @@
   font-weight: 400;
 }
 
-.tracking-page input[type="checkbox"] {
-  accent-color: var(--primary-action);
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  margin: 0;
-}
-
-.tracking-page label:has(input[type="checkbox"]) {
+.tracking-page label:has([data-slot="checkbox"]) {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -263,12 +242,6 @@
   white-space: nowrap;
 }
 
-.tracking-field-error {
-  margin: 0;
-  color: var(--destructive-text);
-  font-size: 13px;
-}
-
 .tracking-events:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
@@ -335,10 +308,6 @@
   .tracking-page .heading-actions {
     flex-wrap: wrap;
   }
-
-  .tracking-page .heading-actions .dashboard-action {
-    flex-basis: 160px;
-  }
 }
 
 .tracking-page .delivery-table [data-slot="table-cell"]:first-child {
@@ -349,12 +318,12 @@
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
-.tracking-advanced summary {
+.tracking-advanced [data-slot="collapsible-trigger"] {
   cursor: pointer;
   min-height: 44px;
   font-weight: 400;
 }
-.tracking-advanced summary span {
+.tracking-advanced [data-slot="collapsible-trigger"] span {
   color: var(--muted-foreground);
   margin-left: 8px;
   font-weight: 400;
@@ -478,7 +447,7 @@
   font-size: 12px;
   color: var(--muted-foreground);
 }
-.journey-timeline summary {
+.journey-timeline [data-slot="collapsible-trigger"] {
   cursor: pointer;
   margin-top: 12px;
 }

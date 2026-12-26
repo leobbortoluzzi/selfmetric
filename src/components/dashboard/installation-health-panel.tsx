@@ -1,3 +1,9 @@
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { CircleAlert, CircleCheck, Clock3 } from "lucide-react"
 import { useState } from "react"
 import { useReportQuery } from "@/hooks/use-report-query"
@@ -86,9 +92,11 @@ export function InstallationHealthPanel({ demo }: { demo: boolean }) {
         </p>
       )}
       {query.status === "error" && (
-        <p className="operations-note" role="alert" data-tone="negative">
-          {query.error} Use Atualizar para tentar novamente.
-        </p>
+        <Alert variant="destructive">
+          <AlertDescription>
+            {query.error} Use Atualizar para tentar novamente.
+          </AlertDescription>
+        </Alert>
       )}
       {data && (
         <>
@@ -168,32 +176,36 @@ export function InstallationHealthPanel({ demo }: { demo: boolean }) {
                 )
               })}
             </ul>
-            <details className="operations-retention">
-              <summary>O que a retenção automática remove</summary>
-              <p>
-                {retainedAt
-                  ? `Última limpeza bem-sucedida: ${operationDate.format(new Date(retainedAt))}.`
-                  : "Nenhuma limpeza bem-sucedida registrada."}
-              </p>
-              <dl>
-                {(
-                  Object.keys(retentionPolicies) as (keyof RetentionSummary)[]
-                ).map((key) => (
-                  <div key={key}>
-                    <dt>{retentionPolicies[key]}</dt>
-                    <dd>
-                      {data.retention
-                        ? `${data.retention[key]} nesta limpeza`
-                        : "—"}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p>
-                Pedidos, resumos de atribuição e entregas ainda em processamento
-                são preservados.
-              </p>
-            </details>
+            <Collapsible className="operations-retention">
+              <CollapsibleTrigger>
+                O que a retenção automática remove
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <p>
+                  {retainedAt
+                    ? `Última limpeza bem-sucedida: ${operationDate.format(new Date(retainedAt))}.`
+                    : "Nenhuma limpeza bem-sucedida registrada."}
+                </p>
+                <dl>
+                  {(
+                    Object.keys(retentionPolicies) as (keyof RetentionSummary)[]
+                  ).map((key) => (
+                    <div key={key}>
+                      <dt>{retentionPolicies[key]}</dt>
+                      <dd>
+                        {data.retention
+                          ? `${data.retention[key]} nesta limpeza`
+                          : "—"}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>
+                  Pedidos, resumos de atribuição e entregas ainda em
+                  processamento são preservados.
+                </p>
+              </CollapsibleContent>
+            </Collapsible>
           </div>
           <p className="operations-note" role="status">
             Consultado em{" "}

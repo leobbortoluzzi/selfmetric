@@ -1,3 +1,17 @@
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+} from "@/components/ui/table"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { ReportFilters } from "./report-filters"
 import { type OverviewPageProps } from "@/lib/dashboard-types"
 import { useMemo } from "react"
@@ -5,7 +19,7 @@ import { isPeriodSelected } from "@/lib/chart-dates"
 import { daysBetween } from "@/lib/dashboard-dates"
 import { dailyMetrics } from "@/lib/dashboard-data"
 import { Button } from "@/components/ui/button"
-import { Clock3, ChevronDown, Plug, Webhook } from "lucide-react"
+import { Clock3, Plug, Webhook } from "lucide-react"
 import {
   Empty,
   EmptyHeader,
@@ -176,9 +190,10 @@ export function OverviewPage(props: OverviewPageProps) {
               detail="Valor líquido das vendas aprovadas."
             />
             <MetricCard
-              label="Lucro estimado"
+              label={
+                props.totals.profit < 0 ? "Prejuízo estimado" : "Lucro estimado"
+              }
               emphasis
-              tone={props.totals.profit < 0 ? "negative" : undefined}
               value={preciseCurrency.format(props.totals.profit)}
               detail="Após descontar anúncios e impostos."
             />
@@ -268,37 +283,42 @@ export function OverviewPage(props: OverviewPageProps) {
                   data={chartData}
                 />
                 <div className="chart-tools">
-                  <details className="chart-values" hidden={!chartData.length}>
-                    <summary>
-                      Dados por dia <ChevronDown size={14} aria-hidden="true" />
-                    </summary>
-                    <div
-                      className="chart-data-table table-scroll"
-                      tabIndex={0}
-                      role="region"
-                      aria-label="Valores diários do gráfico"
-                    >
-                      <table>
-                        <caption>Investimento e receita por dia</caption>
-                        <thead>
-                          <tr>
-                            <th>Data</th>
-                            <th>Investimento</th>
-                            <th>Receita líquida</th>
-                          </tr>
-                        </thead>
-                        <tbody>
+                  <Collapsible
+                    className="chart-values"
+                    hidden={!chartData.length}
+                  >
+                    <CollapsibleTrigger>Dados por dia</CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <Table
+                        containerClassName="chart-data-table table-scroll"
+                        containerLabel="Valores diários do gráfico"
+                      >
+                        <TableCaption className="sr-only">
+                          Investimento e receita por dia
+                        </TableCaption>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Data</TableHead>
+                            <TableHead>Investimento</TableHead>
+                            <TableHead>Receita líquida</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
                           {chartData.map((point) => (
-                            <tr key={point.date ?? point.label}>
-                              <th scope="row">{point.label}</th>
-                              <td>{preciseCurrency.format(point.spend)}</td>
-                              <td>{preciseCurrency.format(point.revenue)}</td>
-                            </tr>
+                            <TableRow key={point.date ?? point.label}>
+                              <TableHead scope="row">{point.label}</TableHead>
+                              <TableCell>
+                                {preciseCurrency.format(point.spend)}
+                              </TableCell>
+                              <TableCell>
+                                {preciseCurrency.format(point.revenue)}
+                              </TableCell>
+                            </TableRow>
                           ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </details>
+                        </TableBody>
+                      </Table>
+                    </CollapsibleContent>
+                  </Collapsible>
                   <span className="chart-timezone">
                     Fuso:{" "}
                     {props.accountOptions.find(
@@ -310,52 +330,58 @@ export function OverviewPage(props: OverviewPageProps) {
             </Card>
           </div>
 
-          <details className="deductions-panel">
-            <summary>
-              Perdas e impostos estimados{" "}
-              <span>Ver composição do resultado</span>
-            </summary>
-            <dl className="deductions-list">
-              <div>
-                <dt>Receita reembolsada</dt>
-                <dd>
-                  {preciseCurrency.format(props.totals.refundedRevenue)}
-                  <small>
-                    {props.totals.refunds} pedidos ·{" "}
-                    {formatPercent(props.totals.refundRate)}% das vendas
-                    finalizadas
-                  </small>
-                </dd>
-              </div>
-              <div>
-                <dt>Chargebacks</dt>
-                <dd>
-                  {preciseCurrency.format(props.totals.chargebackRevenue)}
+          <Collapsible className="deductions-panel">
+            <CollapsibleTrigger>
+              <span>
+                Perdas e impostos estimados{" "}
+                <small>Ver composição do resultado</small>
+              </span>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <dl className="deductions-list">
+                <div>
+                  <dt>Receita reembolsada</dt>
+                  <dd>
+                    {preciseCurrency.format(props.totals.refundedRevenue)}
+                    <small>
+                      {props.totals.refunds} pedidos ·{" "}
+                      {formatPercent(props.totals.refundRate)}% das vendas
+                      finalizadas
+                    </small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Chargebacks</dt>
+                  <dd>
+                    {preciseCurrency.format(props.totals.chargebackRevenue)}
 
-                  <small>{props.totals.chargebacks} pedidos contestados</small>
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  Imposto sobre anúncios · {formatPercent(AD_TAX_RATE * 100)}%
-                </dt>
-                <dd>
-                  {preciseCurrency.format(props.totals.adTax)}
-                  <small>Estimativa sobre investimento</small>
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  Imposto sobre produtos ·{" "}
-                  {formatPercent(PRODUCT_TAX_RATE * 100)}%
-                </dt>
-                <dd>
-                  {preciseCurrency.format(props.totals.productTax)}
-                  <small>Estimativa sobre receita líquida</small>
-                </dd>
-              </div>
-            </dl>
-          </details>
+                    <small>
+                      {props.totals.chargebacks} pedidos contestados
+                    </small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    Imposto sobre anúncios · {formatPercent(AD_TAX_RATE * 100)}%
+                  </dt>
+                  <dd>
+                    {preciseCurrency.format(props.totals.adTax)}
+                    <small>Estimativa sobre investimento</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    Imposto sobre produtos ·{" "}
+                    {formatPercent(PRODUCT_TAX_RATE * 100)}%
+                  </dt>
+                  <dd>
+                    {preciseCurrency.format(props.totals.productTax)}
+                    <small>Estimativa sobre receita líquida</small>
+                  </dd>
+                </div>
+              </dl>
+            </CollapsibleContent>
+          </Collapsible>
           <div className="secondary-metrics">
             <span>{numberFormat.format(props.totals.clicks)} cliques</span>
             <span>

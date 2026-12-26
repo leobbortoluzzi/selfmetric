@@ -1,0 +1,712 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Paleta monocromática e padronização dos controles do Selfmetric com shadcn/ui",
+  "platform": "web",
+  "comparison": "existing-system",
+  "sources": [
+    {
+      "path": "../../../components.json",
+      "sha256": "e0e117b3a2cf9ea796843241cd236d4ad5dbab3a209db1933bc9ade92c66271a"
+    },
+    {
+      "path": "../../../index.html",
+      "sha256": "f1c1bcead765f95476e58dcd3e2b49019da4f01886c3091f95e2a38646f4f992"
+    },
+    {
+      "path": "../../../package-lock.json",
+      "sha256": "dd54b323f1caa8ebfcbcd5bf36625246d0b401a578a87051afffbc35b9fbd6ad"
+    },
+    {
+      "path": "../../../package.json",
+      "sha256": "9f6bd6e0cc6f8bc629dac64d792b68b967cab4a7f3e79ea4a10056a2d4d6e3fc"
+    },
+    {
+      "path": "../../../public/selfmetric.svg",
+      "sha256": "6dc848681f0f308d618c744da4648bb79da821519635ae4fe1b39afa1aa42519"
+    },
+    {
+      "path": "../../../src/App.tsx",
+      "sha256": "de0b8d823cd5f20729efa6060914117948442d07dea97422de29f0386cfdaf68"
+    },
+    {
+      "path": "../../../src/components/dashboard/attribution-page.tsx",
+      "sha256": "0813e10d36d563ae3d0f1d0ba1f54b4d2643fad483569bdb75d1a9c5efaf1edd"
+    },
+    {
+      "path": "../../../src/components/dashboard/auth-pages.tsx",
+      "sha256": "8bb0c297d4c6b72d9f5724c3564fb97d04db204cd0172d4b0f80d9393180026f"
+    },
+    {
+      "path": "../../../src/components/dashboard/campaign-table.tsx",
+      "sha256": "4d73565fcd61543a7529cdc3bd983be86d047cedbba45b9cd058781fb35ffa71"
+    },
+    {
+      "path": "../../../src/components/dashboard/campaigns-page.tsx",
+      "sha256": "04aed7989e8a6f1a0611425177f2cfbdc4562f97e472958bddaa927c8dc39ed5"
+    },
+    {
+      "path": "../../../src/components/dashboard/confirmation-provider.tsx",
+      "sha256": "7f9c04b782cf60f8fdc62021731124a8622d2b950d0136b412d69e6ca3cdb91d"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-app.tsx",
+      "sha256": "7ff30560812f8420311911498ecceb843b022dd0c369be371cbfbd5f6f3dee32"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-content.tsx",
+      "sha256": "1cc7fa8fd33b31f129d7a3580c1ab61f002697f5ade519b1848fa24efc5e6b87"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-sidebar.tsx",
+      "sha256": "027017958031ab994a6c0b4552db030707d5d79c564d0b8cc682236fa2dc9be1"
+    },
+    {
+      "path": "../../../src/components/dashboard/dashboard-topbar.tsx",
+      "sha256": "de3b425cb74b42b774998d3a7adc44a2e71c285beddc28727cfbfb49de7c3846"
+    },
+    {
+      "path": "../../../src/components/dashboard/date-range-control.tsx",
+      "sha256": "1b54c17582cfe3c5d41254d3c0537da02cc74947956d2f2ecf7420cd83a0f8d4"
+    },
+    {
+      "path": "../../../src/components/dashboard/filter-select.tsx",
+      "sha256": "a31b673fa3c285e8aef62213f82ce8c00dbe52b3706a5ddc472667fc954973d5"
+    },
+    {
+      "path": "../../../src/components/dashboard/funnel-page.tsx",
+      "sha256": "b935bb847e699a77d08b44c7eeb70cf9d95136a284b5f95cba43eeb9973186c0"
+    },
+    {
+      "path": "../../../src/components/dashboard/help-guide.tsx",
+      "sha256": "0b73785c17d509242a2cd1e1338b87887ec0cb6e594d585d0f5f81758c8c2b37"
+    },
+    {
+      "path": "../../../src/components/dashboard/installation-health-panel.tsx",
+      "sha256": "04681acdcff3e2fb0cc140bd0538964058b2a10e1a6402a24ca8983ae4f42d42"
+    },
+    {
+      "path": "../../../src/components/dashboard/meta-ads-page.tsx",
+      "sha256": "c7d69921f94236285eba8dcb7af36df53ff85edc90afc797df400759817cb27a"
+    },
+    {
+      "path": "../../../src/components/dashboard/metric-card.tsx",
+      "sha256": "2b04a9950c7bb65864274b01cf200b5961f4c9fc3ac01c25adcd88a2ace329dc"
+    },
+    {
+      "path": "../../../src/components/dashboard/operations-panel.tsx",
+      "sha256": "d77ad1de77f93de99a4bbb956f7e9b310d9c7f93d17404b204c1baac20ab72a0"
+    },
+    {
+      "path": "../../../src/components/dashboard/overview-page.tsx",
+      "sha256": "9dc86a242e57d2b120af0f1fe648cbd03fb15790c1709783006831a787d96439"
+    },
+    {
+      "path": "../../../src/components/dashboard/page-error-boundary.tsx",
+      "sha256": "6d7fd07fe6b01c2a92f2286818d20509b17ebbb569eeaf8d3c05dda9e401de3c"
+    },
+    {
+      "path": "../../../src/components/dashboard/pagination.tsx",
+      "sha256": "b1bcee39168eacb452d885e7679feffa841e635fda64427c5742fcf08e93b3ab"
+    },
+    {
+      "path": "../../../src/components/dashboard/performance-chart.tsx",
+      "sha256": "a310587066a9ef5d8e1cb954a243cf9e5eb4050d2c2254b6f52455d965decd8e"
+    },
+    {
+      "path": "../../../src/components/dashboard/period-selector.tsx",
+      "sha256": "5b773f433602da95ed358c1f5febb5d3038809624f152bb5a6c32ea029d14a5a"
+    },
+    {
+      "path": "../../../src/components/dashboard/pixels-page.tsx",
+      "sha256": "ac5a73e6837489c9821a9e7a0539fe0dcdb3945af0ccd91a70299b62da963bba"
+    },
+    {
+      "path": "../../../src/components/dashboard/queue-health-panel.tsx",
+      "sha256": "dc3beacb430328311a2e38ecbff313a4976273974ee132a827b8eb5ea80ed037"
+    },
+    {
+      "path": "../../../src/components/dashboard/report-filters.tsx",
+      "sha256": "5b257adf2cc7727db501f0fd9ac6c20b308a9fa03253e9bff3a5911e156a85ae"
+    },
+    {
+      "path": "../../../src/components/dashboard/sale-badges.tsx",
+      "sha256": "d16d13e7849b8eb1e64a4e39b8ec141261f2aa72e6b27708385937f060f77e7a"
+    },
+    {
+      "path": "../../../src/components/dashboard/sale-details.tsx",
+      "sha256": "774a42ff116653ee1646c5636e0299d7019aef6544a03db24fe519b2f877d060"
+    },
+    {
+      "path": "../../../src/components/dashboard/sales-page.tsx",
+      "sha256": "879db4b15519d7ce8e69b84237b144882986e72519eafe0503e381a255d7b973"
+    },
+    {
+      "path": "../../../src/components/dashboard/security-page.tsx",
+      "sha256": "09e8fde59987805d5ec81ce1a3a87b8045b51374b992f66cb663182036a57385"
+    },
+    {
+      "path": "../../../src/components/dashboard/site-collection.tsx",
+      "sha256": "5735286a04cfe5f0fab16790c573ef36a83799eae9f9109ea1f8e98f9b537050"
+    },
+    {
+      "path": "../../../src/components/dashboard/tracking-controls.tsx",
+      "sha256": "dbe032a23f0d8168b9efe11fd27b08737b3137d1575ffaaa0cfac45948d085c7"
+    },
+    {
+      "path": "../../../src/components/dashboard/visits-page.tsx",
+      "sha256": "1b069afe3660889e1c9e3054c4cf631bb4192ae64f1272a0926cdae47966e13a"
+    },
+    {
+      "path": "../../../src/components/dashboard/webhooks-page.tsx",
+      "sha256": "670d9e8f6e329561087fe1d6db7ba93d1ee251d524f5a99410ffcb11c69f3151"
+    },
+    {
+      "path": "../../../src/components/ui/alert-dialog.tsx",
+      "sha256": "26d6f09349365628f4e49b7ed19a1397536e2212969eb57e231deb5de7753061"
+    },
+    {
+      "path": "../../../src/components/ui/alert.tsx",
+      "sha256": "2dd004aaea4de23c0f95371a510795c583f7d9533d9bb4258fb4189b7667bfb0"
+    },
+    {
+      "path": "../../../src/components/ui/avatar.tsx",
+      "sha256": "3e579ff40e6013f3ab724084c51fb926d0fba605296f04a8e110d0af9c56ec34"
+    },
+    {
+      "path": "../../../src/components/ui/badge.tsx",
+      "sha256": "262b1e0be0b8d34608771fd9821ff2e216b035160f9f5ae8191863bb77b40f96"
+    },
+    {
+      "path": "../../../src/components/ui/button.tsx",
+      "sha256": "2d570fb9be157875f85f599daa52671a065ed17c92d265b3664e2613faa4f6c6"
+    },
+    {
+      "path": "../../../src/components/ui/card.tsx",
+      "sha256": "920188e78f46bb3e98613dd29b1d2423e51e35e7f79ffa4a55d001d38bfec595"
+    },
+    {
+      "path": "../../../src/components/ui/checkbox.tsx",
+      "sha256": "6064b0737b499f5700448e60a955c3425a3857ded908d4e136ee1fed5369a6c2"
+    },
+    {
+      "path": "../../../src/components/ui/collapsible.tsx",
+      "sha256": "86d52ef32645063c0857db857e527e8ad5664bde29128968d478a06b581d45fb"
+    },
+    {
+      "path": "../../../src/components/ui/dialog.tsx",
+      "sha256": "13467e91b065eece0b003d2486af205f07ccd39f5ccc3772c6fc82ced0debf8d"
+    },
+    {
+      "path": "../../../src/components/ui/dropdown-menu.tsx",
+      "sha256": "ce2a4f5fe58f6ba6afd97944f5882ab983edd1f20de36b0b0025f5e1e38e4e3c"
+    },
+    {
+      "path": "../../../src/components/ui/empty.tsx",
+      "sha256": "3959c015e0b7afcbcedfc24ecb06cc5aadd305b6ce27962f97593d9bf2cf180a"
+    },
+    {
+      "path": "../../../src/components/ui/field.tsx",
+      "sha256": "1f7d855bc1f72163ce3ed3eb3635977cc058524123ad58b5dfd68f3479b33a36"
+    },
+    {
+      "path": "../../../src/components/ui/input.tsx",
+      "sha256": "cd5c4d5b223944441fc0427cbeaeb38ebd81ef0e7fc796062826015ff9c8a5f9"
+    },
+    {
+      "path": "../../../src/components/ui/label.tsx",
+      "sha256": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+    },
+    {
+      "path": "../../../src/components/ui/native-select.tsx",
+      "sha256": "cd8a439afda839dce24b3aa76c43c0b48cf4f3381c9225c369585ada21504ac2"
+    },
+    {
+      "path": "../../../src/components/ui/pagination.tsx",
+      "sha256": "36cb1c9db9e512808e1a98a2ea5d42ea7e85335e349bbe82333bc69e431519d9"
+    },
+    {
+      "path": "../../../src/components/ui/popover.tsx",
+      "sha256": "86047383099b56ccb13ed1b0c1c0f8fd62a0a7d6887134cffd899f4154372eb1"
+    },
+    {
+      "path": "../../../src/components/ui/select.tsx",
+      "sha256": "336cfc6b1966746c246224de44496388296acfb3b659456eb4171c7d52497632"
+    },
+    {
+      "path": "../../../src/components/ui/sheet.tsx",
+      "sha256": "6967406fd37cf28dc52a0dde0e71dfb0e0a657923880b37f61674f1c5aaf7a97"
+    },
+    {
+      "path": "../../../src/components/ui/slider.tsx",
+      "sha256": "9ec8e8cd900d2162d27104fc3930538827664125f1a1455169bc58df18458ff0"
+    },
+    {
+      "path": "../../../src/components/ui/table.tsx",
+      "sha256": "8584f368d0434a26c32a145a2ef61f28739a1e6242c9210859b294d15bd1f3f5"
+    },
+    {
+      "path": "../../../src/components/ui/tabs.tsx",
+      "sha256": "03052b3f540e41233b3dd28dc435b8a8f7feb067a8ee4b6767b9a446cc63abd4"
+    },
+    {
+      "path": "../../../src/components/ui/textarea.tsx",
+      "sha256": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+    },
+    {
+      "path": "../../../src/components/ui/toggle-group.tsx",
+      "sha256": "ea72fb41374a94a1585e282cc77b4c90de0c50715f912286646ec24f4c092c2d"
+    },
+    {
+      "path": "../../../src/components/ui/toggle.tsx",
+      "sha256": "37412ec3b00c3342dbe66133dffed3c02e94880556b37eb64b7caaca5aa84e37"
+    },
+    {
+      "path": "../../../src/components/ui/tooltip.tsx",
+      "sha256": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a"
+    },
+    {
+      "path": "../../../src/hooks/use-confirmation.ts",
+      "sha256": "77a69df8c4af89681740c25bd8ede10d816071ac7f2a851241d093df4223b316"
+    },
+    {
+      "path": "../../../src/hooks/use-dashboard-controller.ts",
+      "sha256": "14991a3bae22bb3f187d11805584f401114eb1ceca7e78f09eca295716b17a10"
+    },
+    {
+      "path": "../../../src/hooks/use-unsaved-changes.ts",
+      "sha256": "9292de90b33aba6e233b6994156cb56c8bb3393bc86fcaf9ac9e35c90c8d2329"
+    },
+    {
+      "path": "../../../src/index.css",
+      "sha256": "ce8b89f74bd9bae199c1f06eb7a3c03f4faab00aed68b964f98a9483631b7837"
+    },
+    {
+      "path": "../../../src/lib/integration-drafts.ts",
+      "sha256": "30583073dc8f74016bff663596cb3825636203d0aa89bf3249ed1b3b25d62ea6"
+    },
+    {
+      "path": "../../../src/lib/webhook-config.ts",
+      "sha256": "983a167fa1e21349013924875c52d4801099374ab2326b61ce4a17a1ca19e2cd"
+    },
+    {
+      "path": "../../../src/main.tsx",
+      "sha256": "f6eb7f1f5350c078eda5991a32eec42e8fa25587221592ffe0f494bf28595d24"
+    },
+    {
+      "path": "../../../src/styles/controls.css",
+      "sha256": "540e400e45f5a30352a3faf23f9b04ff01fd4c3a537ba9de21729d65f3050c2b"
+    },
+    {
+      "path": "../../../src/styles/dashboard-base.css",
+      "sha256": "034dfaa7138c3cfbe91c34199db051315a3b262706b7c63125f22d537bfab892"
+    },
+    {
+      "path": "../../../src/styles/dashboard-theme.css",
+      "sha256": "228932ab5b1c6d1a199589960fdbe38d9e491a0e400cc9c864d14db1b8eafab5"
+    },
+    {
+      "path": "../../../src/styles/design-system.css",
+      "sha256": "12d083f8f0c98337509617e6dbbba9dfb76873f90a8174846afa27b59c37adab"
+    },
+    {
+      "path": "../../../src/styles/foundation.css",
+      "sha256": "ef8d14a0c7563e9b0ef131235be66c9607d7f646c0622eedd02fba8977d7836f"
+    },
+    {
+      "path": "../../../src/styles/operations.css",
+      "sha256": "84d5de62db7e7a7140a5b4d8d28f774ab97c2e95bd6147cc4b5695925a4190d1"
+    },
+    {
+      "path": "../../../src/styles/reports.css",
+      "sha256": "c7b574ad2ec9e4d7f5be727c72fffbba6ea98e261c03537ab4916effd47b9608"
+    },
+    {
+      "path": "../../../src/styles/theme.css",
+      "sha256": "18369941de8eb2783d58e67be7474e552d194f07da4a95092f7354d3fa366b53"
+    },
+    {
+      "path": "../../../src/styles/tracking.css",
+      "sha256": "9a1405ee97b68699fd9c43ebb1575ce222fe2aed9b409491491b0db325814c81"
+    },
+    {
+      "path": "../../../src/styles/webhooks.css",
+      "sha256": "fd15bfc3067af820b07980428eb490cf20bfd20c7b27d605920ee75e83eb81a3"
+    }
+  ],
+  "requiredChecks": [
+    {
+      "id": "visao-geral",
+      "kind": "visual"
+    },
+    {
+      "id": "visao-mobile",
+      "kind": "visual"
+    },
+    {
+      "id": "pedidos",
+      "kind": "visual"
+    },
+    {
+      "id": "busca",
+      "kind": "interaction"
+    },
+    {
+      "id": "login",
+      "kind": "visual"
+    },
+    {
+      "id": "prejuizo",
+      "kind": "interaction"
+    },
+    {
+      "id": "campanhas",
+      "kind": "interaction"
+    },
+    {
+      "id": "periodo",
+      "kind": "interaction"
+    },
+    {
+      "id": "webhooks",
+      "kind": "interaction"
+    },
+    {
+      "id": "coleta",
+      "kind": "interaction"
+    },
+    {
+      "id": "paginacao",
+      "kind": "interaction"
+    },
+    {
+      "id": "descartar",
+      "kind": "interaction"
+    },
+    {
+      "id": "dados-diarios",
+      "kind": "interaction"
+    }
+  ],
+  "checks": [
+    {
+      "id": "visao-geral",
+      "status": "pass",
+      "state": "Visão geral com 14 dias de demonstração",
+      "observed": "A navegação ativa tem fundo preto. O cartão de lucro usa texto branco. O gráfico combina traço contínuo e tracejado.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 1536,
+        "height": 1024
+      },
+      "artifacts": [
+        {
+          "path": "../../screenshots/overview-monochrome.png",
+          "sha256": "4d02c56b9a34c3dacad2204cb6fc65bfacc4cfdfe31ac2ee1ec7705bddb84ad7",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "visao-mobile",
+      "status": "pass",
+      "state": "Visão geral em tela pequena",
+      "observed": "Os indicadores e as legendas do gráfico cabem na largura da tela.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 390,
+        "height": 844
+      },
+      "artifacts": [
+        {
+          "path": "visao-geral-390.png",
+          "sha256": "a642b4bed382e4c42ac3b201d87a2286ca4fd781a1b9a0d63e8ab85ca7ff5c3c",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "pedidos",
+      "status": "pass",
+      "state": "Pedidos de demonstração",
+      "observed": "Os ícones, o contorno tracejado e o preenchimento escuro distinguem os estados de pagamento.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 1536,
+        "height": 1024
+      },
+      "artifacts": [
+        {
+          "path": "vendas-1536.png",
+          "sha256": "4d6557f48f9598cb9a4c012824fd9aa25212dd00971f7e6ca4e9fa9837bb2590",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "busca",
+      "status": "pass",
+      "state": "Busca com filtro de produto ativo",
+      "observed": "A busca mostra três transações. O foco e o botão de limpar a busca são monocromáticos.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 1280,
+        "height": 900
+      },
+      "artifacts": [
+        {
+          "path": "busca-1280.png",
+          "sha256": "9a27a64675d09ab807d293a0e7c9879eedb0cf96450b3ad92c1d91ff1ba023c7",
+          "kind": "image"
+        }
+      ],
+      "steps": [
+        "Selecionar o produto Método Aurora nos filtros",
+        "Abrir Vendas e digitar HP00 na busca",
+        "Abrir os detalhes do primeiro pedido e fechar com Escape"
+      ]
+    },
+    {
+      "id": "login",
+      "status": "pass",
+      "state": "Entrada no painel com sessão simulada",
+      "observed": "A marca e o botão Entrar estão em preto. O texto do botão é branco.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 390,
+        "height": 844
+      },
+      "artifacts": [
+        {
+          "path": "acesso-390.png",
+          "sha256": "8eaba2af21f63b4fdb210f316da3feab1c894321a805a23357d7640678e349b2",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "prejuizo",
+      "status": "pass",
+      "state": "Recuperação de falha no relatório com dados simulados",
+      "observed": "O cartão identifica o prejuízo pelo título e pelo sinal do valor, com texto branco no fundo escuro.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 390,
+        "height": 844
+      },
+      "artifacts": [
+        {
+          "path": "prejuizo-390.png",
+          "sha256": "b2e827db9bf88fcc5e30994b9bc8ca0864e20760df04d490a4df1b5290c4d716",
+          "kind": "image"
+        }
+      ],
+      "steps": [
+        "Simular falha de carregamento do painel",
+        "Clicar em Tentar novamente com receita inferior ao investimento",
+        "Conferir o título Prejuízo estimado e a cor do valor"
+      ]
+    },
+    {
+      "id": "campanhas",
+      "status": "pass",
+      "state": "Uma das cinco campanhas selecionada",
+      "observed": "O cabeçalho mostra seleção parcial. A barra indica um item e a linha selecionada recebe fundo cinza.",
+      "steps": [
+        "Abrir Campanhas na demonstração",
+        "Marcar a primeira campanha e conferir o valor mixed no cabeçalho",
+        "Usar Espaço para selecionar a página e clicar em Limpar seleção"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 1440,
+        "height": 960
+      },
+      "artifacts": [
+        {
+          "path": "campanhas-1440.png",
+          "sha256": "7a634cce1cb41b63d966ed4ca79eb3111e21a7ac2a0c7943a7e133d530bb7894",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "periodo",
+      "status": "pass",
+      "state": "Período personalizado no celular",
+      "observed": "O painel cabe na tela. A data inválida bloqueia a aplicação e Escape devolve o foco ao botão. A URL reflete a nova data após a confirmação.",
+      "steps": [
+        "Abrir as colunas, alternar uma opção pelo teclado e fechar com Escape",
+        "Abrir o período e digitar uma data anterior ao limite",
+        "Fechar com Escape e reabrir",
+        "Aplicar uma data válida e conferir o endereço"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 320,
+        "height": 680
+      },
+      "artifacts": [
+        {
+          "path": "periodo-320.png",
+          "sha256": "abef1be42da5202296acb78cef2479bc21d026e31e15f897bc838fd41484d558",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "webhooks",
+      "status": "pass",
+      "state": "Mapeamento de um webhook de teste",
+      "observed": "Os valores de origem, unidade e ação permanecem após trocar de aba. Os controles de seleção e os campos de texto têm a mesma altura.",
+      "steps": [
+        "Abrir a configuração de uma conexão simulada",
+        "Trocar de aba com as setas, Home e End",
+        "Escolher uma origem constante, alterar a unidade e uma regra",
+        "Alternar entre Eventos e Mapeamento e conferir os valores"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 1440,
+        "height": 960
+      },
+      "artifacts": [
+        {
+          "path": "webhooks-1440.png",
+          "sha256": "04262e006f65a31ae7cd0120d553d7c98ddd8f7ad513a16717c39d1269d4ea9a",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "coleta",
+      "status": "pass",
+      "state": "Edição dos domínios de coleta de um pixel de teste",
+      "observed": "Restaurar as marcações originais permite editar os domínios. A alteração de domínio sinaliza um rascunho pendente.",
+      "steps": [
+        "Desmarcar e remarcar Compra e Pixel ativo com a barra de espaço",
+        "Selecionar e desmarcar um conjunto de anúncios",
+        "Expandir as opções avançadas e alterar a lista de domínios"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 390,
+        "height": 844
+      },
+      "artifacts": [
+        {
+          "path": "coleta-390.png",
+          "sha256": "2cc163a08e51992fa4d07932e30a28848df80069f66605a6a4f9117f040e5b19",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "paginacao",
+      "status": "pass",
+      "state": "Segunda página do relatório com 12 campanhas simuladas",
+      "observed": "A seleção persiste entre páginas. A última página desabilita a ação de avançar.",
+      "steps": [
+        "Selecionar uma campanha e avançar",
+        "Marcar todos os itens da segunda página",
+        "Voltar e verificar a indicação de seleção parcial"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 390,
+        "height": 844
+      },
+      "artifacts": [
+        {
+          "path": "paginacao-390.png",
+          "sha256": "1b93a9ee9ae714c13510167042c43e4aeb392b94d2ad681f37c68b17b2d9186a",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "descartar",
+      "status": "pass",
+      "state": "Menu aberto sobre um rascunho de webhook",
+      "observed": "Cancelar e Escape preservam o rascunho. Descartar e sair abre a página de destino.",
+      "steps": [
+        "Alterar o nome do webhook",
+        "Abrir o menu e escolher Pixels",
+        "Cancelar e depois confirmar a saída"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 390,
+        "height": 844
+      },
+      "artifacts": [
+        {
+          "path": "descartar-390.png",
+          "sha256": "0fc1bb7c68c6c7d433ea6ef182ec6ef45e7bb0851877811aa4f1caed68b48f99",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "id": "dados-diarios",
+      "status": "pass",
+      "state": "Tabela do gráfico expandida",
+      "observed": "O teclado percorre os valores do gráfico e a tabela contém 14 linhas.",
+      "steps": [
+        "Percorrer o gráfico com Home e End",
+        "Abrir Dados por dia e conferir a tabela"
+      ],
+      "environment": {
+        "kind": "browser",
+        "name": "Chrome 159.0.8154.113",
+        "width": 1440,
+        "height": 960
+      },
+      "artifacts": [
+        {
+          "path": "dados-diarios-1440.png",
+          "sha256": "c66506295fa6330a352adbdeffd3fdbc6fbc91567164b043a60e80a985e9a030",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "responsive": {
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1536
+    ],
+    "views": [
+      "Visão geral",
+      "Campanhas",
+      "Vendas",
+      "Funil",
+      "Meta Ads",
+      "Pixels",
+      "Webhooks",
+      "Visitas",
+      "Segurança"
+    ],
+    "count": 45,
+    "observed": "As nove páginas de demonstração abriram sem erros de console ou rolagem horizontal da página. Todos os pixels das 80 capturas analisadas tiveram canais RGB iguais."
+  },
+  "limits": [
+    "Testes no Chrome local em desenvolvimento e na prévia da compilação de produção. A demonstração usa o servidor de desenvolvimento. Autenticação, erros, prejuízo, paginação e integrações foram simulados sem alterar contas reais.",
+    "O arquivo inclui uma seleção das 80 capturas analisadas."
+  ],
+  "unresolved": []
+}

@@ -1,7 +1,11 @@
+import { Label } from "@/components/ui/label"
+import { useConfirmation } from "@/hooks/use-confirmation"
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes"
 import type { Notify } from "@/hooks/use-feedback"
 import { apiRequest as request, jsonRequest as json } from "@/lib/api-client"
+import { Checkbox } from "@/components/ui/checkbox"
+import { pixelDraftSnapshot } from "@/lib/integration-drafts"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
@@ -113,10 +117,11 @@ export function PixelsPage({
     }[]
     deliveries: Delivery[]
   } | null>(null)
+  const confirm = useConfirmation()
   const [data, setData] = useState<Registry | null>(null)
   const [pixel, setPixel] = useState(emptyPixel)
   const [open, setOpen] = useState(false)
-  const [baseline, setBaseline] = useState(JSON.stringify(emptyPixel))
+  const [baseline, setBaseline] = useState(() => pixelDraftSnapshot(emptyPixel))
   const [refresh, setRefresh] = useState(0)
   const [collectionDirty, setCollectionDirty] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -130,7 +135,8 @@ export function PixelsPage({
     { id: string; provider: string; name: string }[]
   >([])
   const pixelForm = useRef<HTMLFormElement>(null)
-  useUnsavedChanges(open && baseline !== JSON.stringify(pixel))
+  const dirty = baseline !== pixelDraftSnapshot(pixel)
+  useUnsavedChanges(open && dirty)
   useEffect(() => {
     if (demo) return
     const controller = new AbortController()
@@ -199,14 +205,19 @@ export function PixelsPage({
     setPixelHistory(null)
     setHistoryError("")
     setPixel(draft)
-    setBaseline(JSON.stringify(draft))
+    setBaseline(pixelDraftSnapshot(draft))
     setPixelError("")
     setOpen(true)
   }
-  function close() {
+  async function close() {
     if (
-      (baseline !== JSON.stringify(pixel) || collectionDirty) &&
-      !window.confirm("Descartar as alterações deste pixel?")
+      (dirty || collectionDirty) &&
+      !(await confirm({
+        title: "Descartar alterações do pixel?",
+        description:
+          "As edições do pixel e da coleta que você ainda não salvou serão perdidas.",
+        action: "Descartar",
+      }))
     )
       return
     setOpen(false)
@@ -242,7 +253,7 @@ export function PixelsPage({
       )
       const saved = { ...pixel, id: result.id, token: "" }
       setPixel(saved)
-      setBaseline(JSON.stringify(saved))
+      setBaseline(pixelDraftSnapshot(saved))
       setRefresh((v) => v + 1)
       onToast("Pixel salvo.", "success")
       if (pixel.pages.length)
@@ -402,11 +413,14 @@ export function PixelsPage({
                         <Button
                           variant="ghost"
                           disabled={busy}
-                          onClick={() => {
+                          onClick={async () => {
                             if (
-                              window.confirm(
-                                `Arquivar ${p.name}? Novos envios serão interrompidos; o histórico será preservado.`
-                              )
+                              await confirm({
+                                title: `Arquivar ${p.name}?`,
+                                description:
+                                  "Os novos envios serão interrompidos. O histórico será preservado.",
+                                action: "Arquivar",
+                              })
                             )
                               void mutate(
                                 `/api/pixels/${p.id}`,
@@ -578,14 +592,14 @@ export function PixelsPage({
                   >
                     <legend>Eventos enviados</legend>
                     {eventOptions.map((event) => (
-                      <label key={event}>
-                        <input
-                          type="checkbox"
+                      <Label key={event}>
+                        <Checkbox
+                          disabled={busy}
                           checked={pixel.events.includes(event)}
-                          onChange={(e) =>
+                          onCheckedChange={(checked) =>
                             setPixel({
                               ...pixel,
-                              events: e.target.checked
+                              events: checked
                                 ? [...pixel.events, event]
                                 : pixel.events.filter((v) => v !== event),
                             })
@@ -603,28 +617,24 @@ export function PixelsPage({
                             } as Record<string, string>
                           )[event]
                         }
-                      </label>
+                      </Label>
                     ))}
                   </fieldset>
                   {pixelError && (
-                    <p
-                      id="pixel-events-error"
-                      className="tracking-field-error"
-                      role="alert"
-                    >
-                      {pixelError}
-                    </p>
+                    <Alert id="pixel-events-error" variant="destructive">
+                      <AlertDescription>{pixelError}</AlertDescription>
+                    </Alert>
                   )}
-                  <label>
-                    <input
-                      type="checkbox"
+                  <Label>
+                    <Checkbox
+                      disabled={busy}
                       checked={pixel.enabled}
-                      onChange={(e) =>
-                        setPixel({ ...pixel, enabled: e.target.checked })
+                      onCheckedChange={(checked) =>
+                        setPixel({ ...pixel, enabled: checked })
                       }
                     />{" "}
                     Pixel ativo
-                  </label>
+                  </Label>
                 </FieldGroup>
                 <p className="tracking-hint">
                   O script Selfmetric instala este pixel nas páginas vinculadas.
@@ -849,18 +859,18 @@ export function PixelsPage({
                     {data.adsetOptions.map((a) => {
                       const key = a.account_id + "/" + a.adset_id
                       return (
-                        <label key={key} className="binding-checkbox">
-                          <input
-                            type="checkbox"
+                        <Label key={key} className="binding-checkbox">
+                          <Checkbox
+                            disabled={busy}
                             checked={pixel.adsets.some(
                               (b) =>
                                 b.account_id === a.account_id &&
                                 b.adset_id === a.adset_id
                             )}
-                            onChange={(e) =>
+                            onCheckedChange={(checked) =>
                               setPixel({
                                 ...pixel,
-                                adsets: e.target.checked
+                                adsets: checked
                                   ? [...pixel.adsets, a]
                                   : pixel.adsets.filter(
                                       (b) =>
@@ -873,7 +883,7 @@ export function PixelsPage({
                             }
                           />
                           {a.adset_name || a.adset_id} · {a.account_id}
-                        </label>
+                        </Label>
                       )
                     })}
                     {!data.adsetOptions.length && (
@@ -892,8 +902,8 @@ export function PixelsPage({
                   Consultar eventos
                 </Button>
                 {historyError && (
-                  <div className="report-notice" role="alert">
-                    <p>{historyError}</p>
+                  <Alert variant="destructive" className="inline-error">
+                    <AlertDescription>{historyError}</AlertDescription>
                     <Button
                       variant="outline"
                       type="button"
@@ -901,7 +911,7 @@ export function PixelsPage({
                     >
                       Tentar novamente
                     </Button>
-                  </div>
+                  </Alert>
                 )}
                 {pixelHistory?.received.length ? (
                   <Table className="data-table">
@@ -1029,7 +1039,7 @@ export function PixelsPage({
           onToast={onToast}
           revision={refresh}
           onDirtyChange={setCollectionDirty}
-          hasUnsavedPixel={baseline !== JSON.stringify(pixel)}
+          hasUnsavedPixel={dirty}
         />
       )}
     </div>

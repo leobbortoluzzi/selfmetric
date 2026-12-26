@@ -1,3 +1,8 @@
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { useReportQuery } from "@/hooks/use-report-query"
 import { Pagination } from "@/components/dashboard/pagination"
 import { useState } from "react"
@@ -362,25 +367,29 @@ export function VisitsPage({
                             {item.event.pixel_name ?? "Sem pixel vinculado"}
                           </p>
                           {item.event.type === "page_view" && (
-                            <details>
-                              <summary>Parâmetros e referência</summary>
-                              <p>
-                                {journey.visits.find(
-                                  (v) => v.event_id === item.event!.event_id
-                                )?.referrer ?? "Acesso direto"}
-                              </p>
-                              <Parameters
-                                json={
-                                  journey.visits.find(
+                            <Collapsible>
+                              <CollapsibleTrigger>
+                                Parâmetros e referência
+                              </CollapsibleTrigger>
+                              <CollapsibleContent>
+                                <p>
+                                  {journey.visits.find(
                                     (v) => v.event_id === item.event!.event_id
-                                  )?.incoming_json ?? "{}"
-                                }
-                              />
-                              <p className="muted">
-                                Atribuição usada no acesso
-                              </p>
-                              <Parameters json={item.event.utms_json} />
-                            </details>
+                                  )?.referrer ?? "Acesso direto"}
+                                </p>
+                                <Parameters
+                                  json={
+                                    journey.visits.find(
+                                      (v) => v.event_id === item.event!.event_id
+                                    )?.incoming_json ?? "{}"
+                                  }
+                                />
+                                <p className="muted">
+                                  Atribuição usada no acesso
+                                </p>
+                                <Parameters json={item.event.utms_json} />
+                              </CollapsibleContent>
+                            </Collapsible>
                           )}
                         </>
                       ) : (

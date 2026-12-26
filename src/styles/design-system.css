@@ -1,5 +1,5 @@
-/* Selfmetric: cool canvas, white work surfaces and blue interaction cues. */
-.app-shell {
+/* Selfmetric uses neutral surfaces and reversed contrast for active controls. */
+:root {
   --rail-width: 232px;
   --workspace-bar: 60px;
   --workspace-gutter: clamp(24px, 3vw, 48px);
@@ -100,21 +100,21 @@ body {
 
 .nav-marker {
   position: absolute;
-  inset: 12px auto 12px 0;
+  inset: 14px 12px 14px auto;
   width: 3px;
   border-radius: var(--radius-pill);
-  background: var(--primary-action);
+  background: currentColor;
 }
 
 .account-nav-item.selected {
   font-weight: 600;
   color: var(--primary-text);
-  background: var(--muted);
+  background: var(--selection-surface);
 }
 
 .nav-item[aria-current="page"] {
-  color: var(--sidebar-accent-foreground);
-  background: var(--sidebar-accent);
+  color: var(--sidebar-primary-foreground);
+  background: var(--sidebar-primary);
   font-weight: 650;
 }
 
@@ -270,21 +270,14 @@ body {
   letter-spacing: -0.027em;
 }
 
-.button,
-.dashboard-action,
-[data-slot="button"] {
+[data-slot="button"]:where(:not([data-size="plain"])) {
   min-height: 44px;
   border-radius: var(--radius-utility);
   font-weight: 550;
   letter-spacing: normal;
 }
 
-.button.button-secondary:hover,
-.dashboard-action-secondary:hover {
-  border-color: var(--input);
-}
-
-:where(a, summary, [tabindex]):focus-visible {
+:where(a, [tabindex]):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -292,10 +285,10 @@ body {
 [data-slot="input"],
 [data-slot="select-trigger"],
 .select-filter-control,
-.date-range-form input,
-.login-card input,
-.webhooks-page select {
+[data-slot="native-select"],
+[data-slot="textarea"] {
   min-height: 44px;
+  font-family: var(--font-sans);
   border: 1px solid var(--input);
   border-radius: var(--radius-utility);
   background: var(--surface);
@@ -313,7 +306,21 @@ body {
   box-shadow: none;
 }
 
-.popover-panel,
+[data-slot="popover-content"] {
+  max-width: min(var(--available-width), 100vw - 24px);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+[data-slot="popover-title"] {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+[data-slot="popover-content"],
 [data-slot="dialog-content"] {
   --floating-shadow: 0 8px 32px
     color-mix(in srgb, var(--foreground) 12%, transparent);
@@ -338,10 +345,38 @@ body {
 
 [data-slot="tabs-trigger"][data-active],
 [data-slot="toggle-group-item"][data-pressed] {
+  background: var(--primary-action);
+  color: var(--primary-foreground);
+  font-weight: 650;
+  box-shadow: none;
+}
+
+/* The legend samples use the same strokes as the chart on white. */
+.chart-switch [data-slot="toggle-group-item"][data-pressed] {
   background: var(--surface);
   color: var(--primary-text);
-  font-weight: 650;
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 12%, transparent);
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.chart-switch [aria-pressed="false"] {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+[data-slot="alert"][data-variant="destructive"],
+.report-notice[role="alert"] {
+  border-inline-start: 4px solid var(--destructive);
+}
+
+/* Native date segments and the search clear icon ignore accent-color. */
+input[type="date"],
+input[type="search"]::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--destructive);
+  box-shadow: inset 0 0 0 1px var(--destructive);
 }
 
 .period-switch .date-range-button {
@@ -350,10 +385,6 @@ body {
   background: var(--surface);
   padding-inline: 12px;
   font-size: 13px;
-}
-
-.date-range-form > button {
-  border-radius: var(--radius-utility);
 }
 
 [data-slot="table-head"],
@@ -407,9 +438,8 @@ body {
   overflow-wrap: anywhere;
 }
 
-.login-card > label {
-  color: var(--foreground);
-  font-weight: 550;
+.login-card > [data-slot="field"] {
+  margin-bottom: 16px;
 }
 
 .login-card input {
@@ -421,14 +451,9 @@ body {
   font-size: 12px;
 }
 
-.login-card > .button {
-  min-height: 44px;
+.login-card > [data-slot="button"] {
   height: auto;
   white-space: normal;
-}
-
-.login-card > .button > svg {
-  flex: 0 0 auto;
 }
 
 .login-security {
@@ -438,7 +463,7 @@ body {
 }
 
 @media (max-width: 833px) {
-  .app-shell {
+  :root {
     --workspace-bar: 56px;
     --workspace-gutter: clamp(16px, 4vw, 28px);
   }
@@ -446,7 +471,7 @@ body {
   .sidebar {
     display: none;
     inset: 0 auto 0 0;
-    z-index: 35;
+    z-index: 50;
     width: min(310px, calc(100% - 44px));
     height: 100dvh;
     visibility: visible;
@@ -455,15 +480,6 @@ body {
 
   .sidebar.sidebar-open {
     display: flex;
-  }
-
-  .sidebar-scrim {
-    position: fixed;
-    z-index: 30;
-    inset: 0;
-    display: block;
-    background: var(--overlay);
-    border: 0;
   }
 
   .sidebar .brand-lockup {
@@ -531,7 +547,8 @@ body {
 
 @media (pointer: coarse) {
   [data-slot="input"],
-  .date-range-form input {
+  [data-slot="textarea"],
+  [data-slot="native-select"] {
     font-size: 16px;
   }
 }

@@ -4,7 +4,7 @@ import {
   dashboardLocationUrl,
   type DashboardLocation,
 } from "@/lib/dashboard-location"
-import { confirmPageLeave } from "@/hooks/use-unsaved-changes"
+import { useConfirmPageLeave } from "@/hooks/use-unsaved-changes"
 import { useDashboardMetrics } from "@/hooks/use-dashboard-metrics"
 import { useState, useEffect, useEffectEvent, useRef, useCallback } from "react"
 import {
@@ -33,6 +33,7 @@ export function useDashboardController(
   authState: AuthState,
   onLogOut: () => void
 ) {
+  const confirmPageLeave = useConfirmPageLeave()
   const [location, setLocation] = useState(readDashboardLocation)
   const {
     page,
@@ -218,8 +219,8 @@ export function useDashboardController(
     })
   }
 
-  const handleBrowserNavigation = useEffectEvent(() => {
-    if (!confirmPageLeave()) {
+  const handleBrowserNavigation = useEffectEvent(async () => {
+    if (!(await confirmPageLeave())) {
       window.history.pushState(null, "", previousUrl.current)
       return
     }
@@ -259,8 +260,11 @@ export function useDashboardController(
     return dashboardLocationUrl({ ...location, page: nextPage })
   }
 
-  function navigate(nextPage: Page, patch: Partial<DashboardLocation> = {}) {
-    if (nextPage !== page && !confirmPageLeave()) return false
+  async function navigate(
+    nextPage: Page,
+    patch: Partial<DashboardLocation> = {}
+  ) {
+    if (nextPage !== page && !(await confirmPageLeave())) return false
     const next = { ...location, ...patch, page: nextPage }
     if (nextPage !== page)
       window.history.pushState(null, "", dashboardLocationUrl(next))
@@ -276,9 +280,9 @@ export function useDashboardController(
     navigate("meta-ads")
   }
 
-  function showCampaignSales(campaign: Campaign) {
+  async function showCampaignSales(campaign: Campaign) {
     if (
-      navigate("sales", {
+      await navigate("sales", {
         salesTab: "orders",
         accountFilter: campaign.accountId,
         saleStatusFilter: "all",
@@ -298,7 +302,7 @@ export function useDashboardController(
   }
 
   async function logOut() {
-    if (!confirmPageLeave()) return
+    if (!(await confirmPageLeave())) return
     try {
       await apiRequest(
         "/api/auth/logout",

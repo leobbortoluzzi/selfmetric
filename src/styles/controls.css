@@ -114,33 +114,8 @@ body,
   border-color: var(--border);
 }
 
-.button,
-.button-primary,
-.button-secondary,
-.heading-actions .button {
-  min-height: 44px;
-  border-radius: var(--radius-pill);
-  box-shadow: none;
-  font-family: var(--font-heading);
-  font-weight: 400;
-}
-
-.button-primary,
-.button-primary:hover {
-  border-color: var(--primary-action);
-  background: var(--primary-action);
-  color: var(--primary-foreground);
-}
-
-.button-secondary,
-.button-secondary:hover {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--primary-text);
-}
 .nav-item,
 .account-nav-item,
-.button,
 .icon-button,
 .date-range-button,
 .period-switch > button,
@@ -244,8 +219,7 @@ input:focus-visible {
 .metric-card,
 .panel,
 .help-guide-dialog,
-.sale-details-panel,
-.popover-panel {
+.sale-details-panel {
   box-shadow: none;
 }
 
@@ -265,44 +239,12 @@ input:focus-visible {
   background: var(--parchment);
 }
 
-.popover-root {
-  position: relative;
-  display: inline-flex;
-  flex: 0 0 auto;
-}
-
-.popover-panel {
-  position: absolute;
-  z-index: 60;
-  top: calc(100% + 8px);
-  right: 0;
-  min-width: 220px;
-  max-width: min(360px, calc(100vw - 24px));
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--card);
-  color: var(--ink);
-}
-
-.popover-actions,
-.column-menu-content,
-.activity-feed,
 .date-range-form {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
-.popover-actions > strong,
-.column-menu-content > strong,
-.popover-heading > strong,
-.date-range-form > strong {
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.popover-actions > button {
+.profile-menu > button {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -315,28 +257,9 @@ input:focus-visible {
   cursor: pointer;
 }
 
-.popover-actions > button:hover {
+.profile-menu > button:hover {
   background: var(--parchment);
   color: var(--primary-text);
-}
-
-.date-range-form label,
-.column-menu-content label {
-  display: grid;
-  gap: 5px;
-  color: var(--foreground);
-  font-size: 13px;
-}
-
-.date-range-form input,
-.popover-actions select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-utility);
-  background: var(--card);
-  color: var(--ink);
 }
 
 .date-range-panel {
@@ -355,13 +278,10 @@ input:focus-visible {
 .range-error,
 .activity-error {
   color: var(--destructive-text) !important;
+  font-weight: 600;
 }
 
 .profile-menu {
-  top: auto;
-  right: auto;
-  bottom: calc(100% + 8px);
-  left: 0;
   width: 240px;
 }
 
@@ -438,12 +358,11 @@ input:focus-visible {
 }
 
 .column-menu {
-  top: auto;
-  bottom: calc(100% + 8px);
   width: 250px;
 }
 
-.column-menu-content label {
+.column-menu label {
+  cursor: pointer;
   display: flex;
   align-items: center;
   min-height: 36px;
@@ -463,17 +382,6 @@ input:focus-visible {
 
 .selection-toolbar > span {
   margin-right: auto;
-}
-
-.selection-toolbar > button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  gap: 6px;
-  border: 0;
-  background: transparent;
-  color: var(--primary-text);
-  cursor: pointer;
 }
 
 .inline-error,
@@ -646,19 +554,13 @@ input:focus-visible {
   flex-wrap: wrap;
 }
 
-.help-guide-actions .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
 .pagination {
   gap: 8px;
 }
 
 .pagination .current-page {
   min-width: 62px;
+  text-align: center;
   color: var(--muted-foreground);
   font-size: 12px;
 }
@@ -679,31 +581,6 @@ input:focus-visible {
 @media (max-width: 760px) {
   .page-heading h1 {
     font-size: 34px;
-  }
-
-  .popover-panel.activity-menu {
-    position: fixed;
-    top: 62px;
-    right: 12px;
-    left: 12px;
-    width: auto;
-    max-width: none;
-  }
-
-  .popover-panel.profile-menu {
-    position: fixed;
-    top: auto;
-    right: 14px;
-    bottom: 82px;
-    left: 14px;
-    width: auto;
-    max-width: none;
-  }
-
-  .date-range-panel {
-    right: auto;
-    left: 0;
-    width: min(300px, calc(100vw - 32px));
   }
 
   .selection-toolbar {

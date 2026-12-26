@@ -1,8 +1,12 @@
+import { Label } from "@/components/ui/label"
+import { useConfirmation } from "@/hooks/use-confirmation"
 import { useEffect, useState, type FormEvent } from "react"
 import { Plus, ArrowLeft } from "lucide-react"
 import type { Notify } from "@/hooks/use-feedback"
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes"
+import { metaDraftSnapshot } from "@/lib/integration-drafts"
 import { apiRequest, jsonRequest, ApiError } from "@/lib/api-client"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -43,6 +47,7 @@ export function MetaAdsPage({
   onToast: Notify
   demo: boolean
 }) {
+  const confirm = useConfirmation()
   const [data, setData] = useState<Registry | null>(null),
     [form, setForm] = useState(empty),
     [available, setAvailable] = useState<Account[]>([]),
@@ -51,9 +56,10 @@ export function MetaAdsPage({
     [error, setError] = useState(""),
     [registryError, setRegistryError] = useState(""),
     [refresh, setRefresh] = useState(0),
-    [baseline, setBaseline] = useState(JSON.stringify(empty)),
+    [baseline, setBaseline] = useState(() => metaDraftSnapshot(empty)),
     [validatedToken, setValidatedToken] = useState("")
-  useUnsavedChanges(open && baseline !== JSON.stringify(form))
+  const dirty = baseline !== metaDraftSnapshot(form)
+  useUnsavedChanges(open && dirty)
   useEffect(() => {
     if (demo) return
     const controller = new AbortController()
@@ -82,15 +88,20 @@ export function MetaAdsPage({
       : empty
     setForm(draft)
     setAvailable(c ? JSON.parse(c.accounts_json) : [])
-    setBaseline(JSON.stringify(draft))
+    setBaseline(metaDraftSnapshot(draft))
     setValidatedToken("")
     setOpen(true)
     setError("")
   }
-  function close() {
+  async function close() {
     if (
-      baseline !== JSON.stringify(form) &&
-      !window.confirm("Descartar as alterações desta conexão?")
+      dirty &&
+      !(await confirm({
+        title: "Descartar alterações da conexão?",
+        description:
+          "As edições feitas desde o último salvamento serão perdidas.",
+        action: "Descartar",
+      }))
     )
       return
     setOpen(false)
@@ -135,9 +146,12 @@ export function MetaAdsPage({
         if (
           e instanceof ApiError &&
           e.status === 409 &&
-          window.confirm(
-            "Uma conta está em outra conexão. Transferir as contas selecionadas para este token?"
-          )
+          (await confirm({
+            title: "Transferir contas?",
+            description:
+              "Uma das contas está em outra conexão. As contas selecionadas passarão a usar este token.",
+            action: "Transferir",
+          }))
         )
           await apiRequest(
             "/api/meta-connections",
@@ -159,9 +173,12 @@ export function MetaAdsPage({
   }
   async function remove(c: Connection) {
     if (
-      !window.confirm(
-        `Remover ${c.name}? Suas contas deixarão de sincronizar; métricas e vendas serão preservadas.`
-      )
+      !(await confirm({
+        title: `Remover ${c.name}?`,
+        description:
+          "As contas deixarão de sincronizar. As métricas e vendas serão preservadas.",
+        action: "Remover",
+      }))
     )
       return
     setBusy(true)
@@ -277,21 +294,21 @@ export function MetaAdsPage({
               <fieldset className="tracking-events">
                 <legend>Contas para sincronizar</legend>
                 {available.map((a) => (
-                  <label key={a.id}>
-                    <input
-                      type="checkbox"
+                  <Label key={a.id}>
+                    <Checkbox
+                      disabled={busy}
                       checked={form.accountIds.includes(a.id)}
-                      onChange={(e) =>
+                      onCheckedChange={(checked) =>
                         setForm({
                           ...form,
-                          accountIds: e.target.checked
+                          accountIds: checked
                             ? [...form.accountIds, a.id]
                             : form.accountIds.filter((id) => id !== a.id),
                         })
                       }
                     />
                     {a.name} · {a.id}
-                  </label>
+                  </Label>
                 ))}
                 {!available.length && (
                   <p>Valide o token para consultar as contas disponíveis.</p>

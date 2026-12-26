@@ -29,14 +29,15 @@ export function HelpGuide({ onClose, onOpenIntegrations }: HelpGuideProps) {
           <span className="help-icon">
             <CircleHelp size={18} />
           </span>
-          <button
+          <Button
             aria-label="Fechar ajuda"
-            className="icon-button"
+            variant="ghost"
+            size="icon"
             onClick={onClose}
             type="button"
           >
             <X size={17} />
-          </button>
+          </Button>
         </div>
         <DialogTitle id="help-guide-title">
           Conecte suas fontes de dados
@@ -73,21 +74,10 @@ export function HelpGuide({ onClose, onOpenIntegrations }: HelpGuideProps) {
           </li>
         </ol>
         <div className="help-guide-actions">
-          <Button
-            className="dashboard-action dashboard-action-secondary"
-            variant="outline"
-            size="lg"
-            onClick={onClose}
-            type="button"
-          >
+          <Button variant="outline" size="lg" onClick={onClose} type="button">
             Fechar
           </Button>
-          <Button
-            className="dashboard-action"
-            size="lg"
-            onClick={onOpenIntegrations}
-            type="button"
-          >
+          <Button size="lg" onClick={onOpenIntegrations} type="button">
             Abrir Meta Ads <ArrowRight data-icon="inline-end" />
           </Button>
         </div>

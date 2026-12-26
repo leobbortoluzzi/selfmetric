@@ -1,6 +1,14 @@
+import { Input } from "@/components/ui/input"
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import { CalendarDays, ChevronDown } from "lucide-react"
-import { Popover } from "@/components/dashboard/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  PopoverTitle,
+} from "@/components/ui/popover"
 import { isDateRangeWithinLimit, MAX_DATE_RANGE_DAYS } from "@/lib/date-range"
 import {
   dateRangeForDays,
@@ -19,29 +27,28 @@ export function DateRangeControl({
   onApply,
   className = "",
 }: DateRangeControlProps) {
+  const [open, setOpen] = useState(false)
   const rangeLabel = formatRange(value)
   return (
-    <Popover
-      label={`Selecionar intervalo de datas: ${rangeLabel}`}
-      trigger={
-        <>
-          <CalendarDays size={15} />
-          <span>{rangeLabel}</span>
-          <ChevronDown size={13} />
-        </>
-      }
-      triggerClassName={`date-range-button ${className}`}
-      panelClassName="date-range-panel"
-    >
-      {(close) => (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        aria-label={`Selecionar intervalo de datas: ${rangeLabel}`}
+        className={`date-range-button ${className}`}
+      >
+        <CalendarDays size={15} />
+        <span>{rangeLabel}</span>
+        <ChevronDown size={13} />
+      </PopoverTrigger>
+      <PopoverContent align="end" className="date-range-panel">
+        <PopoverTitle>Período personalizado</PopoverTitle>
         <DateRangeForm
           value={value}
           onApply={(range) => {
             onApply(range)
-            close()
+            setOpen(false)
           }}
         />
-      )}
+      </PopoverContent>
     </Popover>
   )
 }
@@ -65,10 +72,10 @@ function DateRangeForm({
         if (valid) onApply({ from, to })
       }}
     >
-      <strong>Período personalizado</strong>
-      <label>
-        Data inicial
-        <input
+      <Field>
+        <FieldLabel htmlFor="period-from">Data inicial</FieldLabel>
+        <Input
+          id="period-from"
           max={to || undefined}
           onChange={(event) => setFrom(event.target.value)}
           required
@@ -76,10 +83,11 @@ function DateRangeForm({
           name="from"
           value={from}
         />
-      </label>
-      <label>
-        Data final
-        <input
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="period-to">Data final</FieldLabel>
+        <Input
+          id="period-to"
           min={from || undefined}
           max={today()}
           onChange={(event) => setTo(event.target.value)}
@@ -88,15 +96,15 @@ function DateRangeForm({
           name="to"
           value={to}
         />
-      </label>
+      </Field>
       <p aria-live="polite" className={valid ? "range-hint" : "range-error"}>
         {valid
           ? `Escolha um intervalo de até ${MAX_DATE_RANGE_DAYS} dias.`
           : `Informe datas válidas em um intervalo máximo de ${MAX_DATE_RANGE_DAYS} dias.`}
       </p>
-      <button className="button button-primary" disabled={!valid} type="submit">
+      <Button disabled={!valid} type="submit">
         Aplicar período
-      </button>
+      </Button>
     </form>
   )
 }

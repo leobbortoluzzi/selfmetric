@@ -46,6 +46,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import { copyCampaignId, openMetaAds } from "@/lib/meta-links"
 import { Pagination } from "@/components/dashboard/pagination"
@@ -93,7 +94,9 @@ export function CampaignTable({
         className={`${key === "name" || key === "account" ? "" : "numeric-cell"} column-${key}`}
         aria-sort={sortKey === key ? sortDirection : undefined}
       >
-        <button
+        <Button
+          variant="ghost"
+          size="plain"
           className="table-sort"
           onClick={() => {
             setSortKey(key)
@@ -116,7 +119,7 @@ export function CampaignTable({
           ) : (
             <ArrowUpDown size={14} />
           )}
-        </button>
+        </Button>
       </TableHead>
     )
   }
@@ -128,9 +131,11 @@ export function CampaignTable({
     currentPage * pageSize
   )
   const pageEntityIds = [...new Set(pageRows.map((row) => row.id))]
+  const selectedCount = pageEntityIds.filter((id) =>
+    selectedIds.includes(id)
+  ).length
   const allSelected =
-    pageEntityIds.length > 0 &&
-    pageEntityIds.every((id) => selectedIds.includes(id))
+    selectedCount > 0 && selectedCount === pageEntityIds.length
 
   function toggleCampaign(id: string, checked: boolean) {
     setSelectedIds(
@@ -190,11 +195,11 @@ export function CampaignTable({
         <TableHeader>
           <TableRow>
             <TableHead className="check-cell">
-              <input
+              <Checkbox
                 aria-label={`Selecionar todos os itens desta página de ${level.toLocaleLowerCase("pt-BR")}`}
                 checked={allSelected}
-                onChange={(event) => togglePage(event.target.checked)}
-                type="checkbox"
+                indeterminate={selectedCount > 0 && !allSelected}
+                onCheckedChange={togglePage}
               />
             </TableHead>
             {sortHeader(
@@ -244,15 +249,15 @@ export function CampaignTable({
               "—"
             const roas = spend > 0 ? revenue / spend : null
             return (
-              <TableRow key={id}>
+              <TableRow
+                key={id}
+                data-state={selectedIds.includes(id) ? "selected" : undefined}
+              >
                 <TableCell className="check-cell">
-                  <input
+                  <Checkbox
                     aria-label={`Selecionar campanha ${name}`}
                     checked={selectedIds.includes(id)}
-                    onChange={(event) =>
-                      toggleCampaign(id, event.target.checked)
-                    }
-                    type="checkbox"
+                    onCheckedChange={(checked) => toggleCampaign(id, checked)}
                   />
                 </TableCell>
                 <TableCell>

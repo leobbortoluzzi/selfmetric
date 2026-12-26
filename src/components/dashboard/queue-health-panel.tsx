@@ -1,3 +1,4 @@
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   CircleAlert,
   Clock3,
@@ -60,9 +61,11 @@ export function QueueHealthPanel({ demo }: { demo: boolean }) {
         </p>
       )}
       {query.status === "error" && (
-        <p className="operations-note" role="alert" data-tone="negative">
-          {query.error} Use Atualizar para tentar novamente.
-        </p>
+        <Alert variant="destructive">
+          <AlertDescription>
+            {query.error} Use Atualizar para tentar novamente.
+          </AlertDescription>
+        </Alert>
       )}
       {data && (
         <>
